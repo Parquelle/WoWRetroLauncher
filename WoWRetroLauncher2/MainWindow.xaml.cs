@@ -89,6 +89,8 @@ namespace WoWRetroLauncher2
                 {"_xptr_", new GameVersion("_xptr_", "PTR: Retail 2", "WowT.exe", "wowxptr") },
                 {"_classic_era_ptr_", new GameVersion("_classic_era_ptr_", "PTR: Classic", "WowClassicT.exe", "wow_classic_ptr") },
                 {"_classic_ptr_", new GameVersion("_classic_ptr_", "PTR: MoP Classic", "WowClassicT.exe", "wow_classic_era_ptr") },
+                {"_classic_beta_", new GameVersion("_classic_beta_", "PTR: Forever", "WowT.exe", "wow_classic_beta") },
+                //{"_beta_", new GameVersion("_beta_", "Beta: Retail", "WowB.exe", "wow_beta") },
             };
 
             InitializeComponent();
