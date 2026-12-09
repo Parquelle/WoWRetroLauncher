@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Resources\Icons\Wow.ico</ApplicationIcon>
+    <AssemblyTitle>World of Warcraft Retro Launcher</AssemblyTitle>
+    <AssemblyVersion>2.0.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -139,10 +141,6 @@
 
   <ItemGroup>
     <Page Remove="Styles.xaml" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Resources\Icons\Wow.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -282,7 +280,6 @@
     <Resource Include="Styles.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Resource>
-    <Resource Include="Wow.ico" />
   </ItemGroup>
 
   <ItemGroup>

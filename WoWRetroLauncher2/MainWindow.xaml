@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WoWRetroLauncher2"
         mc:Ignorable="d"
-        Icon="/Wow.ico"
+        Icon="/Resources/Icons/Wow.ico"
         Title="World of Warcraft Retro Launcher v2.0.0" Width="940" Height="740"
         WindowStartupLocation="CenterScreen"
         Background="#808080">
