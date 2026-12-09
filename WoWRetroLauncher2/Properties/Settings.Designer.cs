@@ -109,7 +109,7 @@ namespace WoWRetroLauncher2.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("default")]
+        [global::System.Configuration.DefaultSettingValueAttribute("murlocs")]
         public string selectedSplash {
             get {
                 return ((string)(this["selectedSplash"]));
