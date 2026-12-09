@@ -368,8 +368,20 @@ namespace WoWRetroLauncher2
                         ((ComboBox)FindName("GameVersions")).Items.Add(gameVersions[loopVersion].displayName);
                         GameVersion _version = gameVersions[loopVersion];
                         _version.found = true;
-                        _version.versionName = FileVersionInfo.GetVersionInfo($"{Properties.Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion;
-                        _version.version = int.Parse(_version.versionName.Replace(".", ""));
+                        _version.version = int.Parse(FileVersionInfo.GetVersionInfo($"{Properties.Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion.Replace(".", ""));
+
+                        string[] _splitVersionName = FileVersionInfo.GetVersionInfo($"{Properties.Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion.Split(".");
+                        string _versionName = _splitVersionName[0];
+                        for (int i = 1; i < _splitVersionName.Length; i++)
+                        {
+                            if (i == _splitVersionName.Length - 1)
+                            {
+                                _versionName += $" ({_splitVersionName[i]})";
+                                break;
+                            }
+                            _versionName += $".{_splitVersionName[i]}";
+                        }
+                        _version.versionName = _versionName;
 
                         gameVersions[loopVersion] = _version;
                     }
@@ -495,7 +507,18 @@ namespace WoWRetroLauncher2
 
                     GameVersion _version = loopVersion;
                     _version.liveVersion = int.Parse(data.result.data[1].version_name.Replace(".", ""));
-                    _version.liveVersionName = data.result.data[1].version_name;
+                    string[] _splitVersionName = data.result.data[1].version_name.Split(".");
+                    string _versionName = _splitVersionName[0];
+                    for(int i = 1; i < _splitVersionName.Length; i++)
+                    {
+                        if(i == _splitVersionName.Length - 1)
+                        {
+                            _versionName += $" ({_splitVersionName[i]})";
+                            break;
+                        }
+                        _versionName += $".{_splitVersionName[i]}";
+                    }
+                    _version.liveVersionName = _versionName;
                     gameVersions[loopVersionId] = _version;
 
                     if (gameVersions[loopVersionId].liveVersion > gameVersions[loopVersionId].version)
