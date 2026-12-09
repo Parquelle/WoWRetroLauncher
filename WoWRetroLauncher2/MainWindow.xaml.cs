@@ -95,13 +95,13 @@ namespace WoWRetroLauncher2
 
             soundPlayer = new SoundPlayer();
 
-            ValidateGameVersions();
             splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
-            if(Properties.Settings.Default.randomSplashes)
+            if (Properties.Settings.Default.randomSplashes)
                 ApplySplash(splashData.splashes[new Random().Next(0, splashData.splashes.Count)]);
             else
                 ApplySplash(splashData.splashes.Find(x => x.id.Equals(Properties.Settings.Default.selectedSplash)));
             Properties.Settings.Default.SettingsLoaded += OnSettingsLoad;
+            this.ContentRendered += OnSettingsLoad;
 
             AssignButton("LinkBnet", OpenBnet);
             AssignButton("LinkNews", OpenNews);
@@ -331,6 +331,7 @@ namespace WoWRetroLauncher2
             var window = new LauncherSettingsWindow();
             window.Owner = this;
             window.ShowDialog();
+            window.Closed += OnSettingsLoad;
 
             soundPlayer = new SoundPlayer(Properties.Resources.SettingsClose);
             if (Properties.Settings.Default.interfaceSounds) soundPlayer.Play();
@@ -338,7 +339,7 @@ namespace WoWRetroLauncher2
 
         public static MainWindow GetInstance() { return instance; }
 
-        private void OnSettingsLoad(object sender, SettingsLoadedEventArgs e)
+        private void OnSettingsLoad(object sender, EventArgs e)
         {
             ValidateGameVersions();
         }
@@ -383,9 +384,18 @@ namespace WoWRetroLauncher2
                         ((TextBlock)FindName("VersionLabel")).Text = gameVersions[selectedVersion].versionName;
                     }
                 }
+                CheckForGameUpdates();
+            }
+            else
+            {
+                if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+                MissingGamePathDialog dialog = new MissingGamePathDialog();
+                dialog.Owner = this;
+                dialog.Closed += OnSettingsLoad;
+                dialog.ShowDialog();
+                if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
             }
 
-            CheckForGameUpdates();
         }
 
         private void EnterGame(object sender, RoutedEventArgs e)
@@ -526,7 +536,7 @@ namespace WoWRetroLauncher2
             if (currentSplash.seasonal && !cachedSplash.overwriteSeasonals) return;
 
             // If text exists AND text is allowed AND either it can overwrite, or it can't overwrite but there is no text already anyway
-            bool textAllowed = Properties.Settings.Default.allowDeveloperSplashText && (cachedSplash.overwriteText || currentSplash.text.Equals("empty"));
+            bool textAllowed = Properties.Settings.Default.allowDeveloperSplashText && (cachedSplash.overwriteText ||cachedSplash.emptyText);
             bool imageAllowed = cachedSplash.hasImage && Properties.Settings.Default.allowDeveloperSplashImages;
 
             // If text is ok AND either it doesn't need an image, or it does but there is an image anyway

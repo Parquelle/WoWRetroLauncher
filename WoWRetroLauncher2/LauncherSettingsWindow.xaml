@@ -25,7 +25,7 @@
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <TextBox Name="DatapathField" Width="256" Height="24" Background="#222" BorderBrush="#666" Margin="4, 0" Foreground="White" FontFamily="Candara" VerticalContentAlignment="Center"/>
                                 <Button Style="{StaticResource RedButton}" Click="LoadDatapath">
-                                    <Label FontFamily="Candara" Foreground="#fd0" HorizontalAlignment="Center" VerticalAlignment="Center">Load</Label>
+                                    <Label FontFamily="Candara" Foreground="#fd0" HorizontalAlignment="Center" VerticalAlignment="Center">Browse</Label>
                                 </Button>
                             </StackPanel>
                         </DockPanel>

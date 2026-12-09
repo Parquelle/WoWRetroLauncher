@@ -292,6 +292,9 @@
     <Compile Update="Dialogs\GameUpdatesAvailableDialog.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Dialogs\MissingGamePathDialog.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Dialogs\NoConnectionWarning.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
