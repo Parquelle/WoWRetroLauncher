@@ -7,5 +7,5 @@
     "hasImage": false,
     "requireImage": false,
     "overwriteSeasonals": false,
-    "overwriteText": false
+    "overwriteText": true
 }
