@@ -15,6 +15,21 @@
       ]
     },
     {
+      "id": "darkshire",
+      "name": "Darkshire",
+      "background": "duskwood2",
+      "foreground": "duskwoodtownhall",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "alliance",
+        "spooky",
+        "duskwood",
+        "human"
+      ]
+    },
+    {
       "id": "hogger",
       "name": "Hogger",
       "background": "gnollcamp",
@@ -71,6 +86,85 @@
         "elwynn",
         "alliance",
         "ingame"
+      ]
+    },
+    {
+      "id": "grayson",
+      "name": "Captain Grayson",
+      "background": "lighthouse",
+      "foreground": "grayson",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "westfall",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "deadmines1",
+      "name": "Deadmines 1",
+      "background": "deadmines",
+      "foreground": "miner",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "westfall",
+        "alliance",
+        "ingame",
+        "deadmines"
+      ]
+    },
+    {
+      "id": "deadmines2",
+      "name": "Deadmines 2",
+      "background": "deadmines2",
+      "foreground": "thief",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "westfall",
+        "alliance",
+        "ingame",
+        "deadmines"
+      ]
+    },
+    {
+      "id": "vancleef",
+      "name": "Edwin VanCleef",
+      "background": "deadmines3",
+      "foreground": "vancleef",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "westfall",
+        "alliance",
+        "ingame",
+        "deadmines"
+      ]
+    },
+    {
+      "id": "morladim",
+      "name": "Mor'ladim",
+      "background": "ravenhill",
+      "foreground": "morladim",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "duskwood",
+        "alliance",
+        "ingame",
+        "undead"
       ]
     },
     {
@@ -196,7 +290,7 @@
       ]
     },
     {
-      "id": "stoackade",
+      "id": "stockade",
       "name": "Stormwind Stockade",
       "background": "stockade",
       "foreground": "inmates",
@@ -207,6 +301,143 @@
         "human",
         "elwynn",
         "ingame"
+      ]
+    },
+    {
+      "id": "riverbeast",
+      "name": "Riverbeast",
+      "background": "stormwindcanal",
+      "foreground": "riverbeast",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "beast",
+        "elwynn",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "wizardssanctum",
+      "name": "Wizard's Sanctum",
+      "background": "wizardssanctum",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "flat",
+        "elwynn",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "anduin",
+      "name": "Prince Anduin",
+      "background": "stormwindkeep",
+      "foreground": "anduin",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "deeprun",
+      "name": "Deeprun Tram",
+      "background": "deeprun",
+      "foreground": "rat",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "gnome",
+        "dwarf",
+        "dunmorogh",
+        "elwynn",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "timberling",
+      "name": "Timberling",
+      "background": "teldrassil2",
+      "foreground": "timberling",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "teldrassil",
+        "ingame",
+        "alliance",
+        "elemental"
+      ]
+    },
+    {
+      "id": "furbolg",
+      "name": "Furbolgs",
+      "background": "barrow",
+      "foreground": "furbolg",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "teldrassil",
+        "ingame",
+        "alliance",
+        "furbolg"
+      ]
+    },
+    {
+      "id": "foulhoof",
+      "name": "Zenn Foulhoof",
+      "background": "teldrassil3",
+      "foreground": "foulhoof",
+      "text": "foulhoof",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "teldrassil",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "dolanaar",
+      "name": "Dolanaar",
+      "background": "dolanaar",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "teldrassil",
+        "ingame",
+        "alliance",
+        "nightelf"
+      ]
+    },
+    {
+      "id": "moonwell",
+      "name": "Moonwell",
+      "background": "teldrassil4",
+      "foreground": "moonwell",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "teldrassil",
+        "ingame",
+        "alliance",
+        "nightelf"
       ]
     },
     {
@@ -261,6 +492,20 @@
         "vanilla",
         "art",
         "orc"
+      ]
+    },
+    {
+      "id": "shamantotems",
+      "name": "Totems",
+      "background": "durotar",
+      "foreground": "shaman",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "tauren",
+        "shaman"
       ]
     },
     {
@@ -674,6 +919,34 @@
       ]
     },
     {
+      "id": "pirate",
+      "name": "Pirate",
+      "background": "bloodsail",
+      "foreground": "pirate",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "stranglethorn",
+        "ingame"
+      ]
+    },
+    {
+      "id": "basement",
+      "name": "Basement",
+      "background": "basement",
+      "foreground": "crate",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "ingame",
+        "flat"
+      ]
+    },
+    {
       "id": "loggincamp",
       "name": "Eastvale Logging Camp",
       "background": "loggingcamp",
@@ -745,6 +1018,92 @@
       ]
     },
     {
+      "id": "rothide",
+      "name": "Rothide",
+      "background": "tirisfal2",
+      "foreground": "rothide",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "gnoll"
+      ]
+    },
+    {
+      "id": "tirisfal",
+      "name": "Tirisfal Glades",
+      "background": "tirisfal",
+      "foreground": "windmill",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "undead"
+      ]
+    },
+    {
+      "id": "shade",
+      "name": "Shade",
+      "background": "undercity2",
+      "foreground": "shade",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "undead"
+      ]
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "background": "undercity2",
+      "foreground": "ghost",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "undead"
+      ]
+    },
+    {
+      "id": "scarletmonastery",
+      "name": "Scarlet Monastery",
+      "background": "scarletmonastery",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "scarletmonastery",
+        "flat"
+      ]
+    },
+    {
+      "id": "whitemane",
+      "name": "High Inquisitor",
+      "background": "scarletmonastery2",
+      "foreground": "whitemane",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "scarletmonastery",
+        "human"
+      ]
+    },
+    {
       "id": "graveyard",
       "name": "Spirit Healer",
       "background": "graveyard",
@@ -776,6 +1135,21 @@
       "name": "Undercity 2",
       "background": "undercity",
       "foreground": "deathguardf",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "horde",
+        "undead",
+        "ingame"
+      ]
+    },
+    {
+      "id": "bat",
+      "name": "Bat",
+      "background": "undercity3",
+      "foreground": "bat",
       "text": "empty",
       "seasonal": false,
       "tags": [
