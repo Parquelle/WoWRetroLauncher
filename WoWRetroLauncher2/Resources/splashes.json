@@ -29,6 +29,187 @@
       ]
     },
     {
+      "id": "kira",
+      "name": "Kira Songshine",
+      "background": "elwynn",
+      "foreground": "kirasongshine",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "wolfden",
+      "name": "Wolf Den",
+      "background": "wolfden",
+      "foreground": "wolf",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "beast",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "garrison",
+      "name": "Westbrook Garrison",
+      "background": "garrison",
+      "foreground": "wanted",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "magetower",
+      "name": "Mage Tower",
+      "background": "elwynn2",
+      "foreground": "magetower",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "defiasmage",
+      "name": "Defias Mage",
+      "background": "elwynn3",
+      "foreground": "defiasmage",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "princess",
+      "name": "Princess",
+      "background": "elwynn4",
+      "foreground": "princess",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "beast",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "fargodeep1",
+      "name": "Fargodeep Mine 1",
+      "background": "fargodeep",
+      "foreground": "kobold",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "kobold",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "fargodeep2",
+      "name": "Fargodeep Mine 2",
+      "background": "mine",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "kobold",
+        "elwynn",
+        "alliance",
+        "ingame",
+        "flat"
+      ]
+    },
+    {
+      "id": "defiastent",
+      "name": "Defias Tent",
+      "background": "defiastent",
+      "foreground": "defiascutpurse",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "northshire",
+      "name": "Northshire Abbey",
+      "background": "northshire",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame",
+        "flat"
+      ]
+    },
+    {
+      "id": "garrick",
+      "name": "Garrick Padfoot",
+      "background": "garrick",
+      "foreground": "garrick",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "alliance",
+        "ingame"
+      ]
+    },
+    {
+      "id": "stoackade",
+      "name": "Stormwind Stockade",
+      "background": "stockade",
+      "foreground": "inmates",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "human",
+        "elwynn",
+        "ingame"
+      ]
+    },
+    {
       "id": "lordaeronthroneroom",
       "name": "Lordaeron Throne Room",
       "background": "throneroom",
@@ -83,6 +264,171 @@
       ]
     },
     {
+      "id": "orctower",
+      "name": "Orc Tower",
+      "background": "durotar2",
+      "foreground": "orctower",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "orc",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "razorhill",
+      "name": "Razor Hill",
+      "background": "razorhill",
+      "foreground": "orctower2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "orc",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "harpy",
+      "name": "Harpies",
+      "background": "durotarharpy",
+      "foreground": "harpy",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "harpy",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "skullrock",
+      "name": "Skull Rock",
+      "background": "skullrock",
+      "foreground": "burningblade",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "orc",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "orgrimmar1",
+      "name": "Orgrimmar 1",
+      "background": "orgrimmar",
+      "foreground": "gruntm",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "orc",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "orgrimmar2",
+      "name": "Orgrimmar 2",
+      "background": "orgrimmar",
+      "foreground": "gruntf",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "orc",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "cleftofshadow",
+      "name": "Cleft of Shadow",
+      "background": "cleftofshadow",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "orc",
+        "horde",
+        "durotar"
+      ]
+    },
+    {
+      "id": "senjin",
+      "name": "Sen'jin Village",
+      "background": "senjin",
+      "foreground": "fern",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "horde",
+        "durotar",
+        "troll"
+      ]
+    },
+    {
+      "id": "echoisles",
+      "name": "Echo Isles",
+      "background": "echoisles",
+      "foreground": "trollgate",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "horde",
+        "durotar",
+        "troll"
+      ]
+    },
+    {
+      "id": "lazypeon",
+      "name": "Lazy Peon",
+      "background": "durotar3",
+      "foreground": "lazypeon",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "horde",
+        "durotar",
+        "orc"
+      ]
+    },
+    {
+      "id": "tiragardekeep",
+      "name": "Tiragarde Keep",
+      "background": "tiragardekeep",
+      "foreground": "kultiran",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "game",
+        "horde",
+        "durotar",
+        "human"
+      ]
+    },
+    {
       "id": "murlocs",
       "name": "Mirror Lake",
       "background": "lake",
@@ -111,6 +457,156 @@
       ]
     },
     {
+      "id": "wailingcaverns",
+      "name": "Wailing Caverns 1",
+      "background": "wailingcaverns",
+      "foreground": "windserpent",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "wailingcaverns",
+        "beast",
+        "ingame"
+      ]
+    },
+    {
+      "id": "wailingcaverns2",
+      "name": "Wailing Caverns 2",
+      "background": "wailingcaverns2",
+      "foreground": "raptor2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "wailingcaverns",
+        "beast",
+        "ingame"
+      ]
+    },
+    {
+      "id": "wailingcaverns3",
+      "name": "Wailing Caverns 3",
+      "background": "wailingcaverns3",
+      "foreground": "druidofthefang",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "wailingcaverns",
+        "nightelf",
+        "ingame"
+      ]
+    },
+    {
+      "id": "quillboar",
+      "name": "Brambleblade Ravine",
+      "background": "brambleblade",
+      "foreground": "quillboar2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "quillboar",
+        "ingame",
+        "horde",
+        "tauren"
+      ]
+    },
+    {
+      "id": "bloodhoof",
+      "name": "Bloodhoof Village",
+      "background": "bloodhoof",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "ingame",
+        "horde",
+        "tauren",
+        "flat"
+      ]
+    },
+    {
+      "id": "kyle",
+      "name": "Kyle",
+      "background": "bloodhoof2",
+      "foreground": "kyle",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "ingame",
+        "horde",
+        "tauren"
+      ]
+    },
+    {
+      "id": "kodo",
+      "name": "Kodos",
+      "background": "mulgore",
+      "foreground": "kodo",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "ingame",
+        "horde",
+        "tauren",
+        "beast"
+      ]
+    },
+    {
+      "id": "thunderbluff1",
+      "name": "Thunder Bluff 1",
+      "background": "thunderbluff",
+      "foreground": "bluffwatcherm",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "ingame",
+        "horde",
+        "tauren"
+      ]
+    },
+    {
+      "id": "thunderbluff2",
+      "name": "Thunder Bluff 2",
+      "background": "thunderbluff",
+      "foreground": "bluffwatcherf",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "ingame",
+        "horde",
+        "tauren"
+      ]
+    },
+    {
+      "id": "thunderbluff3",
+      "name": "Thunder Bluff 3",
+      "background": "thunderbluff2",
+      "foreground": "thunderblufftotem",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "mulgore",
+        "ingame",
+        "horde",
+        "tauren"
+      ]
+    },
+    {
       "id": "barrens",
       "name": "The Barrens",
       "background": "barrens",
@@ -121,6 +617,19 @@
         "vanilla",
         "barrens",
         "beast",
+        "ingame"
+      ]
+    },
+    {
+      "id": "zeppelin",
+      "name": "Zeppelin",
+      "background": "zeppelin",
+      "foreground": "zeppelintower",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "horde",
         "ingame"
       ]
     },

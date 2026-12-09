@@ -566,7 +566,7 @@ namespace WoWRetroLauncher2
             if (currentSplash.seasonal && !cachedSplash.overwriteSeasonals) return;
 
             // If text exists AND text is allowed AND either it can overwrite, or it can't overwrite but there is no text already anyway
-            bool textAllowed = Properties.Settings.Default.allowDeveloperSplashText && (cachedSplash.overwriteText ||cachedSplash.emptyText);
+            bool textAllowed = Properties.Settings.Default.allowDeveloperSplashText && (cachedSplash.overwriteText || cachedSplash.emptyText);
             bool imageAllowed = cachedSplash.hasImage && Properties.Settings.Default.allowDeveloperSplashImages;
 
             // If text is ok AND either it doesn't need an image, or it does but there is an image anyway
