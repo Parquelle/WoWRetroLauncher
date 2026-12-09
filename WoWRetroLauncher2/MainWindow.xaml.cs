@@ -150,16 +150,21 @@ namespace WoWRetroLauncher2
 
         public async void GetOnlineSplashInformation()
         {
-            using(StreamReader r = new StreamReader("splash.json"))
+            HttpClient client = new HttpClient();
+            try
             {
-                string json = r.ReadToEnd();
-                OnlineSplashData data = JsonSerializer.Deserialize<OnlineSplashData>(json);
+                HttpResponseMessage response = await client.GetAsync("https://raw.githubusercontent.com/Parquelle/WoWRetroLauncher/refs/heads/2.0/docs/splash.json");
+                response.EnsureSuccessStatusCode();
+                string responseBody = await response.Content.ReadAsStringAsync();
+                OnlineSplashData data = JsonSerializer.Deserialize<OnlineSplashData>(responseBody);
 
                 cachedSplash = data;
-            }
 
-            // Reload splash
-            ApplySplash(currentSplash);
+                // Reload splash
+                ApplySplash(currentSplash);
+            }
+            catch
+            { }
         }
 
         private async void CheckForSoftwareUpdates(bool showUpToDateDialog)

@@ -1,9 +1,9 @@
 {
     "backgroundLink": "",
     "foregroundLink": "",
-    "textLink": "",
-    "emptyForeground": false,
-    "emptyText": true,
+    "textLink": "https://raw.githubusercontent.com/Parquelle/WoWRetroLauncher/refs/heads/2.0/docs/splashes/text/happyrelease.png",
+    "emptyForeground": true,
+    "emptyText": false,
     "hasImage": false,
     "requireImage": false,
     "overwriteSeasonals": false,
