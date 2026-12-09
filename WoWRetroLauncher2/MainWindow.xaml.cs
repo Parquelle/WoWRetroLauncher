@@ -377,7 +377,7 @@ namespace WoWRetroLauncher2
 
                 if(Properties.Settings.Default.version.Length > 0)
                 {
-                    if(((ComboBox)FindName("GameVersions")).Items.Contains(gameVersions[Properties.Settings.Default.version].displayName))
+                    if(gameVersions.ContainsKey(Properties.Settings.Default.version) && ((ComboBox)FindName("GameVersions")).Items.Contains(gameVersions[Properties.Settings.Default.version].displayName))
                     {
                         ((ComboBox)FindName("GameVersions")).SelectedValue = gameVersions[Properties.Settings.Default.version].displayName;
                         selectedVersion = Properties.Settings.Default.version;
