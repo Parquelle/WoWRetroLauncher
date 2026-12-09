@@ -557,6 +557,13 @@ namespace WoWRetroLauncher2
             return splashData;
         }
 
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+
+            Application.Current.Shutdown();
+        }
+
         public struct GameVersion
         {
             public string id;
