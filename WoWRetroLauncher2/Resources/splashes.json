@@ -1104,6 +1104,21 @@
       ]
     },
     {
+      "id": "scarletcrusader",
+      "name": "Scarlet Crusader",
+      "background": "scarletmonastery3",
+      "foreground": "scarletcrusader",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "tirisfal",
+        "ingame",
+        "scarletmonastery",
+        "human"
+      ]
+    },
+    {
       "id": "graveyard",
       "name": "Spirit Healer",
       "background": "graveyard",
@@ -1252,6 +1267,73 @@
       ]
     },
     {
+      "id": "darkshore",
+      "name": "Darkshore",
+      "background": "darkshore",
+      "foreground": "crab",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "darkshore",
+        "beast",
+        "ingame"
+      ]
+    },
+    {
+      "id": "yeti",
+      "name": "Yeti",
+      "background": "icecave",
+      "foreground": "yeti",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "yeti",
+        "ingame"
+      ]
+    },
+    {
+      "id": "frostsaber",
+      "name": "Frostsaber",
+      "background": "winterspring",
+      "foreground": "frostsaber",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "beast",
+        "ingame"
+      ]
+    },
+    {
+      "id": "naga",
+      "name": "Nagas",
+      "background": "zoramstrand",
+      "foreground": "nagas",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "naga",
+        "ingame"
+      ]
+    },
+    {
+      "id": "blackfathom",
+      "name": "Blackfathom Deeps",
+      "background": "blackfathom",
+      "foreground": "siren",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "naga",
+        "ingame",
+        "blackfathomdeeps"
+      ]
+    },
+    {
       "id": "innkeeper",
       "name": "Innkeeper",
       "background": "goldshireinn",
@@ -1264,6 +1346,666 @@
         "human",
         "ingame",
         "alliance"
+      ]
+    },
+    {
+      "id": "stormwind",
+      "name": "Stormwind Gates 1",
+      "background": "stormwind",
+      "foreground": "guardm",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "elwynn",
+        "human",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "stormwind2",
+      "name": "Stormwind Gates 2",
+      "background": "stormwind",
+      "foreground": "guardf",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "elwynn",
+        "human",
+        "ingame",
+        "alliance"
+      ]
+    },
+    {
+      "id": "goldshire",
+      "name": "Goldshire",
+      "background": "goldshire",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "elwynn",
+        "human",
+        "ingame",
+        "alliance",
+        "flat"
+      ]
+    },
+    {
+      "id": "mangeclaw",
+      "name": "Mangeclaw",
+      "background": "dunmorogh2",
+      "foreground": "polarbear",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "dunmorogh",
+        "ingame",
+        "beast"
+      ]
+    },
+    {
+      "id": "trogg",
+      "name": "Troggs",
+      "background": "icecave2",
+      "foreground": "trogg",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "dunmorogh",
+        "ingame",
+        "trogg"
+      ]
+    },
+    {
+      "id": "frostmane",
+      "name": "Frostmane Troll",
+      "background": "frostmane",
+      "foreground": "frosttroll",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "dunmorogh",
+        "ingame",
+        "troll"
+      ]
+    },
+    {
+      "id": "ironforge",
+      "name": "Ironforge",
+      "background": "ironforge",
+      "foreground": "ironforgeguardm",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "dunmorogh",
+        "ingame",
+        "dwarf"
+      ]
+    },
+    {
+      "id": "gryphon",
+      "name": "Gryphon",
+      "background": "ironforge2",
+      "foreground": "gryphon",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "dunmorogh",
+        "ingame",
+        "dwarf"
+      ]
+    },
+    {
+      "id": "greatforge",
+      "name": "The Great Forge",
+      "background": "greatforge",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "dunmorogh",
+        "ingame",
+        "dwarf",
+        "flat"
+      ]
+    },
+    {
+      "id": "blackrock",
+      "name": "Blackrock",
+      "background": "blackrock",
+      "foreground": "darkiron",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "blackrock",
+        "ingame",
+        "dwarf"
+      ]
+    },
+    {
+      "id": "stonewatch",
+      "name": "Stonewatch",
+      "background": "stonewatch",
+      "foreground": "redridgeorc",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "redridge",
+        "ingame",
+        "orc",
+        "human"
+      ]
+    },
+    {
+      "id": "lakeshire",
+      "name": "Lakeshire",
+      "background": "lakeshire",
+      "foreground": "redridgetownhall",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "redridge",
+        "ingame",
+        "human"
+      ]
+    },
+    {
+      "id": "lostone",
+      "name": "Lost One",
+      "background": "swampofsorrows",
+      "foreground": "lostone",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame"
+      ]
+    },
+    {
+      "id": "stranglethornbridge",
+      "name": "Stranglethorn Bridge",
+      "background": "stranglethornbridge",
+      "foreground": "fern",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stranglethorn"
+      ]
+    },
+    {
+      "id": "ventureco",
+      "name": "Venture Co. Camp",
+      "background": "ventureco",
+      "foreground": "goblin",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stranglethorn",
+        "goblin"
+      ]
+    },
+    {
+      "id": "shredder",
+      "name": "Goblin Shredder",
+      "background": "ventureco2",
+      "foreground": "shredder",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stranglethorn",
+        "goblin"
+      ]
+    },
+    {
+      "id": "ship",
+      "name": "Ship",
+      "background": "sea",
+      "foreground": "ship",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "human"
+      ]
+    },
+    {
+      "id": "waterelemental",
+      "name": "Water Elemental",
+      "background": "stranglethornisland",
+      "foreground": "waterelemental",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stranglethorn",
+        "elemental"
+      ]
+    },
+    {
+      "id": "kurzen",
+      "name": "Colonel Kurzen",
+      "background": "kurzencave",
+      "foreground": "kurzen",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stranglethorn",
+        "human"
+      ]
+    },
+    {
+      "id": "westfall",
+      "name": "Westfall",
+      "background": "westfall",
+      "foreground": "harvester",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "westfall",
+        "human"
+      ]
+    },
+    {
+      "id": "sentinelhill",
+      "name": "Sentinel Hill",
+      "background": "westfall2",
+      "foreground": "sentinelhill",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "westfall",
+        "human"
+      ]
+    },
+    {
+      "id": "dustdevil",
+      "name": "Dust Devil",
+      "background": "westfall3",
+      "foreground": "dustdevil",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "westfall",
+        "elemental"
+      ]
+    },
+    {
+      "id": "sunkenship",
+      "name": "Sunken Ship",
+      "background": "sunkenship",
+      "foreground": "murloc2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "westfall",
+        "murloc"
+      ]
+    },
+    {
+      "id": "lepergnome",
+      "name": "Leper Gnome",
+      "background": "gnomeregan",
+      "foreground": "lepergnome",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "gnome"
+      ]
+    },
+    {
+      "id": "alarmobot",
+      "name": "Alarm-o-bot",
+      "background": "gnomeregan2",
+      "foreground": "alarmobot",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "gnome"
+      ]
+    },
+    {
+      "id": "gnomeregan",
+      "name": "Gnomeregan",
+      "background": "gnomeregan3",
+      "foreground": "spidertank",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "gnome"
+      ]
+    },
+    {
+      "id": "tarantula",
+      "name": "Spider",
+      "background": "spidercave",
+      "foreground": "tarantula",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "beast",
+        "spider"
+      ]
+    },
+    {
+      "id": "grell",
+      "name": "Grell",
+      "background": "grellcamp",
+      "foreground": "grell",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "grell",
+        "teldrassil"
+      ]
+    },
+    {
+      "id": "ogre1",
+      "name": "Ogre 1",
+      "background": "ogremound",
+      "foreground": "ogre",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "ogre"
+      ]
+    },
+    {
+      "id": "ogre2",
+      "name": "Ogre 2",
+      "background": "icecave3",
+      "foreground": "ogre2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "ogre"
+      ]
+    },
+    {
+      "id": "ogre3",
+      "name": "Ogre 3",
+      "background": "feralasruins",
+      "foreground": "ogre3",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "ogre"
+      ]
+    },
+    {
+      "id": "centaur",
+      "name": "Centaur",
+      "background": "centaurhut",
+      "foreground": "centaur",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "centaur"
+      ]
+    },
+    {
+      "id": "stromgarde",
+      "name": "Stromgarde",
+      "background": "stromgarde",
+      "foreground": "syndicate",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "human"
+      ]
+    },
+    {
+      "id": "syndicate",
+      "name": "Syndicate",
+      "background": "arathifarm",
+      "foreground": "syndicate2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "human"
+      ]
+    },
+    {
+      "id": "earthelemental",
+      "name": "Earth Elemental",
+      "background": "elementalcircle",
+      "foreground": "earthelemental",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "elemental"
+      ]
+    },
+    {
+      "id": "worgen",
+      "name": "Worgen",
+      "background": "gilneanwall",
+      "foreground": "worgen2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "worgen"
+      ]
+    },
+    {
+      "id": "dalaran",
+      "name": "Dalaran",
+      "background": "dalaran",
+      "foreground": "dalaranprotector",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "human"
+      ]
+    },
+    {
+      "id": "zulfarrak",
+      "name": "Zul'Farrak",
+      "background": "zulfarrak",
+      "foreground": "sandfury",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "troll"
+      ]
+    },
+    {
+      "id": "diremaul",
+      "name": "Dire Maul 1",
+      "background": "diremaul",
+      "foreground": "ogre4",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "diremaul",
+        "ogre"
+      ]
+    },
+    {
+      "id": "diremaul2",
+      "name": "Dire Maul 2",
+      "background": "diremaul2",
+      "foreground": "lasher",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "diremaul",
+        "elemental"
+      ]
+    },
+    {
+      "id": "diremaul3",
+      "name": "Dire Maul 3",
+      "background": "diremaul3",
+      "foreground": "treant2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "diremaul",
+        "elemental"
+      ]
+    },
+    {
+      "id": "diremaul4",
+      "name": "Dire Maul 4",
+      "background": "diremaul4",
+      "foreground": "satyr2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "diremaul",
+        "satyr"
+      ]
+    },
+    {
+      "id": "cathedral",
+      "name": "Stormwind Cathedral",
+      "background": "cathedral",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stormwind",
+        "human",
+        "elwynn",
+        "flat"
+      ]
+    },
+    {
+      "id": "ravenholdt",
+      "name": "Ravenholdt Manor",
+      "background": "ravenholdt",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "human",
+        "flat"
+      ]
+    },
+    {
+      "id": "aeriepeak",
+      "name": "Aerie Peak",
+      "background": "aeriepeak",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "dwarf",
+        "flat"
+      ]
+    },
+    {
+      "id": "stratholme",
+      "name": "Stratholme 1",
+      "background": "stratholme",
+      "foreground": "mushroom",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "undead"
+      ]
+    },
+    {
+      "id": "stratholme2",
+      "name": "Stratholme 2",
+      "background": "stratholme2",
+      "foreground": "zombie",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "undead"
+      ]
+    },
+    {
+      "id": "balnazzar",
+      "name": "Balnazzar",
+      "background": "crimsonthrone",
+      "foreground": "balnazzar",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "undead"
       ]
     }
   ]
