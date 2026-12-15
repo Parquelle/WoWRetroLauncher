@@ -11,6 +11,7 @@
         "vanilla",
         "undead",
         "spooky",
+        "ingame",
         "duskwood"
       ]
     },
@@ -24,9 +25,11 @@
       "tags": [
         "vanilla",
         "alliance",
+        "architecture",
         "spooky",
         "duskwood",
-        "human"
+        "human",
+        "ingame"
       ]
     },
     {
@@ -40,7 +43,8 @@
         "vanilla",
         "gnoll",
         "elwynn",
-        "ingame"
+        "ingame",
+        "alliance"
       ]
     },
     {
@@ -85,7 +89,8 @@
         "human",
         "elwynn",
         "alliance",
-        "ingame"
+        "ingame",
+        "architecture"
       ]
     },
     {
@@ -113,8 +118,6 @@
       "tags": [
         "vanilla",
         "human",
-        "westfall",
-        "alliance",
         "ingame",
         "deadmines"
       ]
@@ -129,8 +132,6 @@
       "tags": [
         "vanilla",
         "human",
-        "westfall",
-        "alliance",
         "ingame",
         "deadmines"
       ]
@@ -145,8 +146,6 @@
       "tags": [
         "vanilla",
         "human",
-        "westfall",
-        "alliance",
         "ingame",
         "deadmines"
       ]
@@ -160,7 +159,6 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "human",
         "duskwood",
         "alliance",
         "ingame",
@@ -300,7 +298,8 @@
         "vanilla",
         "human",
         "elwynn",
-        "ingame"
+        "ingame",
+        "stormwind"
       ]
     },
     {
@@ -315,7 +314,8 @@
         "beast",
         "elwynn",
         "ingame",
-        "alliance"
+        "alliance",
+        "stormwind"
       ]
     },
     {
@@ -330,7 +330,8 @@
         "flat",
         "elwynn",
         "ingame",
-        "alliance"
+        "alliance",
+        "stormwind"
       ]
     },
     {
@@ -345,7 +346,8 @@
         "human",
         "elwynn",
         "ingame",
-        "alliance"
+        "alliance",
+        "stormwind"
       ]
     },
     {
@@ -363,7 +365,9 @@
         "dunmorogh",
         "elwynn",
         "ingame",
-        "alliance"
+        "alliance",
+        "stormwind",
+        "ironforge"
       ]
     },
     {
@@ -478,7 +482,8 @@
       "tags": [
         "vanilla",
         "art",
-        "dwarf"
+        "dwarf",
+        "alliance"
       ]
     },
     {
@@ -491,7 +496,8 @@
       "tags": [
         "vanilla",
         "art",
-        "orc"
+        "orc",
+        "horde"
       ]
     },
     {
@@ -505,7 +511,8 @@
         "vanilla",
         "ingame",
         "tauren",
-        "shaman"
+        "shaman",
+        "horde"
       ]
     },
     {
@@ -517,7 +524,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "orc",
         "horde",
         "durotar"
@@ -532,7 +539,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "orc",
         "horde",
         "durotar"
@@ -547,7 +554,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "harpy",
         "horde",
         "durotar"
@@ -562,10 +569,11 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "orc",
         "horde",
-        "durotar"
+        "durotar",
+        "warlock"
       ]
     },
     {
@@ -577,10 +585,11 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "orc",
         "horde",
-        "durotar"
+        "durotar",
+        "orgrimmar"
       ]
     },
     {
@@ -592,10 +601,11 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "orc",
         "horde",
-        "durotar"
+        "durotar",
+        "orgrimmar"
       ]
     },
     {
@@ -607,10 +617,11 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "orc",
         "horde",
-        "durotar"
+        "durotar",
+        "orgrimmar"
       ]
     },
     {
@@ -622,7 +633,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "horde",
         "durotar",
         "troll"
@@ -637,7 +648,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "horde",
         "durotar",
         "troll"
@@ -652,7 +663,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "horde",
         "durotar",
         "orc"
@@ -667,7 +678,7 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "game",
+        "ingame",
         "horde",
         "durotar",
         "human"
@@ -684,7 +695,8 @@
         "vanilla",
         "elwynn",
         "murloc",
-        "ingame"
+        "ingame",
+        "alliance"
       ]
     },
     {
@@ -818,7 +830,8 @@
         "mulgore",
         "ingame",
         "horde",
-        "tauren"
+        "tauren",
+        "thunderbluff"
       ]
     },
     {
@@ -833,7 +846,8 @@
         "mulgore",
         "ingame",
         "horde",
-        "tauren"
+        "tauren",
+        "thunderbluff"
       ]
     },
     {
@@ -848,7 +862,8 @@
         "mulgore",
         "ingame",
         "horde",
-        "tauren"
+        "tauren",
+        "thunderbluff"
       ]
     },
     {
@@ -888,7 +903,8 @@
       "tags": [
         "vanilla",
         "elemental",
-        "ingame"
+        "ingame",
+        "ragefire"
       ]
     },
     {
@@ -901,7 +917,11 @@
       "tags": [
         "vanilla",
         "worgen",
-        "ingame"
+        "ingame",
+        "shadowfang",
+        "spooky",
+        "gilneas",
+        "silverpine"
       ]
     },
     {
@@ -943,11 +963,11 @@
         "vanilla",
         "human",
         "ingame",
-        "flat"
+        "spooky"
       ]
     },
     {
-      "id": "loggincamp",
+      "id": "loggingcamp",
       "name": "Eastvale Logging Camp",
       "background": "loggingcamp",
       "foreground": "peasant",
@@ -972,7 +992,9 @@
         "vanilla",
         "teldrassil",
         "ingame",
-        "alliance"
+        "alliance",
+        "elemental",
+        "nightelf"
       ]
     },
     {
@@ -1014,7 +1036,8 @@
       "tags": [
         "vanilla",
         "tirisfal",
-        "ingame"
+        "ingame",
+        "spooky"
       ]
     },
     {
@@ -1028,7 +1051,9 @@
         "vanilla",
         "tirisfal",
         "ingame",
-        "gnoll"
+        "gnoll",
+        "undead",
+        "spooky"
       ]
     },
     {
@@ -1042,7 +1067,8 @@
         "vanilla",
         "tirisfal",
         "ingame",
-        "undead"
+        "undead",
+        "spooky"
       ]
     },
     {
@@ -1056,7 +1082,9 @@
         "vanilla",
         "tirisfal",
         "ingame",
-        "undead"
+        "undead",
+        "undercity",
+        "spooky"
       ]
     },
     {
@@ -1070,7 +1098,9 @@
         "vanilla",
         "tirisfal",
         "ingame",
-        "undead"
+        "undead",
+        "undercity",
+        "spooky"
       ]
     },
     {
@@ -1085,7 +1115,8 @@
         "tirisfal",
         "ingame",
         "scarletmonastery",
-        "flat"
+        "flat",
+        "architecture"
       ]
     },
     {
@@ -1097,7 +1128,6 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "tirisfal",
         "ingame",
         "scarletmonastery",
         "human"
@@ -1142,7 +1172,9 @@
         "tirisfal",
         "horde",
         "undead",
-        "ingame"
+        "ingame",
+        "spooky",
+        "undercity"
       ]
     },
     {
@@ -1157,7 +1189,9 @@
         "tirisfal",
         "horde",
         "undead",
-        "ingame"
+        "ingame",
+        "spooky",
+        "undercity"
       ]
     },
     {
@@ -1172,7 +1206,9 @@
         "tirisfal",
         "horde",
         "undead",
-        "ingame"
+        "ingame",
+        "undercity",
+        "beast"
       ]
     },
     {
@@ -1189,7 +1225,8 @@
         "undead",
         "ingame",
         "ghoul",
-        "zombie"
+        "zombie",
+        "horde"
       ]
     },
     {
@@ -1204,7 +1241,8 @@
         "spooky",
         "undead",
         "ingame",
-        "skeleton"
+        "skeleton",
+        "horde"
       ]
     },
     {
@@ -1234,7 +1272,8 @@
         "vanilla",
         "undead",
         "ingame",
-        "tirisfal"
+        "tirisfal",
+        "spooky"
       ]
     },
     {
@@ -1248,7 +1287,9 @@
         "vanilla",
         "darnassus",
         "nightelf",
-        "ingame"
+        "ingame",
+        "alliance",
+        "teldrassil"
       ]
     },
     {
@@ -1263,7 +1304,9 @@
         "darnassus",
         "nightelf",
         "ingame",
-        "flat"
+        "flat",
+        "teldrassil",
+        "alliance"
       ]
     },
     {
@@ -1277,7 +1320,9 @@
         "vanilla",
         "darkshore",
         "beast",
-        "ingame"
+        "ingame",
+        "nightelf",
+        "alliance"
       ]
     },
     {
@@ -1360,7 +1405,8 @@
         "elwynn",
         "human",
         "ingame",
-        "alliance"
+        "alliance",
+        "stormwind"
       ]
     },
     {
@@ -1375,7 +1421,8 @@
         "elwynn",
         "human",
         "ingame",
-        "alliance"
+        "alliance",
+        "stormwind"
       ]
     },
     {
@@ -1405,7 +1452,8 @@
         "vanilla",
         "dunmorogh",
         "ingame",
-        "beast"
+        "beast",
+        "alliance"
       ]
     },
     {
@@ -1419,7 +1467,8 @@
         "vanilla",
         "dunmorogh",
         "ingame",
-        "trogg"
+        "trogg",
+        "alliance"
       ]
     },
     {
@@ -1433,7 +1482,8 @@
         "vanilla",
         "dunmorogh",
         "ingame",
-        "troll"
+        "troll",
+        "alliance"
       ]
     },
     {
@@ -1447,7 +1497,9 @@
         "vanilla",
         "dunmorogh",
         "ingame",
-        "dwarf"
+        "dwarf",
+        "ironforge",
+        "alliance"
       ]
     },
     {
@@ -1461,7 +1513,9 @@
         "vanilla",
         "dunmorogh",
         "ingame",
-        "dwarf"
+        "dwarf",
+        "ironforge",
+        "alliance"
       ]
     },
     {
@@ -1476,7 +1530,9 @@
         "dunmorogh",
         "ingame",
         "dwarf",
-        "flat"
+        "flat",
+        "ironforge",
+        "alliance"
       ]
     },
     {
@@ -1505,7 +1561,8 @@
         "redridge",
         "ingame",
         "orc",
-        "human"
+        "human",
+        "alliance"
       ]
     },
     {
@@ -1519,7 +1576,8 @@
         "vanilla",
         "redridge",
         "ingame",
-        "human"
+        "human",
+        "architecture"
       ]
     },
     {
@@ -1531,7 +1589,8 @@
       "seasonal": false,
       "tags": [
         "vanilla",
-        "ingame"
+        "ingame",
+        "spooky"
       ]
     },
     {
@@ -1585,7 +1644,8 @@
       "tags": [
         "vanilla",
         "ingame",
-        "human"
+        "human",
+        "alliance"
       ]
     },
     {
@@ -1627,7 +1687,8 @@
         "vanilla",
         "ingame",
         "westfall",
-        "human"
+        "human",
+        "alliance"
       ]
     },
     {
@@ -1641,7 +1702,8 @@
         "vanilla",
         "ingame",
         "westfall",
-        "human"
+        "human",
+        "alliance"
       ]
     },
     {
@@ -1655,7 +1717,8 @@
         "vanilla",
         "ingame",
         "westfall",
-        "elemental"
+        "elemental",
+        "alliance"
       ]
     },
     {
@@ -1669,7 +1732,8 @@
         "vanilla",
         "ingame",
         "westfall",
-        "murloc"
+        "murloc",
+        "alliance"
       ]
     },
     {
@@ -1682,7 +1746,8 @@
       "tags": [
         "vanilla",
         "ingame",
-        "gnome"
+        "gnome",
+        "gnomeregan"
       ]
     },
     {
@@ -1695,7 +1760,8 @@
       "tags": [
         "vanilla",
         "ingame",
-        "gnome"
+        "gnome",
+        "gnomeregan"
       ]
     },
     {
@@ -1708,7 +1774,8 @@
       "tags": [
         "vanilla",
         "ingame",
-        "gnome"
+        "gnome",
+        "gnomeregan"
       ]
     },
     {
@@ -1736,7 +1803,9 @@
         "vanilla",
         "ingame",
         "grell",
-        "teldrassil"
+        "teldrassil",
+        "nightelf",
+        "alliance"
       ]
     },
     {
@@ -1840,7 +1909,10 @@
       "tags": [
         "vanilla",
         "ingame",
-        "worgen"
+        "worgen",
+        "spooky",
+        "gilneas",
+        "silverpine"
       ]
     },
     {
@@ -1853,7 +1925,8 @@
       "tags": [
         "vanilla",
         "ingame",
-        "human"
+        "human",
+        "dalaran"
       ]
     },
     {
@@ -1866,7 +1939,8 @@
       "tags": [
         "vanilla",
         "ingame",
-        "troll"
+        "troll",
+        "zulfarrak"
       ]
     },
     {
@@ -1938,7 +2012,9 @@
         "stormwind",
         "human",
         "elwynn",
-        "flat"
+        "flat",
+        "alliance",
+        "architecture"
       ]
     },
     {
@@ -1966,7 +2042,9 @@
         "vanilla",
         "ingame",
         "dwarf",
-        "flat"
+        "flat",
+        "architecture",
+        "alliance"
       ]
     },
     {
@@ -1979,7 +2057,10 @@
       "tags": [
         "vanilla",
         "ingame",
-        "undead"
+        "undead",
+        "architecture",
+        "spooky",
+        "stratholme"
       ]
     },
     {
@@ -1992,7 +2073,10 @@
       "tags": [
         "vanilla",
         "ingame",
-        "undead"
+        "undead",
+        "zombie",
+        "spooky",
+        "stratholme"
       ]
     },
     {
@@ -2005,7 +2089,226 @@
       "tags": [
         "vanilla",
         "ingame",
-        "undead"
+        "demon",
+        "spooky"
+      ]
+    },
+    {
+      "id": "infernal",
+      "name": "Infernal",
+      "background": "blastedlands",
+      "foreground": "infernal",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "demon"
+      ]
+    },
+    {
+      "id": "sunkentemple",
+      "name": "Sunken Temple",
+      "background": "sunkentemple",
+      "foreground": "dragonspawn",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "dragon"
+      ]
+    },
+    {
+      "id": "wisp",
+      "name": "Wisp",
+      "background": "elfruins",
+      "foreground": "wisp",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "nightelf"
+      ]
+    },
+    {
+      "id": "satyr",
+      "name": "Satyr",
+      "background": "felwood",
+      "foreground": "satyr",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "satyr"
+      ]
+    },
+    {
+      "id": "mauradon",
+      "name": "Mauradon",
+      "background": "mauradon",
+      "foreground": "earthgiant",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "elemental",
+        "maraudon"
+      ]
+    },
+    {
+      "id": "onyxiaslair",
+      "name": "Onyxia's Lair",
+      "background": "onyxiaslair",
+      "foreground": "dragonspawn2",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "dragon"
+      ]
+    },
+    {
+      "id": "onyxia",
+      "name": "Onyxia",
+      "background": "onyxiaslair2",
+      "foreground": "onyxia",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "dragon"
+      ]
+    },
+    {
+      "id": "manafiend",
+      "name": "Mana Fiend",
+      "background": "bluerecluse",
+      "foreground": "manafiend",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "stormwind",
+        "alliance",
+        "human",
+        "mage"
+      ]
+    },
+    {
+      "id": "moltencore",
+      "name": "Molten Core 1",
+      "background": "moltencore",
+      "foreground": "corehound",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "moltencore"
+      ]
+    },
+    {
+      "id": "moltencore2",
+      "name": "Molten Core 2",
+      "background": "moltencore2",
+      "foreground": "moltengiant",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "moltencore",
+        "elemental"
+      ]
+    },
+    {
+      "id": "moltencore3",
+      "name": "Molten Core 3",
+      "background": "moltencore3",
+      "foreground": "fireelemental",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "moltencore",
+        "fireelemental"
+      ]
+    },
+    {
+      "id": "ragnaros",
+      "name": "Ragnaros",
+      "background": "moltencore4",
+      "foreground": "ragnaros",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "moltencore",
+        "elemental"
+      ]
+    },
+    {
+      "id": "blackrockspire",
+      "name": "Blackrock Spire",
+      "background": "blackrockspire",
+      "foreground": "blackrockorc",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "orc",
+        "blackrock"
+      ]
+    },
+    {
+      "id": "blackrockdepths",
+      "name": "Blackrock Depths",
+      "background": "blackrockdepths",
+      "foreground": "dagran",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "dwarf",
+        "blackrock"
+      ]
+    },
+    {
+      "id": "dummy",
+      "name": "Target Dummy",
+      "background": "trainingground",
+      "foreground": "dummy",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "vanilla",
+        "ingame",
+        "human",
+        "stormwind",
+        "alliance"
+      ]
+    },
+    {
+      "id": "lichking",
+      "name": "Lich King",
+      "background": "wotlk/lichking",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "wotlk",
+        "flat"
       ]
     }
   ]

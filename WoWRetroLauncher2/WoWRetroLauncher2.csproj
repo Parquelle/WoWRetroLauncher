@@ -16,6 +16,7 @@
     <None Remove="footer.png" />
     <None Remove="Resources\arrow.png" />
     <None Remove="Resources\arrow_hover.png" />
+    <None Remove="Resources\bannertest.jpg" />
     <None Remove="Resources\bar.png" />
     <None Remove="Resources\blizzicon.png" />
     <None Remove="Resources\bullet.png" />
@@ -23,6 +24,9 @@
     <None Remove="Resources\Buttons\big_disabled.png" />
     <None Remove="Resources\Buttons\big_hover.png" />
     <None Remove="Resources\Buttons\big_press.png" />
+    <None Remove="Resources\Buttons\close.jpg" />
+    <None Remove="Resources\Buttons\close_hover.jpg" />
+    <None Remove="Resources\Buttons\close_press.jpg" />
     <None Remove="Resources\Buttons\red.png" />
     <None Remove="Resources\Buttons\red_disabled.png" />
     <None Remove="Resources\Buttons\red_hover.png" />
@@ -31,6 +35,9 @@
     <None Remove="Resources\Buttons\small_disabled.png" />
     <None Remove="Resources\Buttons\small_hover.png" />
     <None Remove="Resources\Buttons\small_press.png" />
+    <None Remove="Resources\Buttons\storewotlk.png" />
+    <None Remove="Resources\Buttons\storewotlk_hover.png" />
+    <None Remove="Resources\Buttons\storewotlk_press.png" />
     <None Remove="Resources\Buttons\Titles\armory.png" />
     <None Remove="Resources\Buttons\Titles\battlenet.png" />
     <None Remove="Resources\Buttons\Titles\forums.png" />
@@ -65,6 +72,7 @@
     <None Remove="Resources\duskwood.jpg" />
     <None Remove="Resources\footer.png" />
     <None Remove="Resources\gnollcamp.png" />
+    <None Remove="Resources\green.png" />
     <None Remove="Resources\header.png" />
     <None Remove="Resources\highlightBlue.png" />
     <None Remove="Resources\highlightYellow.png" />
@@ -76,6 +84,19 @@
     <None Remove="Resources\parchment.png" />
     <None Remove="Resources\parchment_mask.png" />
     <None Remove="Resources\shadow.png" />
+    <None Remove="Resources\Skins\wotlk-banner.png" />
+    <None Remove="Resources\Skins\wotlk-bot.png" />
+    <None Remove="Resources\Skins\wotlk-botleft.png" />
+    <None Remove="Resources\Skins\wotlk-botright.png" />
+    <None Remove="Resources\Skins\wotlk-footer.png" />
+    <None Remove="Resources\Skins\wotlk-left.png" />
+    <None Remove="Resources\Skins\wotlk-logo.png" />
+    <None Remove="Resources\Skins\wotlk-right.png" />
+    <None Remove="Resources\Skins\wotlk-title.png" />
+    <None Remove="Resources\Skins\wotlk-titlebar.png" />
+    <None Remove="Resources\Skins\wotlk-top.png" />
+    <None Remove="Resources\Skins\wotlk-topleft.png" />
+    <None Remove="Resources\Skins\wotlk-topright.png" />
     <None Remove="Resources\Sounds\dialogUpdate.wav" />
     <None Remove="Resources\splashes.json" />
     <None Remove="Resources\Splashes\Backgrounds\aeriepeak.png" />
@@ -85,9 +106,13 @@
     <None Remove="Resources\Splashes\Backgrounds\basement.png" />
     <None Remove="Resources\Splashes\Backgrounds\blackfathom.png" />
     <None Remove="Resources\Splashes\Backgrounds\blackrock.png" />
+    <None Remove="Resources\Splashes\Backgrounds\blackrockdepths.png" />
+    <None Remove="Resources\Splashes\Backgrounds\blackrockspire.png" />
+    <None Remove="Resources\Splashes\Backgrounds\blastedlands.png" />
     <None Remove="Resources\Splashes\Backgrounds\bloodhoof.png" />
     <None Remove="Resources\Splashes\Backgrounds\bloodhoof2.png" />
     <None Remove="Resources\Splashes\Backgrounds\bloodsail.png" />
+    <None Remove="Resources\Splashes\Backgrounds\bluerecluse.png" />
     <None Remove="Resources\Splashes\Backgrounds\brambleblade.png" />
     <None Remove="Resources\Splashes\Backgrounds\cathedral.png" />
     <None Remove="Resources\Splashes\Backgrounds\centaurhut.png" />
@@ -119,11 +144,13 @@
     <None Remove="Resources\Splashes\Backgrounds\duskwood2.png" />
     <None Remove="Resources\Splashes\Backgrounds\echoisles.png" />
     <None Remove="Resources\Splashes\Backgrounds\elementalcircle.png" />
+    <None Remove="Resources\Splashes\Backgrounds\elfruins.png" />
     <None Remove="Resources\Splashes\Backgrounds\elwynn.png" />
     <None Remove="Resources\Splashes\Backgrounds\elwynn2.png" />
     <None Remove="Resources\Splashes\Backgrounds\elwynn3.png" />
     <None Remove="Resources\Splashes\Backgrounds\elwynn4.png" />
     <None Remove="Resources\Splashes\Backgrounds\fargodeep.png" />
+    <None Remove="Resources\Splashes\Backgrounds\felwood.png" />
     <None Remove="Resources\Splashes\Backgrounds\feralasruins.png" />
     <None Remove="Resources\Splashes\Backgrounds\frostmane.png" />
     <None Remove="Resources\Splashes\Backgrounds\garrick.png" />
@@ -147,12 +174,19 @@
     <None Remove="Resources\Splashes\Backgrounds\lakeshire.png" />
     <None Remove="Resources\Splashes\Backgrounds\lighthouse.png" />
     <None Remove="Resources\Splashes\Backgrounds\loggingcamp.png" />
+    <None Remove="Resources\Splashes\Backgrounds\mauradon.png" />
     <None Remove="Resources\Splashes\Backgrounds\mine.png" />
+    <None Remove="Resources\Splashes\Backgrounds\moltencore.png" />
+    <None Remove="Resources\Splashes\Backgrounds\moltencore2.png" />
+    <None Remove="Resources\Splashes\Backgrounds\moltencore3.png" />
+    <None Remove="Resources\Splashes\Backgrounds\moltencore4.png" />
     <None Remove="Resources\Splashes\Backgrounds\mountains.png" />
     <None Remove="Resources\Splashes\Backgrounds\mulgore.png" />
     <None Remove="Resources\Splashes\Backgrounds\nightelves.png" />
     <None Remove="Resources\Splashes\Backgrounds\northshire.png" />
     <None Remove="Resources\Splashes\Backgrounds\ogremound.png" />
+    <None Remove="Resources\Splashes\Backgrounds\onyxiaslair.png" />
+    <None Remove="Resources\Splashes\Backgrounds\onyxiaslair2.png" />
     <None Remove="Resources\Splashes\Backgrounds\orgrimmar.png" />
     <None Remove="Resources\Splashes\Backgrounds\pumpkinpatch.png" />
     <None Remove="Resources\Splashes\Backgrounds\ragefire.png" />
@@ -183,6 +217,7 @@
     <None Remove="Resources\Splashes\Backgrounds\stratholme2.png" />
     <None Remove="Resources\Splashes\Backgrounds\stromgarde.png" />
     <None Remove="Resources\Splashes\Backgrounds\sunkenship.png" />
+    <None Remove="Resources\Splashes\Backgrounds\sunkentemple.png" />
     <None Remove="Resources\Splashes\Backgrounds\swampofsorrows.png" />
     <None Remove="Resources\Splashes\Backgrounds\teldrassil.png" />
     <None Remove="Resources\Splashes\Backgrounds\teldrassil2.png" />
@@ -194,6 +229,7 @@
     <None Remove="Resources\Splashes\Backgrounds\tiragardekeep.png" />
     <None Remove="Resources\Splashes\Backgrounds\tirisfal.png" />
     <None Remove="Resources\Splashes\Backgrounds\tirisfal2.png" />
+    <None Remove="Resources\Splashes\Backgrounds\trainingground.png" />
     <None Remove="Resources\Splashes\Backgrounds\undercity.png" />
     <None Remove="Resources\Splashes\Backgrounds\undercity2.png" />
     <None Remove="Resources\Splashes\Backgrounds\undercity3.png" />
@@ -209,6 +245,7 @@
     <None Remove="Resources\Splashes\Backgrounds\winterveil.png" />
     <None Remove="Resources\Splashes\Backgrounds\wizardssanctum.png" />
     <None Remove="Resources\Splashes\Backgrounds\wolfden.png" />
+    <None Remove="Resources\Splashes\Backgrounds\wotlk\lichking.png" />
     <None Remove="Resources\Splashes\Backgrounds\zoramstrand.png" />
     <None Remove="Resources\Splashes\Backgrounds\zulfarrak.png" />
     <None Remove="Resources\Splashes\Foregrounds\alarmobot.png" />
@@ -216,12 +253,15 @@
     <None Remove="Resources\Splashes\Foregrounds\anduin.png" />
     <None Remove="Resources\Splashes\Foregrounds\balnazzar.png" />
     <None Remove="Resources\Splashes\Foregrounds\bat.png" />
+    <None Remove="Resources\Splashes\Foregrounds\blackrockorc.png" />
     <None Remove="Resources\Splashes\Foregrounds\bluffwatcherf.png" />
     <None Remove="Resources\Splashes\Foregrounds\bluffwatcherm.png" />
     <None Remove="Resources\Splashes\Foregrounds\burningblade.png" />
     <None Remove="Resources\Splashes\Foregrounds\centaur.png" />
+    <None Remove="Resources\Splashes\Foregrounds\corehound.png" />
     <None Remove="Resources\Splashes\Foregrounds\crab.png" />
     <None Remove="Resources\Splashes\Foregrounds\crate.png" />
+    <None Remove="Resources\Splashes\Foregrounds\dagran.png" />
     <None Remove="Resources\Splashes\Foregrounds\dalaranprotector.png" />
     <None Remove="Resources\Splashes\Foregrounds\darkiron.png" />
     <None Remove="Resources\Splashes\Foregrounds\darkportal.png" />
@@ -229,13 +269,18 @@
     <None Remove="Resources\Splashes\Foregrounds\deathguardf.png" />
     <None Remove="Resources\Splashes\Foregrounds\defiascutpurse.png" />
     <None Remove="Resources\Splashes\Foregrounds\defiasmage.png" />
+    <None Remove="Resources\Splashes\Foregrounds\dragonspawn.png" />
+    <None Remove="Resources\Splashes\Foregrounds\dragonspawn2.png" />
     <None Remove="Resources\Splashes\Foregrounds\druidofthefang.png" />
+    <None Remove="Resources\Splashes\Foregrounds\dummy.png" />
     <None Remove="Resources\Splashes\Foregrounds\duskwoodtownhall.png" />
     <None Remove="Resources\Splashes\Foregrounds\dustdevil.png" />
     <None Remove="Resources\Splashes\Foregrounds\dwarf.png" />
     <None Remove="Resources\Splashes\Foregrounds\earthelemental.png" />
+    <None Remove="Resources\Splashes\Foregrounds\earthgiant.png" />
     <None Remove="Resources\Splashes\Foregrounds\empty.png" />
     <None Remove="Resources\Splashes\Foregrounds\fern.png" />
+    <None Remove="Resources\Splashes\Foregrounds\fireelemental.png" />
     <None Remove="Resources\Splashes\Foregrounds\foulhoof.png" />
     <None Remove="Resources\Splashes\Foregrounds\frostsaber.png" />
     <None Remove="Resources\Splashes\Foregrounds\frosttroll.png" />
@@ -253,6 +298,7 @@
     <None Remove="Resources\Splashes\Foregrounds\guardm.png" />
     <None Remove="Resources\Splashes\Foregrounds\harpy.png" />
     <None Remove="Resources\Splashes\Foregrounds\harvester.png" />
+    <None Remove="Resources\Splashes\Foregrounds\infernal.png" />
     <None Remove="Resources\Splashes\Foregrounds\inmates.png" />
     <None Remove="Resources\Splashes\Foregrounds\innkeeper.png" />
     <None Remove="Resources\Splashes\Foregrounds\ironforgeguardm.png" />
@@ -267,8 +313,10 @@
     <None Remove="Resources\Splashes\Foregrounds\lepergnome.png" />
     <None Remove="Resources\Splashes\Foregrounds\lostone.png" />
     <None Remove="Resources\Splashes\Foregrounds\magetower.png" />
+    <None Remove="Resources\Splashes\Foregrounds\manafiend.png" />
     <None Remove="Resources\Splashes\Foregrounds\miner.png" />
     <None Remove="Resources\Splashes\Foregrounds\moltenelemental.png" />
+    <None Remove="Resources\Splashes\Foregrounds\moltengiant.png" />
     <None Remove="Resources\Splashes\Foregrounds\moonwell.png" />
     <None Remove="Resources\Splashes\Foregrounds\morladim.png" />
     <None Remove="Resources\Splashes\Foregrounds\mountaineer.png" />
@@ -279,6 +327,7 @@
     <None Remove="Resources\Splashes\Foregrounds\ogre2.png" />
     <None Remove="Resources\Splashes\Foregrounds\ogre3.png" />
     <None Remove="Resources\Splashes\Foregrounds\ogre4.png" />
+    <None Remove="Resources\Splashes\Foregrounds\onyxia.png" />
     <None Remove="Resources\Splashes\Foregrounds\orc.png" />
     <None Remove="Resources\Splashes\Foregrounds\orctower.png" />
     <None Remove="Resources\Splashes\Foregrounds\orctower2.png" />
@@ -289,6 +338,7 @@
     <None Remove="Resources\Splashes\Foregrounds\pumpkin.png" />
     <None Remove="Resources\Splashes\Foregrounds\quillboar.png" />
     <None Remove="Resources\Splashes\Foregrounds\quillboar2.png" />
+    <None Remove="Resources\Splashes\Foregrounds\ragnaros.png" />
     <None Remove="Resources\Splashes\Foregrounds\raptor.png" />
     <None Remove="Resources\Splashes\Foregrounds\raptor2.png" />
     <None Remove="Resources\Splashes\Foregrounds\rat.png" />
@@ -297,6 +347,7 @@
     <None Remove="Resources\Splashes\Foregrounds\riverbeast.png" />
     <None Remove="Resources\Splashes\Foregrounds\rothide.png" />
     <None Remove="Resources\Splashes\Foregrounds\sandfury.png" />
+    <None Remove="Resources\Splashes\Foregrounds\satyr.png" />
     <None Remove="Resources\Splashes\Foregrounds\satyr2.png" />
     <None Remove="Resources\Splashes\Foregrounds\scarletcrusader.png" />
     <None Remove="Resources\Splashes\Foregrounds\sentinel.png" />
@@ -328,6 +379,7 @@
     <None Remove="Resources\Splashes\Foregrounds\windmill.png" />
     <None Remove="Resources\Splashes\Foregrounds\windserpent.png" />
     <None Remove="Resources\Splashes\Foregrounds\winterhelper.png" />
+    <None Remove="Resources\Splashes\Foregrounds\wisp.png" />
     <None Remove="Resources\Splashes\Foregrounds\wolf.png" />
     <None Remove="Resources\Splashes\Foregrounds\worgen.png" />
     <None Remove="Resources\Splashes\Foregrounds\worgen2.png" />
@@ -341,6 +393,8 @@
     <None Remove="Resources\title.png" />
     <None Remove="Resources\title_blizz.png" />
     <None Remove="Resources\vanilla_buttonPlay.png" />
+    <None Remove="Resources\wotlk_background_a.png" />
+    <None Remove="Resources\wotlk_background_b.png" />
     <None Remove="Resources\wowheadicon.png" />
     <None Remove="vanilla_buttonPlay.png" />
     <None Remove="Wow.ico" />
@@ -351,19 +405,39 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Resources\Splashes\Backgrounds\crimsonthrone.png" />
-    <Resource Include="Resources\Splashes\Foregrounds\balnazzar.png" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <Resource Include="Resources\bannertest.jpg" />
+    <Resource Include="Resources\Buttons\close.jpg" />
+    <Resource Include="Resources\Buttons\close_hover.jpg" />
+    <Resource Include="Resources\Buttons\close_press.jpg" />
+    <Resource Include="Resources\Buttons\storewotlk.png" />
+    <Resource Include="Resources\Buttons\storewotlk_hover.png" />
+    <Resource Include="Resources\Buttons\storewotlk_press.png" />
+    <Resource Include="Resources\green.png" />
+    <Resource Include="Resources\Skins\wotlk-bot.png" />
+    <Resource Include="Resources\Skins\wotlk-botleft.png" />
+    <Resource Include="Resources\Skins\wotlk-botright.png" />
+    <Resource Include="Resources\Skins\wotlk-footer.png" />
+    <Resource Include="Resources\Skins\wotlk-left.png" />
+    <Resource Include="Resources\Skins\wotlk-logo.png" />
+    <Resource Include="Resources\Skins\wotlk-right.png" />
+    <Resource Include="Resources\Skins\wotlk-title.png" />
+    <Resource Include="Resources\Skins\wotlk-titlebar.png" />
+    <Resource Include="Resources\Skins\wotlk-top.png" />
+    <Resource Include="Resources\Skins\wotlk-topleft.png" />
+    <Resource Include="Resources\Skins\wotlk-topright.png" />
     <Resource Include="Resources\Splashes\Backgrounds\aeriepeak.png" />
     <Resource Include="Resources\Splashes\Backgrounds\arathifarm.png" />
     <Resource Include="Resources\Splashes\Backgrounds\basement.png" />
     <Resource Include="Resources\Splashes\Backgrounds\blackfathom.png" />
     <Resource Include="Resources\Splashes\Backgrounds\blackrock.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\blackrockdepths.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\blackrockspire.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\blastedlands.png" />
     <Resource Include="Resources\Splashes\Backgrounds\bloodsail.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\bluerecluse.png" />
     <Resource Include="Resources\Splashes\Backgrounds\cathedral.png" />
     <Resource Include="Resources\Splashes\Backgrounds\centaurhut.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\crimsonthrone.png" />
     <Resource Include="Resources\Splashes\Backgrounds\dalaran.png" />
     <Resource Include="Resources\Splashes\Backgrounds\darkshore.png" />
     <Resource Include="Resources\Splashes\Backgrounds\deadmines.png" />
@@ -377,6 +451,8 @@
     <Resource Include="Resources\Splashes\Backgrounds\dunmorogh2.png" />
     <Resource Include="Resources\Splashes\Backgrounds\duskwood2.png" />
     <Resource Include="Resources\Splashes\Backgrounds\elementalcircle.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\elfruins.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\felwood.png" />
     <Resource Include="Resources\Splashes\Backgrounds\feralasruins.png" />
     <Resource Include="Resources\Splashes\Backgrounds\frostmane.png" />
     <Resource Include="Resources\Splashes\Backgrounds\gilneanwall.png" />
@@ -394,8 +470,14 @@
     <Resource Include="Resources\Splashes\Backgrounds\kurzencave.png" />
     <Resource Include="Resources\Splashes\Backgrounds\lakeshire.png" />
     <Resource Include="Resources\Splashes\Backgrounds\lighthouse.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\moltencore.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\moltencore2.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\moltencore3.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\moltencore4.png" />
     <Resource Include="Resources\Splashes\Backgrounds\nightelves.png" />
     <Resource Include="Resources\Splashes\Backgrounds\ogremound.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\onyxiaslair.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\onyxiaslair2.png" />
     <Resource Include="Resources\Splashes\Backgrounds\ravenhill.png" />
     <Resource Include="Resources\Splashes\Backgrounds\ravenholdt.png" />
     <Resource Include="Resources\Splashes\Backgrounds\scarletmonastery.png" />
@@ -411,10 +493,12 @@
     <Resource Include="Resources\Splashes\Backgrounds\stratholme2.png" />
     <Resource Include="Resources\Splashes\Backgrounds\stromgarde.png" />
     <Resource Include="Resources\Splashes\Backgrounds\sunkenship.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\sunkentemple.png" />
     <Resource Include="Resources\Splashes\Backgrounds\swampofsorrows.png" />
     <Resource Include="Resources\Splashes\Backgrounds\teldrassil4.png" />
     <Resource Include="Resources\Splashes\Backgrounds\tirisfal.png" />
     <Resource Include="Resources\Splashes\Backgrounds\tirisfal2.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\trainingground.png" />
     <Resource Include="Resources\Splashes\Backgrounds\undercity2.png" />
     <Resource Include="Resources\Splashes\Backgrounds\undercity3.png" />
     <Resource Include="Resources\Splashes\Backgrounds\ventureco.png" />
@@ -423,18 +507,27 @@
     <Resource Include="Resources\Splashes\Backgrounds\westfall2.png" />
     <Resource Include="Resources\Splashes\Backgrounds\westfall3.png" />
     <Resource Include="Resources\Splashes\Backgrounds\winterspring.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\wotlk\lichking.png" />
     <Resource Include="Resources\Splashes\Backgrounds\zoramstrand.png" />
     <Resource Include="Resources\Splashes\Backgrounds\zulfarrak.png" />
     <Resource Include="Resources\Splashes\Foregrounds\alarmobot.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\balnazzar.png" />
     <Resource Include="Resources\Splashes\Foregrounds\bat.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\blackrockorc.png" />
     <Resource Include="Resources\Splashes\Foregrounds\centaur.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\corehound.png" />
     <Resource Include="Resources\Splashes\Foregrounds\crab.png" />
     <Resource Include="Resources\Splashes\Foregrounds\crate.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\dagran.png" />
     <Resource Include="Resources\Splashes\Foregrounds\dalaranprotector.png" />
     <Resource Include="Resources\Splashes\Foregrounds\darkiron.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\dragonspawn.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\dragonspawn2.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\dummy.png" />
     <Resource Include="Resources\Splashes\Foregrounds\duskwoodtownhall.png" />
     <Resource Include="Resources\Splashes\Foregrounds\dustdevil.png" />
     <Resource Include="Resources\Splashes\Foregrounds\earthelemental.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\fireelemental.png" />
     <Resource Include="Resources\Splashes\Foregrounds\frostsaber.png" />
     <Resource Include="Resources\Splashes\Foregrounds\frosttroll.png" />
     <Resource Include="Resources\Splashes\Foregrounds\ghost.png" />
@@ -445,12 +538,15 @@
     <Resource Include="Resources\Splashes\Foregrounds\guardf.png" />
     <Resource Include="Resources\Splashes\Foregrounds\guardm.png" />
     <Resource Include="Resources\Splashes\Foregrounds\harvester.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\infernal.png" />
     <Resource Include="Resources\Splashes\Foregrounds\ironforgeguardm.png" />
     <Resource Include="Resources\Splashes\Foregrounds\kurzen.png" />
     <Resource Include="Resources\Splashes\Foregrounds\lasher.png" />
     <Resource Include="Resources\Splashes\Foregrounds\lepergnome.png" />
     <Resource Include="Resources\Splashes\Foregrounds\lostone.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\manafiend.png" />
     <Resource Include="Resources\Splashes\Foregrounds\miner.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\moltengiant.png" />
     <Resource Include="Resources\Splashes\Foregrounds\moonwell.png" />
     <Resource Include="Resources\Splashes\Foregrounds\morladim.png" />
     <Resource Include="Resources\Splashes\Foregrounds\murloc2.png" />
@@ -460,12 +556,15 @@
     <Resource Include="Resources\Splashes\Foregrounds\ogre2.png" />
     <Resource Include="Resources\Splashes\Foregrounds\ogre3.png" />
     <Resource Include="Resources\Splashes\Foregrounds\ogre4.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\onyxia.png" />
     <Resource Include="Resources\Splashes\Foregrounds\pirate.png" />
     <Resource Include="Resources\Splashes\Foregrounds\polarbear.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\ragnaros.png" />
     <Resource Include="Resources\Splashes\Foregrounds\redridgeorc.png" />
     <Resource Include="Resources\Splashes\Foregrounds\redridgetownhall.png" />
     <Resource Include="Resources\Splashes\Foregrounds\rothide.png" />
     <Resource Include="Resources\Splashes\Foregrounds\sandfury.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\satyr.png" />
     <Resource Include="Resources\Splashes\Foregrounds\satyr2.png" />
     <Resource Include="Resources\Splashes\Foregrounds\scarletcrusader.png" />
     <Resource Include="Resources\Splashes\Foregrounds\sentinelhill.png" />
@@ -485,6 +584,7 @@
     <Resource Include="Resources\Splashes\Foregrounds\waterelemental.png" />
     <Resource Include="Resources\Splashes\Foregrounds\whitemane.png" />
     <Resource Include="Resources\Splashes\Foregrounds\windmill.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\wisp.png" />
     <Resource Include="Resources\Splashes\Foregrounds\worgen2.png" />
     <Resource Include="Resources\Splashes\Foregrounds\yeti.png" />
     <Resource Include="Resources\Splashes\Foregrounds\zombie.png" />
@@ -705,10 +805,21 @@
     <Resource Include="Resources\title.png" />
     <Resource Include="Resources\title_blizz.png" />
     <Resource Include="Resources\vanilla_buttonPlay.png" />
+    <Resource Include="Resources\wotlk_background_a.png" />
+    <Resource Include="Resources\wotlk_background_b.png" />
     <Resource Include="Resources\wowheadicon.png" />
     <Resource Include="Styles.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Splashes\Backgrounds\mauradon.png" />
+    <Resource Include="Resources\Splashes\Foregrounds\earthgiant.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Skins\wotlk-banner.png" />
   </ItemGroup>
 
   <ItemGroup>

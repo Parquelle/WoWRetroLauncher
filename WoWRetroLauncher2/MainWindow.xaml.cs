@@ -98,11 +98,11 @@ namespace WoWRetroLauncher2
             soundPlayer = new SoundPlayer();
 
             splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
-            if (Properties.Settings.Default.randomSplashes)
+            if (Settings.Default.randomSplashes)
                 ApplySplash(splashData.splashes[new Random().Next(0, splashData.splashes.Count)]);
             else
-                ApplySplash(splashData.splashes.Find(x => x.id.Equals(Properties.Settings.Default.selectedSplash)));
-            Properties.Settings.Default.SettingsLoaded += OnSettingsLoad;
+                ApplySplash(splashData.splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash)));
+            Settings.Default.SettingsLoaded += OnSettingsLoad;
             this.ContentRendered += OnSettingsLoad;
 
             AssignButton("LinkBnet", OpenBnet);
@@ -113,12 +113,17 @@ namespace WoWRetroLauncher2
             AssignMenuButton("MenuOptions", OpenSettings);
             AssignDropdown("GameVersions", OnVersionSelect);
 
+            ((Grid) FindName("Titlebar")).MouseDown += OnMouseDownHeader;
+
 
             CheckConnection();
 
             GetBlizzardNewsData();
             GetBlizzardTrackerData();
             GetWowheadNewsData();
+
+            ((Grid)FindName("Vanilla")).Visibility = Visibility.Collapsed;
+            WindowStyle = WindowStyle.None;
         }
 
         private async void CheckConnection()
@@ -130,20 +135,20 @@ namespace WoWRetroLauncher2
                 response.EnsureSuccessStatusCode();
                 string responseBody = await response.Content.ReadAsStringAsync();
 
-                if (Properties.Settings.Default.checkUpdatesOnStartup)
+                if (Settings.Default.checkUpdatesOnStartup)
                 {
                     CheckForSoftwareUpdates(false);
                 }
                 GetOnlineSplashInformation();
             } catch(Exception e)
             {
-                if(Properties.Settings.Default.warnOnNoConnection)
+                if(Settings.Default.warnOnNoConnection)
                 {
-                    if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogError).Play();
+                    if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogError).Play();
                     NoConnectionWarning dialog = new NoConnectionWarning();
                     dialog.Owner = this;
                     dialog.ShowDialog();
-                    if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
+                    if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
                 }
             }
         }
@@ -180,23 +185,23 @@ namespace WoWRetroLauncher2
                 if (versionNumber < int.Parse(responseBody.Split("\n")[0]))
                 {
                     dialog = new LauncherUpdateAvailableDialog();
-                    if (Properties.Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+                    if (Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogOpen).Play();
                     dialog.Owner = this;
                     dialog.ShowDialog();
                 } else if(showUpToDateDialog)
                 {
-                    if (Properties.Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+                    if (Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogOpen).Play();
                     dialog.Owner = this;
                     dialog.ShowDialog();
-                    if (Properties.Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogClose).Play();
+                    if (Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogClose).Play();
                 }
             } catch(HttpRequestException e)
             {
-                if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+                if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
                 NoConnectionWarning dialog = new NoConnectionWarning();
                 dialog.Owner = this;
                 dialog.ShowDialog();
-                if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
+                if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
             }
         }
 
@@ -249,13 +254,13 @@ namespace WoWRetroLauncher2
                     hyperLink.NavigateUri = new Uri($"https://eu.forums.blizzard.com/en/wow/{data.posts[_postIndex].url}");
                     hyperLink.Inlines.Add(data.posts[_postIndex].topic_title);
                     hyperLink.RequestNavigate += OnHyperlinkClick;
-                    hyperLink.Style = FindResource("BlizzLink") as Style;
-                    ((TextBlock)FindName($"News2_{i}")).Text = "";
-                    ((TextBlock)FindName($"News2_{i}")).Inlines.Add(hyperLink);
+                    hyperLink.Style = FindResource("WotlkBlizzLink") as Style;
+                    ((TextBlock)FindName($"WotlkNews2_{i}")).Text = "";
+                    ((TextBlock)FindName($"WotlkNews2_{i}")).Inlines.Add(hyperLink);
                     _postIndex++;
                 }
             } catch {
-                ((TextBlock)FindName("News2_1")).Text = "Error loading news";
+                ((TextBlock)FindName("WotlkNews2_1")).Text = "Error loading news";
             }
         }
 
@@ -278,14 +283,15 @@ namespace WoWRetroLauncher2
                         hyperLink.NavigateUri = new Uri(data.Channel.Item[i - 1].Link);
                         hyperLink.Inlines.Add(data.Channel.Item[i - 1].Title);
                         hyperLink.RequestNavigate += OnHyperlinkClick;
-                        ((TextBlock)FindName($"News3_{i}")).Text = "";
-                        ((TextBlock)FindName($"News3_{i}")).Inlines.Add(hyperLink);
+                        hyperLink.Style = FindResource("WotlkLink") as Style;                       // Only for WOTLK
+                        ((TextBlock)FindName($"WotlkNews3_{i}")).Text = "";
+                        ((TextBlock)FindName($"WotlkNews3_{i}")).Inlines.Add(hyperLink);
                     }
                 }
             }
             catch
             {
-                ((TextBlock)FindName("News3_1")).Text = "Error loading news";
+                ((TextBlock)FindName("WotlkNews3_1")).Text = "Error loading news";
             }
         }
 
@@ -329,8 +335,8 @@ namespace WoWRetroLauncher2
                 ((TextBlock)FindName("VersionWarning")).Text = "(UPDATE REQUIRED)";
             }
 
-            Properties.Settings.Default.version = selectedVersion;
-            Properties.Settings.Default.Save();
+            Settings.Default.version = selectedVersion;
+            Settings.Default.Save();
         }
 
         private void OpenSettings(object sender, RoutedEventArgs e)
@@ -341,7 +347,7 @@ namespace WoWRetroLauncher2
             window.Closed += OnSettingsLoad;
 
             soundPlayer = new SoundPlayer(Properties.Resources.SettingsClose);
-            if (Properties.Settings.Default.interfaceSounds) soundPlayer.Play();
+            if (Settings.Default.interfaceSounds) soundPlayer.Play();
         }
 
         public static MainWindow GetInstance() { return instance; }
@@ -359,18 +365,18 @@ namespace WoWRetroLauncher2
         private void ValidateGameVersions()
         {
             ((ComboBox)FindName("GameVersions")).Items.Clear();
-            if (Properties.Settings.Default.gamepath.Length > 0)
+            if (Settings.Default.gamepath.Length > 0)
             {
                 foreach (string loopVersion in gameVersions.Keys)
                 {
-                    if (File.Exists($"{Properties.Settings.Default.gamepath}/{loopVersion}/{gameVersions[loopVersion].executableName}"))
+                    if (File.Exists($"{Settings.Default.gamepath}/{loopVersion}/{gameVersions[loopVersion].executableName}"))
                     {
                         ((ComboBox)FindName("GameVersions")).Items.Add(gameVersions[loopVersion].displayName);
                         GameVersion _version = gameVersions[loopVersion];
                         _version.found = true;
-                        _version.version = int.Parse(FileVersionInfo.GetVersionInfo($"{Properties.Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion.Replace(".", ""));
+                        _version.version = int.Parse(FileVersionInfo.GetVersionInfo($"{Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion.Replace(".", ""));
 
-                        string[] _splitVersionName = FileVersionInfo.GetVersionInfo($"{Properties.Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion.Split(".");
+                        string[] _splitVersionName = FileVersionInfo.GetVersionInfo($"{Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion.Split(".");
                         string _versionName = _splitVersionName[0];
                         for (int i = 1; i < _splitVersionName.Length; i++)
                         {
@@ -392,12 +398,12 @@ namespace WoWRetroLauncher2
             {
                 ((ComboBox)FindName("GameVersions")).IsEnabled = true;
 
-                if(Properties.Settings.Default.version.Length > 0)
+                if(Settings.Default.version.Length > 0)
                 {
-                    if(gameVersions.ContainsKey(Properties.Settings.Default.version) && ((ComboBox)FindName("GameVersions")).Items.Contains(gameVersions[Properties.Settings.Default.version].displayName))
+                    if(gameVersions.ContainsKey(Settings.Default.version) && ((ComboBox)FindName("GameVersions")).Items.Contains(gameVersions[Settings.Default.version].displayName))
                     {
-                        ((ComboBox)FindName("GameVersions")).SelectedValue = gameVersions[Properties.Settings.Default.version].displayName;
-                        selectedVersion = Properties.Settings.Default.version;
+                        ((ComboBox)FindName("GameVersions")).SelectedValue = gameVersions[Settings.Default.version].displayName;
+                        selectedVersion = Settings.Default.version;
                         ((Button)FindName("Play")).IsEnabled = true;
 
                         ((TextBlock)FindName("VersionLabel")).Text = gameVersions[selectedVersion].versionName;
@@ -407,12 +413,12 @@ namespace WoWRetroLauncher2
             }
             else
             {
-                if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+                if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
                 MissingGamePathDialog dialog = new MissingGamePathDialog();
                 dialog.Owner = this;
                 dialog.Closed += OnSettingsLoad;
                 dialog.ShowDialog();
-                if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
+                if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
             }
 
         }
@@ -422,7 +428,7 @@ namespace WoWRetroLauncher2
             if (Environment.TickCount - lastPlay < 5000)
                 return;
 
-            if (Properties.Settings.Default.playSound) new SoundPlayer(Properties.Resources.Play).Play();
+            if (Settings.Default.playSound) new SoundPlayer(Properties.Resources.Play).Play();
             lastPlay = Environment.TickCount;
 
 
@@ -432,7 +438,7 @@ namespace WoWRetroLauncher2
             else if (selectedVersion.Contains("_classic_")) _executable = "WowClassic.exe";
 
             Process game = new Process();
-            game.StartInfo.FileName = $"{Properties.Settings.Default.gamepath}/{selectedVersion}/{_executable}";
+            game.StartInfo.FileName = $"{Settings.Default.gamepath}/{selectedVersion}/{_executable}";
             game.Start();
 
             this.WindowState = WindowState.Minimized;
@@ -441,32 +447,32 @@ namespace WoWRetroLauncher2
         private void OpenBnet(object sender, RoutedEventArgs e)
         {
             Process bnet = new Process();
-            bnet.StartInfo.FileName = $"{Properties.Settings.Default.gamepath}/World of Warcraft Launcher.exe";
+            bnet.StartInfo.FileName = $"{Settings.Default.gamepath}/World of Warcraft Launcher.exe";
             bnet.Start();
         }
 
         private void PlayLightButtonSound(object sender, EventArgs e) 
         {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
 
         private void PlayButtonSound(object sender, EventArgs e)
         {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClick).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClick).Play();
         }
 
         private void PlayHoverSound(object sender, EventArgs e)
         {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
 
         private void OpenInfo(object sender, RoutedEventArgs e)
         {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogOpen).Play();
             InfoDialog dialog = new InfoDialog();
             dialog.Owner = this;
             dialog.ShowDialog();
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
         }
 
         private void OpenGithub(object sender, RoutedEventArgs e) { OpenLink("https://parquelle.github.io/WoWRetroLauncher"); }
@@ -535,18 +541,24 @@ namespace WoWRetroLauncher2
                 }
 
 
-                if(Properties.Settings.Default.warnOnOutdatedGame)
+                if(Settings.Default.warnOnOutdatedGame)
                 {
-                    if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogUpdate).Play();
+                    if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogUpdate).Play();
                     GameUpdatesAvailableDialog dialog = new GameUpdatesAvailableDialog();
                     dialog.Owner = this;
                     dialog.ShowDialog();
-                    if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
+                    if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
                 }
             } catch(Exception e)
             {
 
             }
+        }
+
+        private void OnMouseDownHeader(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Left)
+                this.DragMove();
         }
 
         public void ApplySplash(Splash splash)
@@ -566,8 +578,8 @@ namespace WoWRetroLauncher2
             if (currentSplash.seasonal && !cachedSplash.overwriteSeasonals) return;
 
             // If text exists AND text is allowed AND either it can overwrite, or it can't overwrite but there is no text already anyway
-            bool textAllowed = Properties.Settings.Default.allowDeveloperSplashText && (cachedSplash.overwriteText || cachedSplash.emptyText);
-            bool imageAllowed = cachedSplash.hasImage && Properties.Settings.Default.allowDeveloperSplashImages;
+            bool textAllowed = Settings.Default.allowDeveloperSplashText && (cachedSplash.overwriteText || cachedSplash.emptyText);
+            bool imageAllowed = cachedSplash.hasImage && Settings.Default.allowDeveloperSplashImages;
 
             // If text is ok AND either it doesn't need an image, or it does but there is an image anyway
             if (textAllowed && (!cachedSplash.requireImage || imageAllowed))
