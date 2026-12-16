@@ -42,7 +42,7 @@
         </Menu>
         <WrapPanel>
             <Grid Margin="1,1,1,1" Name="Vanilla" Visibility="Collapsed">
-                <Image Name="SplashBackground2" Source="/Resources/duskwood.jpg" Stretch="UniformToFill"/>
+                <Image Name="SplashBackground" Source="/Resources/duskwood.jpg" Stretch="UniformToFill"/>
 
                 <Rectangle Width="900" Height="487" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,128">
                     <Rectangle.Fill>
@@ -198,7 +198,7 @@
                 </StackPanel>
 
 
-                <Rectangle Width="auto" Height="48" VerticalAlignment="Top" Margin="0,16,0,0">
+                <Rectangle Width="auto" Height="48" VerticalAlignment="Top">
                     <Rectangle.Fill>
                         <ImageBrush ImageSource="/Resources/header.png"
                             Viewport="0, 0, 257, 48"
@@ -208,10 +208,10 @@
                     </Rectangle.Fill>
                 </Rectangle>
 
-                <Image Source="/Resources/cornerTopLeft.png" HorizontalAlignment="Left" VerticalAlignment="Top" Width="80" Height="82" Margin="0, 64"/>
-                <Image Source="/Resources/cornerTopRight.png" HorizontalAlignment="Right" VerticalAlignment="Top" Width="80" Height="82" Margin="0, 64"/>
+                <Image Source="/Resources/cornerTopLeft.png" HorizontalAlignment="Left" VerticalAlignment="Top" Width="80" Height="82" Margin="0, 48"/>
+                <Image Source="/Resources/cornerTopRight.png" HorizontalAlignment="Right" VerticalAlignment="Top" Width="80" Height="82" Margin="0, 48"/>
 
-                <Image Name="SplashForeground2" Source="/Resources/stitches.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,128" />
+                <Image Name="SplashForeground" Source="/Resources/stitches.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,128" />
 
                 <Image Source="/Resources/shadow.png" Width="560" Height="560"  HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,128"/>
                 <Image Source="/Resources/cornerBottomLeft.png" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="80" Height="82" Margin="0, 128"/>
@@ -223,11 +223,7 @@
                     <TextBlock Name="VersionWarning" Foreground="Red" Margin="8, 0"></TextBlock>
                 </StackPanel>
 
-                <Rectangle Width="266" Height="108" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 24, 0, 0">
-                    <Rectangle.Fill>
-                        <ImageBrush ImageSource="/Resources/logo_1.png" />
-                    </Rectangle.Fill>
-                </Rectangle>
+                <Image Source="/Resources/logo_1.png" Width="266" Height="108" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 8" />
 
                 <Rectangle Width="auto" Height="15" VerticalAlignment="Bottom" Margin="0, 0, 0, 114">
                     <Rectangle.Fill>
@@ -299,14 +295,14 @@
                 </DockPanel>
             </Grid>
             <Grid Name="Wotlk">
-                <Image Name="SplashBackground" Source="/Resources/Splashes/Backgrounds/wotlk/lichking.png" Stretch="UniformToFill" Margin="15, 41, 15, 120" />
-                <Image Source="/Resources/wotlk_background_a.png" Margin="15, 41, 15, 120"  Stretch="UniformToFill"/>
-                <Image Name="SplashForeground" Source="/Resources/Splashes/Foregrounds/empty.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="15,0,0,128" />
-                <Image Source="/Resources/wotlk_background_b.png" Margin="15, 41, 15, 120"  Stretch="UniformToFill"/>
+                <Image Name="SplashBackground2" Source="/Resources/Splashes/Backgrounds/wotlk/lichking.png" Stretch="UniformToFill" Margin="15, 41, 15, 120" />
+                <Image Source="/Resources/wotlk_background_a.png" Margin="15, 25, 15, 120"  Stretch="UniformToFill"/>
+                <Image Name="SplashForeground2" Source="/Resources/Splashes/Foregrounds/empty.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="15,0,0,128" />
+                <Image Source="/Resources/wotlk_background_b.png" Margin="15, 25, 15, 120"  Stretch="UniformToFill"/>
                 <Image Source="/Resources/Splashes/Texts/wotlk.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,128" />
 
 
-                <Button HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource ResourceKey=StoreWotlk}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" Margin="40" />
+                <Button HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource ResourceKey=StoreWotlk}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" Margin="24" />
 
                 <Rectangle Width="19" Height="Auto" HorizontalAlignment="Left" Margin="-2, 4">
                     <Rectangle.Fill>
@@ -327,7 +323,7 @@
                             TileMode="Tile"/>
                     </Rectangle.Fill>
                 </Rectangle>
-                <Rectangle Height="25" Width="Auto" VerticalAlignment="Top" Margin="0, 16">
+                <Rectangle Height="25" Width="Auto" VerticalAlignment="Top">
                     <Rectangle.Fill>
                         <ImageBrush ImageSource="/Resources/skins/wotlk-top.png"
                             Viewport="0, 0, 444, 25"
@@ -338,7 +334,7 @@
                 </Rectangle>
 
 
-                <Rectangle Width="auto" Height="57" VerticalAlignment="Bottom" Margin="0,0,0,58">
+                <Rectangle Width="auto" Height="57" VerticalAlignment="Bottom" Margin="0,0,0,72">
                     <Rectangle.Fill>
                         <ImageBrush ImageSource="/Resources/skins/wotlk-footer.png"
                             Viewport="0, 0, 186, 57"
@@ -348,19 +344,19 @@
                     </Rectangle.Fill>
                 </Rectangle>
 
-                <Rectangle Width="auto" Height="123" VerticalAlignment="Bottom" Margin="0,0,0,0">
+                <Rectangle Width="auto" Height="144" VerticalAlignment="Bottom" Margin="0,0,0,0">
                     <Rectangle.Fill>
                         <ImageBrush ImageSource="/Resources/skins/wotlk-bot.png"
-                            Viewport="0, 0, 83, 123"
+                            Viewport="0, 0, 83, 144"
                             Stretch="Fill"
                             ViewportUnits="Absolute"
                             TileMode="Tile"/>
                     </Rectangle.Fill>
                 </Rectangle>
-                <Image Source="/Resources/skins/wotlk-topleft.png" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-2, 16"/>
-                <Image Source="/Resources/skins/wotlk-botleft.png" Width="384" Height="128" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-2, 0"/>
-                <Image Source="/Resources/skins/wotlk-topright.png" Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-4, 16"/>
-                <Image Source="/Resources/skins/wotlk-botright.png" Width="384" Height="128" HorizontalAlignment="right" VerticalAlignment="Bottom" Margin="-4, 0"/>
+                <Image Source="/Resources/skins/wotlk-topleft.png" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-2, 0"/>
+                <Image Source="/Resources/skins/wotlk-botleft.png" Width="384" Height="144" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-2, 0"/>
+                <Image Source="/Resources/skins/wotlk-topright.png" Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-4, 0"/>
+                <Image Source="/Resources/skins/wotlk-botright.png" Width="384" Height="144" HorizontalAlignment="right" VerticalAlignment="Bottom" Margin="-4, 0"/>
                 
                 
 
@@ -387,7 +383,7 @@
                             Blizz tracker
                         </Label>
 
-                        <Rectangle Width="38" Height="35"  Margin="26,48,0,0">
+                        <Rectangle Width="38" Height="35"  Margin="32,48,0,0">
                             <Rectangle.Fill>
                                 <ImageBrush ImageSource="/Resources/blizzicon.png"/>
                             </Rectangle.Fill>
@@ -439,7 +435,7 @@
                             Wowhead News
                         </Label>
 
-                        <Rectangle Width="38" Height="35"  Margin="26,48,0,0">
+                        <Rectangle Width="38" Height="35"  Margin="32,48,0,0">
                             <Rectangle.Fill>
                                 <ImageBrush ImageSource="/Resources/wowheadicon.png"/>
                             </Rectangle.Fill>
@@ -486,8 +482,9 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Height="114">
-                    <StackPanel Margin="18,18,0,0">
+                    <StackPanel Margin="18,28,0,0">
                         <ComboBox Template="{DynamicResource Dropdown}" 
+                          Name="WotlkGameVersions"
                           Width="200" Height="34" 
                           Margin="0,0,0,0" 
                           Background="Black" Foreground="White" 
@@ -507,7 +504,7 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Height="114">
-                    <StackPanel Margin="0,18,0,0">
+                    <StackPanel Margin="0,22,0,0">
                         <Button HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
                             <Image Source="/Resources/Buttons/Titles/forums.png" />
                         </Button>
@@ -515,7 +512,7 @@
                             <Image Source="/Resources/Buttons/Titles/armory.png" />
                         </Button>
                     </StackPanel>
-                    <StackPanel Margin="0,18,0,0">
+                    <StackPanel Margin="0,22,0,0">
                         <Button HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
                             <Image Source="/Resources/Buttons/Titles/news.png" />
                         </Button>
@@ -523,9 +520,9 @@
                             <Image Source="/Resources/Buttons/Titles/support.png" />
                         </Button>
                     </StackPanel>
-                    <Button Style="{StaticResource ResourceKey=PlayButton}" IsEnabled="False" Click="EnterGame" MouseEnter="PlayHoverSound">
+                    <Button Style="{StaticResource ResourceKey=PlayButtonWotlk}" IsEnabled="False" Click="EnterGame" MouseEnter="PlayHoverSound" Margin="0, -24, 0, 0"/>
 
-                    </Button>
+
                 </StackPanel>
 
                 <Image Source="/Resources/Skins/wotlk-logo.png" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 24, 0, 0" Width="266"/>

@@ -21,6 +21,10 @@
     <None Remove="Resources\blizzicon.png" />
     <None Remove="Resources\bullet.png" />
     <None Remove="Resources\Buttons\big.png" />
+    <None Remove="Resources\Buttons\bigwotlk.png" />
+    <None Remove="Resources\Buttons\bigwotlk_disabled.png" />
+    <None Remove="Resources\Buttons\bigwotlk_hover.png" />
+    <None Remove="Resources\Buttons\bigwotlk_press.png" />
     <None Remove="Resources\Buttons\big_disabled.png" />
     <None Remove="Resources\Buttons\big_hover.png" />
     <None Remove="Resources\Buttons\big_press.png" />
@@ -406,12 +410,17 @@
 
   <ItemGroup>
     <Resource Include="Resources\bannertest.jpg" />
+    <Resource Include="Resources\Buttons\bigwotlk.png" />
+    <Resource Include="Resources\Buttons\bigwotlk_disabled.png" />
+    <Resource Include="Resources\Buttons\bigwotlk_hover.png" />
+    <Resource Include="Resources\Buttons\bigwotlk_press.png" />
     <Resource Include="Resources\Buttons\close.jpg" />
     <Resource Include="Resources\Buttons\close_hover.jpg" />
     <Resource Include="Resources\Buttons\close_press.jpg" />
     <Resource Include="Resources\Buttons\storewotlk.png" />
     <Resource Include="Resources\Buttons\storewotlk_hover.png" />
     <Resource Include="Resources\Buttons\storewotlk_press.png" />
+    <Resource Include="Resources\Buttons\Titles\playwotlk.png" />
     <Resource Include="Resources\green.png" />
     <Resource Include="Resources\Skins\wotlk-bot.png" />
     <Resource Include="Resources\Skins\wotlk-botleft.png" />

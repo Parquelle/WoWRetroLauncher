@@ -122,8 +122,10 @@ namespace WoWRetroLauncher2
             GetBlizzardTrackerData();
             GetWowheadNewsData();
 
-            ((Grid)FindName("Vanilla")).Visibility = Visibility.Collapsed;
-            WindowStyle = WindowStyle.None;
+            ((Grid)FindName("Vanilla")).Visibility = Visibility.Visible;
+            ((Grid)FindName("Wotlk")).Visibility = Visibility.Collapsed;
+            ((Grid)FindName("Titlebar")).Visibility = Visibility.Collapsed;
+            //WindowStyle = WindowStyle.None;
         }
 
         private async void CheckConnection()
@@ -254,13 +256,13 @@ namespace WoWRetroLauncher2
                     hyperLink.NavigateUri = new Uri($"https://eu.forums.blizzard.com/en/wow/{data.posts[_postIndex].url}");
                     hyperLink.Inlines.Add(data.posts[_postIndex].topic_title);
                     hyperLink.RequestNavigate += OnHyperlinkClick;
-                    hyperLink.Style = FindResource("WotlkBlizzLink") as Style;
-                    ((TextBlock)FindName($"WotlkNews2_{i}")).Text = "";
-                    ((TextBlock)FindName($"WotlkNews2_{i}")).Inlines.Add(hyperLink);
+                    hyperLink.Style = FindResource("BlizzLink") as Style;
+                    ((TextBlock)FindName($"News2_{i}")).Text = "";
+                    ((TextBlock)FindName($"News2_{i}")).Inlines.Add(hyperLink);
                     _postIndex++;
                 }
             } catch {
-                ((TextBlock)FindName("WotlkNews2_1")).Text = "Error loading news";
+                ((TextBlock)FindName("News2_1")).Text = "Error loading news";
             }
         }
 
@@ -283,15 +285,15 @@ namespace WoWRetroLauncher2
                         hyperLink.NavigateUri = new Uri(data.Channel.Item[i - 1].Link);
                         hyperLink.Inlines.Add(data.Channel.Item[i - 1].Title);
                         hyperLink.RequestNavigate += OnHyperlinkClick;
-                        hyperLink.Style = FindResource("WotlkLink") as Style;                       // Only for WOTLK
-                        ((TextBlock)FindName($"WotlkNews3_{i}")).Text = "";
-                        ((TextBlock)FindName($"WotlkNews3_{i}")).Inlines.Add(hyperLink);
+                        //hyperLink.Style = FindResource("WotlkLink") as Style;                       // Only for WOTLK
+                        ((TextBlock)FindName($"News3_{i}")).Text = "";
+                        ((TextBlock)FindName($"News3_{i}")).Inlines.Add(hyperLink);
                     }
                 }
             }
             catch
             {
-                ((TextBlock)FindName("WotlkNews3_1")).Text = "Error loading news";
+                ((TextBlock)FindName("News3_1")).Text = "Error loading news";
             }
         }
 
