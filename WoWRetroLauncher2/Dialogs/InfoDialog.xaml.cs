@@ -18,21 +18,11 @@ namespace WoWRetroLauncher2
     /// <summary>
     /// Interaction logic for InfoDialog.xaml
     /// </summary>
-    public partial class InfoDialog : Window
+    public partial class InfoDialog : LauncherWindow
     {
         public InfoDialog()
         {
             InitializeComponent();
-        }
-
-        public void Close(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void PlayHoverSound(object sender, MouseEventArgs e)
-        {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
     }
 }

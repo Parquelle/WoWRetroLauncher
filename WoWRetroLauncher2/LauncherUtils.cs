@@ -1,0 +1,312 @@
+﻿using Microsoft.Win32;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Media;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using WoWRetroLauncher2.Properties;
+
+namespace WoWRetroLauncher2
+{
+    public class LauncherUtils
+    {
+        private static LauncherUtils instance;
+
+        public int launcherVersionNumber = 10;
+        public string launcherVersionName = "2.0.0";
+
+        private Dictionary<string, GameVersion> gameVersions;
+        private string selectedGameVersion;
+
+
+        private Splash currentSplash;
+        private SplashData splashData;
+        private OnlineSplashData onlineSplashData;
+
+
+        private Dictionary<NewsDataType, string> newsMap;
+
+        public event EventHandler<GamePathValidatedEventArgs> GamePathValidatedEvent;
+        public event EventHandler<GameVersionSelectEventArgs> GameVersionSelectEvent;
+        public event EventHandler SplashesLoadedEvent;
+        public event EventHandler SplashUpdatedEvent;
+        public event EventHandler OnlineSplashDownloadedEvent;
+        public event EventHandler NewsUpdateEvent;
+        public event EventHandler NewsDownloadedEvent;
+
+
+        public LauncherUtils()
+        {
+            if (instance == null)
+                instance = this;
+            else return;
+
+            Init();
+        }
+
+        public static LauncherUtils GetInstance()
+        {
+            if (instance == null)
+                instance = new LauncherUtils();
+
+            return instance;
+        }
+
+        public void Init()
+        {
+            gameVersions = new Dictionary<string, GameVersion>
+            {
+                {"_retail_", new GameVersion("_retail_", "Retail", "Wow.exe", "wow") },
+                {"_classic_era_", new GameVersion("_classic_era_", "Classic", "WowClassic.exe", "wow_classic_era") },
+                {"_classic_", new GameVersion("_classic_", "MoP Classic", "WowClassic.exe", "wow_classic") },
+                {"_anniversary_", new GameVersion("_anniversary_", "TBC Anniversary", "WowClassic.exe", "wow_anniversary") },
+                {"_forever_", new GameVersion("_forever_", "Forever", "Wow.exe", "wowf") },
+                {"_ptr_", new GameVersion("_ptr_", "PTR: Retail", "WowT.exe", "wowt") },
+                {"_xptr_", new GameVersion("_xptr_", "PTR: Retail 2", "WowT.exe", "wowxptr") },
+                {"_classic_era_ptr_", new GameVersion("_classic_era_ptr_", "PTR: Classic", "WowClassicT.exe", "wow_classic_era_ptr") },
+                {"_classic_ptr_", new GameVersion("_classic_ptr_", "PTR: MoP Classic", "WowClassicT.exe", "wow_classic_ptr") },
+                {"_classic_beta_", new GameVersion("_classic_beta_", "PTR: Forever", "WowT.exe", "wow_classic_beta") },
+                //{"_beta_", new GameVersion("_beta_", "Beta: Retail", "WowB.exe", "wow_beta") },
+            };
+
+
+            newsMap = new Dictionary<NewsDataType, string>
+            {
+                {NewsDataType.Official, "https://news.blizzard.com/en-gb/api/news/blizzard?feedCxpProductIds[]=blt2caca37e42f19839" },
+                {NewsDataType.BlizzTracker, "https://eu.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json" },
+                {NewsDataType.Wowhead, "https://www.wowhead.com/news/rss/all-wow" },
+            };
+
+            splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
+        }
+
+        public async Task<SoftwareUpdateResult> CheckForSoftwareUpdates()
+        {
+            HttpClient client = new HttpClient();
+            try
+            {
+                HttpResponseMessage response = await client.GetAsync("https://raw.githubusercontent.com/Parquelle/WoWRetroLauncher/refs/heads/master/docs/version.html");
+                response.EnsureSuccessStatusCode();
+                string responseBody = await response.Content.ReadAsStringAsync();
+
+                if (launcherVersionNumber < int.Parse(responseBody.Split("\n")[0]))
+                {
+                    return SoftwareUpdateResult.UpdateAvailable;
+                }
+                else
+                {
+                    return SoftwareUpdateResult.UpToDate;
+                }
+            }
+            catch (HttpRequestException e)
+            {
+                return SoftwareUpdateResult.NoConnection;
+            }
+        }
+
+
+        public SplashData GetLoadedSplashData()
+        {
+            return splashData;
+        }
+
+        public void SetRandomSplash()
+        {
+            SetSplash(splashData.splashes[new Random().Next(0, splashData.splashes.Count)]);
+        }
+
+        public void SetSplashFromId(string splashId)
+        {
+            SetSplash(splashData.splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash)));
+        }
+
+        public void SetSplash(Splash splash)
+        {
+            currentSplash = splash;
+
+            SplashUpdatedEvent?.Invoke(this, new EventArgs());
+        }
+
+        public Splash GetCurrentSplash()
+        {
+            return currentSplash;
+        }
+
+        public OnlineSplashData GetOnlineSplashData()
+        {
+            return onlineSplashData;
+        }
+
+        public async void DownloadOnlineSplashInformation()
+        {
+            HttpClient client = new HttpClient();
+            try
+            {
+                HttpResponseMessage response = await client.GetAsync("https://raw.githubusercontent.com/Parquelle/WoWRetroLauncher/refs/heads/2.0/docs/splash.json");
+                response.EnsureSuccessStatusCode();
+                string responseBody = await response.Content.ReadAsStringAsync();
+                OnlineSplashData data = JsonSerializer.Deserialize<OnlineSplashData>(responseBody);
+
+                onlineSplashData = data;
+
+                // TODO: Subscribe in MainWindow and ApplySplash(currentSplash)
+                OnlineSplashDownloadedEvent?.Invoke(this, new EventArgs());
+            }
+            catch
+            { }
+        }
+
+        public void SetGameVersion(string version)
+        {
+            selectedGameVersion = version;
+
+            Settings.Default.version = selectedGameVersion;
+            Settings.Default.Save();
+
+            GameVersionSelectEvent?.Invoke(this, new GameVersionSelectEventArgs(gameVersions[selectedGameVersion]));
+        }
+
+        public void SetGameVersionFromName(string versionName)
+        {
+            selectedGameVersion = gameVersions.First(x => x.Value.displayName == versionName).Key;
+            SetGameVersion(selectedGameVersion);
+        }
+
+        public GameVersion GetSelectedGameVersion()
+        {
+            return gameVersions[selectedGameVersion];
+        }
+
+        public bool ValidateGamePath(string _path)
+        {
+            bool _anyGameFound = false;
+            foreach (string loopVersion in gameVersions.Keys)
+            { 
+                if (File.Exists($"{_path}/{loopVersion}/{gameVersions[loopVersion].executableName}"))
+                {
+                    if(!_anyGameFound)
+                    {
+                        Settings.Default.gamepath = _path;
+                        Settings.Default.Save();
+                        _anyGameFound = true;
+                    }
+
+                    GameVersion _version = gameVersions[loopVersion];
+                    string _fileVersion = FileVersionInfo.GetVersionInfo($"{Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion;
+
+                    _version.found = true;
+                    _version.version = int.Parse(_fileVersion.Replace(".", ""));
+                    _version.versionName = FormatGameVersionName(_fileVersion);
+
+                    gameVersions[loopVersion] = _version;
+                }
+            }
+
+            GamePathValidatedEvent?.Invoke(this, new GamePathValidatedEventArgs(_anyGameFound));
+            return _anyGameFound;
+        }
+
+        private string FormatGameVersionName(string version)
+        {
+            string[] _splitVersionName = version.Split(".");
+            string _versionName = _splitVersionName[0];
+            for (int i = 1; i < _splitVersionName.Length; i++)
+            {
+                if (i == _splitVersionName.Length - 1)
+                {
+                    _versionName += $" ({_splitVersionName[i]})";
+                    break;
+                }
+                _versionName += $".{_splitVersionName[i]}";
+            }
+
+            return _versionName;
+        }
+
+        public Dictionary<string, GameVersion> GetGameVersions()
+        {
+            return gameVersions;
+        }
+
+
+        public async Task<SoftwareUpdateResult> CheckForGameUpdates()
+        {
+            HttpClient client = new HttpClient();
+            try
+            {
+                int availableUpdates = 0;
+                foreach (string loopVersionId in gameVersions.Keys)
+                {
+                    GameVersion loopVersion = gameVersions[loopVersionId];
+                    if (!loopVersion.found) continue;
+
+                    HttpResponseMessage response = await client.GetAsync($"https://blizztrack.com/api/manifest/{loopVersion.versionApiId}/versions");
+                    response.EnsureSuccessStatusCode();
+                    string responseBody = await response.Content.ReadAsStringAsync();
+                    GameVersionObject data = JsonSerializer.Deserialize<GameVersionObject>(responseBody);
+
+                    loopVersion.liveVersion = int.Parse(data.result.data[1].version_name.Replace(".", ""));
+                    loopVersion.liveVersionName = FormatGameVersionName(data.result.data[1].version_name);
+                    gameVersions[loopVersionId] = loopVersion;
+
+                    if (gameVersions[loopVersionId].liveVersion > gameVersions[loopVersionId].version)
+                    {
+                        availableUpdates++;
+                    }
+                }
+
+                return availableUpdates > 0 ? SoftwareUpdateResult.UpdateAvailable : SoftwareUpdateResult.UpToDate;
+            }
+            catch (Exception e)
+            {
+                foreach (string loopVersionId in gameVersions.Keys)
+                {
+                    GameVersion loopVersion = gameVersions[loopVersionId];
+                    loopVersion.liveVersion = -1;
+                    gameVersions[loopVersionId] = loopVersion;
+                }
+                return SoftwareUpdateResult.NoConnection;
+            }
+        }
+    }
+
+    public enum SoftwareUpdateResult
+    {
+        NoConnection,
+        UpdateAvailable,
+        UpToDate
+    }
+
+    public class GamePathValidatedEventArgs : EventArgs
+    {
+        public bool valid;
+
+        public GamePathValidatedEventArgs(bool valid)
+        {
+            this.valid = valid;
+        }
+    }
+
+    public class GameVersionSelectEventArgs : EventArgs
+    {
+        public GameVersion gameVersion;
+        public bool updateCheckDone;
+        public bool updateCheckFailed;
+        public bool upToDate;
+
+        public GameVersionSelectEventArgs(GameVersion gameVersion)
+        {
+            this.gameVersion = gameVersion;
+            this.updateCheckDone = gameVersion.liveVersion != 0;
+            this.updateCheckFailed = gameVersion.liveVersion == -1;
+            this.upToDate = updateCheckDone && !updateCheckFailed && gameVersion.version >= gameVersion.liveVersion;
+        }
+    }
+}

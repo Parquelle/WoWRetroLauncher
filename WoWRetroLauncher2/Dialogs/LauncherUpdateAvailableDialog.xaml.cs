@@ -20,7 +20,7 @@ namespace WoWRetroLauncher2
     /// <summary>
     /// Interaction logic for LauncherUpdateAvailableDialog.xaml
     /// </summary>
-    public partial class LauncherUpdateAvailableDialog : Window
+    public partial class LauncherUpdateAvailableDialog : LauncherWindow
     {
         public LauncherUpdateAvailableDialog()
         {
@@ -36,7 +36,7 @@ namespace WoWRetroLauncher2
             response.EnsureSuccessStatusCode();
             string responseBody = await response.Content.ReadAsStringAsync();
 
-            ((TextBlock)FindName("MyVersion")).Text += $" {MainWindow.versionName}";
+            ((TextBlock)FindName("MyVersion")).Text += $" {LauncherUtils.GetInstance().launcherVersionName}";
             ((TextBlock)FindName("NewVersion")).Text += $" {responseBody.Split("\n")[1]}";
         }
 
@@ -46,16 +46,6 @@ namespace WoWRetroLauncher2
             process.StartInfo.UseShellExecute = true;
             process.StartInfo.FileName = "https://parquelle.github.io/WoWRetroLauncher";
             process.Start();
-        }
-
-        public void Close(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void PlayHoverSound(object sender, MouseEventArgs e)
-        {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
     }
 }

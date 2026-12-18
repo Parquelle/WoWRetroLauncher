@@ -17,6 +17,45 @@
     <None Remove="Resources\arrow.png" />
     <None Remove="Resources\arrow_hover.png" />
     <None Remove="Resources\bannertest.jpg" />
+    <None Remove="Resources\BannerText\april.png" />
+    <None Remove="Resources\BannerText\august.png" />
+    <None Remove="Resources\BannerText\december.png" />
+    <None Remove="Resources\BannerText\february.png" />
+    <None Remove="Resources\BannerText\hotfixes.png" />
+    <None Remove="Resources\BannerText\january.png" />
+    <None Remove="Resources\BannerText\july.png" />
+    <None Remove="Resources\BannerText\june.png" />
+    <None Remove="Resources\BannerText\march.png" />
+    <None Remove="Resources\BannerText\may.png" />
+    <None Remove="Resources\BannerText\november.png" />
+    <None Remove="Resources\BannerText\Numbers\dot.png" />
+    <None Remove="Resources\BannerText\Numbers\nd.png" />
+    <None Remove="Resources\BannerText\Numbers\num0.png" />
+    <None Remove="Resources\BannerText\Numbers\num0s.png" />
+    <None Remove="Resources\BannerText\Numbers\num1.png" />
+    <None Remove="Resources\BannerText\Numbers\num1s.png" />
+    <None Remove="Resources\BannerText\Numbers\num2.png" />
+    <None Remove="Resources\BannerText\Numbers\num2s.png" />
+    <None Remove="Resources\BannerText\Numbers\num3.png" />
+    <None Remove="Resources\BannerText\Numbers\num3s.png" />
+    <None Remove="Resources\BannerText\Numbers\num4.png" />
+    <None Remove="Resources\BannerText\Numbers\num4s.png" />
+    <None Remove="Resources\BannerText\Numbers\num5.png" />
+    <None Remove="Resources\BannerText\Numbers\num5s.png" />
+    <None Remove="Resources\BannerText\Numbers\num6.png" />
+    <None Remove="Resources\BannerText\Numbers\num6s.png" />
+    <None Remove="Resources\BannerText\Numbers\num7.png" />
+    <None Remove="Resources\BannerText\Numbers\num7s.png" />
+    <None Remove="Resources\BannerText\Numbers\num8.png" />
+    <None Remove="Resources\BannerText\Numbers\num8s.png" />
+    <None Remove="Resources\BannerText\Numbers\num9.png" />
+    <None Remove="Resources\BannerText\Numbers\num9s.png" />
+    <None Remove="Resources\BannerText\Numbers\st.png" />
+    <None Remove="Resources\BannerText\Numbers\th.png" />
+    <None Remove="Resources\BannerText\october.png" />
+    <None Remove="Resources\BannerText\patch.png" />
+    <None Remove="Resources\BannerText\september.png" />
+    <None Remove="Resources\BannerText\updatenotes.png" />
     <None Remove="Resources\bar.png" />
     <None Remove="Resources\blizzicon.png" />
     <None Remove="Resources\bullet.png" />
@@ -410,6 +449,45 @@
 
   <ItemGroup>
     <Resource Include="Resources\bannertest.jpg" />
+    <Resource Include="Resources\BannerText\april.png" />
+    <Resource Include="Resources\BannerText\august.png" />
+    <Resource Include="Resources\BannerText\december.png" />
+    <Resource Include="Resources\BannerText\february.png" />
+    <Resource Include="Resources\BannerText\hotfixes.png" />
+    <Resource Include="Resources\BannerText\january.png" />
+    <Resource Include="Resources\BannerText\july.png" />
+    <Resource Include="Resources\BannerText\june.png" />
+    <Resource Include="Resources\BannerText\march.png" />
+    <Resource Include="Resources\BannerText\may.png" />
+    <Resource Include="Resources\BannerText\november.png" />
+    <Resource Include="Resources\BannerText\Numbers\dot.png" />
+    <Resource Include="Resources\BannerText\Numbers\nd.png" />
+    <Resource Include="Resources\BannerText\Numbers\num0.png" />
+    <Resource Include="Resources\BannerText\Numbers\num0s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num1.png" />
+    <Resource Include="Resources\BannerText\Numbers\num1s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num2.png" />
+    <Resource Include="Resources\BannerText\Numbers\num2s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num3.png" />
+    <Resource Include="Resources\BannerText\Numbers\num3s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num4.png" />
+    <Resource Include="Resources\BannerText\Numbers\num4s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num5.png" />
+    <Resource Include="Resources\BannerText\Numbers\num5s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num6.png" />
+    <Resource Include="Resources\BannerText\Numbers\num6s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num7.png" />
+    <Resource Include="Resources\BannerText\Numbers\num7s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num8.png" />
+    <Resource Include="Resources\BannerText\Numbers\num8s.png" />
+    <Resource Include="Resources\BannerText\Numbers\num9.png" />
+    <Resource Include="Resources\BannerText\Numbers\num9s.png" />
+    <Resource Include="Resources\BannerText\Numbers\st.png" />
+    <Resource Include="Resources\BannerText\Numbers\th.png" />
+    <Resource Include="Resources\BannerText\october.png" />
+    <Resource Include="Resources\BannerText\patch.png" />
+    <Resource Include="Resources\BannerText\september.png" />
+    <Resource Include="Resources\BannerText\updatenotes.png" />
     <Resource Include="Resources\Buttons\bigwotlk.png" />
     <Resource Include="Resources\Buttons\bigwotlk_disabled.png" />
     <Resource Include="Resources\Buttons\bigwotlk_hover.png" />
@@ -832,6 +910,9 @@
   </ItemGroup>
 
   <ItemGroup>
+	  <Compile Update="LauncherWindow.cs">
+		  <SubType>Code</SubType>
+	  </Compile>
     <Compile Update="Dialogs\InfoDialog.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -844,7 +925,7 @@
     <Compile Update="Dialogs\NoConnectionWarning.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Dialogs\LauncerUpdateUnavailableDialog.xaml.cs">
+    <Compile Update="Dialogs\LauncherUpdateUnavailableDialog.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Dialogs\LauncherUpdateAvailableDialog.xaml.cs">

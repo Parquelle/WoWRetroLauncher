@@ -23,7 +23,7 @@ namespace WoWRetroLauncher2
     /// Interaction logic for LauncherSettings.xaml
     /// </summary>
 
-    public partial class LauncherSettingsWindow : Window
+    public partial class LauncherSettingsWindow : LauncherWindow
     {
         private bool hasOpened;
         public LauncherSettingsWindow()
@@ -86,8 +86,10 @@ namespace WoWRetroLauncher2
 
         private void OnSplashSelect(object sender, SelectionChangedEventArgs e)
         {
-            Splash _selectedSplash = MainWindow.GetInstance().GetLoadedSplashData().splashes.Find(x => x.name.Equals(((ComboBox)FindName("SplashDropdown")).SelectedValue.ToString()));
-            MainWindow.GetInstance().ApplySplash(_selectedSplash);
+            string _splashNameFromDropdown = ((ComboBox)FindName("SplashDropdown")).SelectedValue.ToString();
+            Splash _selectedSplash = LauncherUtils.GetInstance().GetLoadedSplashData().splashes.Find(x => x.name.Equals(_splashNameFromDropdown));
+
+            LauncherUtils.GetInstance().SetSplash(_selectedSplash);
 
             Properties.Settings.Default.selectedSplash = _selectedSplash.id;
             Properties.Settings.Default.Save();
@@ -140,37 +142,11 @@ namespace WoWRetroLauncher2
             var result = dialog.ShowDialog();
             if (result.ToString().Equals("True"))
             {
-                bool _anyGameFound = false;
-                string _path = dialog.FolderName;
-                foreach (string loopVersion in MainWindow.GetInstance().GetGameVersions().Keys)
-                {
-                    string _executable = "Wow.exe";
-                    if (loopVersion.Contains("_ptr_") && loopVersion.Contains("_classic_")) _executable = "WowClassicT.exe";
-                    else if (loopVersion.Contains("_ptr_")) _executable = "WowT.exe";
-                    else if (loopVersion.Contains("_classic_")) _executable = "WowClassic.exe";
-
-                    if (File.Exists($"{_path}/{loopVersion}/{_executable}"))
-                    {
-                        _anyGameFound = true;
-                        break;
-                    }
-                }
-
-                if (_anyGameFound)
-                {
-                    ((TextBox) FindName("DatapathField")).Text = _path;
-                    Properties.Settings.Default.gamepath = _path;
-                    Properties.Settings.Default.Save();
-                }
+                bool validatedPath = LauncherUtils.GetInstance().ValidateGamePath(dialog.FolderName);
+                if (validatedPath)
+                    ((TextBox)FindName("DatapathField")).Text = dialog.FolderName;
                 else
-                {
-                    if(Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogError).Play();
-                    var errorDialog = new InvalidGamePathDialog();
-                    errorDialog.Owner = this;
-                    errorDialog.ShowDialog();
-
-                    if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.DialogClose).Play();
-                }
+                    ShowDialog(new InvalidGamePathDialog());
             }
         }
 

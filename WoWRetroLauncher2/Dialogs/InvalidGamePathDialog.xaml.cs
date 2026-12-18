@@ -18,21 +18,11 @@ namespace WoWRetroLauncher2
     /// <summary>
     /// Interaction logic for InvalidGamePathDialog.xaml
     /// </summary>
-    public partial class InvalidGamePathDialog : Window
+    public partial class InvalidGamePathDialog : LauncherWindow
     {
         public InvalidGamePathDialog()
         {
             InitializeComponent();
-        }
-
-        public void Close(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void PlayHoverSound(object sender, MouseEventArgs e)
-        {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
     }
 }

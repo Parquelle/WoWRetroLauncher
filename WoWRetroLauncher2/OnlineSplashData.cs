@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace WoWRetroLauncher2
 {
-    internal class OnlineSplashData
+    public class OnlineSplashData
     {
-        public string backgroundLink {  get; set; }
+        public string backgroundLink { get; set; }
         public string foregroundLink { get; set; }
         public string textLink { get; set; }
         public bool emptyForeground { get; set; }

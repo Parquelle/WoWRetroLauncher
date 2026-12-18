@@ -20,21 +20,11 @@ namespace WoWRetroLauncher2
     /// <summary>
     /// Interaction logic for LauncherUpdateAvailableDialog.xaml
     /// </summary>
-    public partial class NoConnectionWarning : Window
+    public partial class NoConnectionWarning : LauncherWindow
     {
         public NoConnectionWarning()
         {
             InitializeComponent();
-        }
-
-        public void Close(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void PlayHoverSound(object sender, MouseEventArgs e)
-        {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
     }
 }

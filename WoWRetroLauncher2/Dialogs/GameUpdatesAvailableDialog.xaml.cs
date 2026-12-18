@@ -21,19 +21,18 @@ namespace WoWRetroLauncher2
     /// <summary>
     /// Interaction logic for LauncherUpdateAvailableDialog.xaml
     /// </summary>
-    public partial class GameUpdatesAvailableDialog : Window
+    public partial class GameUpdatesAvailableDialog : LauncherWindow
     {
         public GameUpdatesAvailableDialog()
         {
             InitializeComponent();
 
-            TextBlock dialogTitle = ((TextBlock)FindName("DialogTitle"));
-            TextBlock newVersions = ((TextBlock)FindName("NewVersions"));
+            TextBlock dialogTitle = (TextBlock)FindName("DialogTitle");
+            TextBlock newVersions = (TextBlock)FindName("NewVersions");
 
             int availableUpdates = 0;
-            foreach(string gameVersionid in MainWindow.GetInstance().GetGameVersions().Keys)
+            foreach(GameVersion loopVersion in LauncherUtils.GetInstance().GetGameVersions().Values)
             {
-                GameVersion loopVersion = MainWindow.GetInstance().GetGameVersions()[gameVersionid];
 
                 if(loopVersion.liveVersion > loopVersion.version)
                 {
@@ -43,17 +42,6 @@ namespace WoWRetroLauncher2
             }
 
             dialogTitle.Text = String.Format(dialogTitle.Text, availableUpdates);
-        }
-
-
-        public void Close(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void PlayHoverSound(object sender, MouseEventArgs e)
-        {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
 
         private void OpenBnet(object sender, RoutedEventArgs e)

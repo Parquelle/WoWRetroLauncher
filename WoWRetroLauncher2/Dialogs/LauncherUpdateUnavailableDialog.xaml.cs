@@ -20,21 +20,11 @@ namespace WoWRetroLauncher2
     /// <summary>
     /// Interaction logic for LauncherUpdateAvailableDialog.xaml
     /// </summary>
-    public partial class LauncherUpdateUnavailableDialog : Window
+    public partial class LauncherUpdateUnavailableDialog : LauncherWindow
     {
         public LauncherUpdateUnavailableDialog()
         {
             InitializeComponent();
-        }
-
-        public void Close(object sender, EventArgs e)
-        {
-            Close();
-        }
-
-        private void PlayHoverSound(object sender, MouseEventArgs e)
-        {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
         }
     }
 }
