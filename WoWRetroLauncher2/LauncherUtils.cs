@@ -30,8 +30,8 @@ namespace WoWRetroLauncher2
         private SplashData splashData;
         private OnlineSplashData onlineSplashData;
 
-
-        private Dictionary<NewsDataType, string> newsMap;
+        private Dictionary<string, NewsDataCollection> newsData;
+        private Dictionary<NewsDataType, string> newsSources;
 
         public event EventHandler<GamePathValidatedEventArgs> GamePathValidatedEvent;
         public event EventHandler<GameVersionSelectEventArgs> GameVersionSelectEvent;
@@ -76,15 +76,21 @@ namespace WoWRetroLauncher2
                 //{"_beta_", new GameVersion("_beta_", "Beta: Retail", "WowB.exe", "wow_beta") },
             };
 
+            splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
 
-            newsMap = new Dictionary<NewsDataType, string>
+            newsData = new Dictionary<string, NewsDataCollection>
+            {
+                { "official", new NewsDataCollection(NewsDataType.Official, "News", "newsicon") },
+                { "blizztracker", new NewsDataCollection(NewsDataType.BlizzTracker, "Blizzard Tracker", "blizzicon") },
+                { "wowhead", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead News", "wowheadicon") },
+            };
+
+            newsSources = new Dictionary<NewsDataType, string>
             {
                 {NewsDataType.Official, "https://news.blizzard.com/en-gb/api/news/blizzard?feedCxpProductIds[]=blt2caca37e42f19839" },
                 {NewsDataType.BlizzTracker, "https://eu.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json" },
                 {NewsDataType.Wowhead, "https://www.wowhead.com/news/rss/all-wow" },
             };
-
-            splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
         }
 
         public async Task<SoftwareUpdateResult> CheckForSoftwareUpdates()
@@ -274,6 +280,24 @@ namespace WoWRetroLauncher2
                 }
                 return SoftwareUpdateResult.NoConnection;
             }
+        }
+
+        public Dictionary<string, NewsDataCollection> GetNewsData()
+        {
+            return newsData;
+        }
+
+        public async Task<bool> DownloadNewsData()
+        {
+            bool downloadComplete = false;
+            foreach(NewsDataCollection loopCollection in newsData.Values)
+            {
+                bool result = await loopCollection.DownloadNewsData(newsSources);
+                if (!downloadComplete)
+                    downloadComplete = result;
+            }
+
+            return downloadComplete;
         }
     }
 

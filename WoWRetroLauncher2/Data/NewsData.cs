@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -14,26 +15,32 @@ using System.Xml.Serialization;
 
 namespace WoWRetroLauncher2
 {
-    public struct NewsDataCollection
+    public class NewsDataCollection
     {
-        private NewsDataType sourceType;
-        private string title;
-        private BitmapImage icon;
-        private NewsDataElement[] newsElements;
+        public NewsDataType sourceType;
+        public string title;
+        public string iconPath;
+        public BitmapImage icon;
+        public NewsDataElement[] newsElements;
+
+        public bool downloadTried;
+        public bool downloadFailed;
 
         public NewsDataCollection(NewsDataType sourceType, string title, string iconPath)
         {
             this.sourceType = sourceType;
             this.title = title;
+            this.iconPath = $"Resources/{iconPath}.png";
             this.icon = new BitmapImage(new Uri($"Resources/{iconPath}.png", UriKind.Relative));
+            this.newsElements = new NewsDataElement[0];
         }
 
-        public async void DownloadNewsData(Dictionary<NewsDataType, string> newsMap)
+        public async Task<bool> DownloadNewsData(Dictionary<NewsDataType, string> newsSourceMap)
         {
             HttpClient client = new HttpClient();
             try
             {
-                HttpResponseMessage response = await client.GetAsync(newsMap[sourceType]);
+                HttpResponseMessage response = await client.GetAsync(newsSourceMap[sourceType]);
                 response.EnsureSuccessStatusCode();
                 string responseBody = await response.Content.ReadAsStringAsync();
 
@@ -50,11 +57,15 @@ namespace WoWRetroLauncher2
                     case NewsDataType.Wowhead:
                         DeserializeWowheadNews(responseBody);
                         break;
+                    default:
+                        return false;
                 }
+                return true;
             }
             catch
             {
-                //((TextBlock)FindName("News1")).Text = "Error loading news";
+                Debug.Print("FAILED TO GET NEWS FROM " + title);
+                return false;
             }
         }
 
@@ -84,16 +95,22 @@ namespace WoWRetroLauncher2
 
             int _postIndex = 0;
             newsElements = new NewsDataElement[data.posts.Count];
-            for (int i = 1; i < data.posts.Count; i++)
+            for (int i = 0; i < data.posts.Count; i++)
             {
+                if (i < 0)
+                    i = 0;
+                if (_postIndex >= data.posts.Count)
+                    _postIndex = data.posts.Count - 1;
+
                 if (data.posts[_postIndex].user_title.Equals("Blizzard News") || data.posts[_postIndex].topic_title.Contains("Hotfixes"))
                 {
                     i--;
                     _postIndex++;
                     continue;
                 }
-                newsElements[i].title = data.posts[i].topic_title;
-                newsElements[i].link = data.posts[i].url;
+
+                newsElements[i].title = data.posts[_postIndex].topic_title;
+                newsElements[i].link = $"https://eu.forums.blizzard.com/en/wow/{data.posts[_postIndex].url}";
                 /*
                 Hyperlink hyperLink = new Hyperlink();
                 hyperLink.NavigateUri = new Uri($"https://eu.forums.blizzard.com/en/wow/{data.posts[_postIndex].url}");

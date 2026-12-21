@@ -18,8 +18,10 @@
                 <Border Margin="32, 0, 0, 0" BorderBrush="#aaa" BorderThickness="2" Padding="8">
                     <StackPanel Background="Black">
                         <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">WoW Data</Label>
-                        <Label FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0">This path should go to your 'World of Warcraft' installation.</Label>
-                        <Label FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0">The folder should contain subfolders like __retail__ , __classic__ and so forth.</Label>
+                        <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
+                            This path should go to your 'World of Warcraft' installation.
+                            \nThe folder should contain subfolders like __retail__ , __classic__ and so forth.
+                        </TextBlock>
                         <DockPanel Height="32">
                             <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">WoW data path:</Label>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -34,88 +36,105 @@
             </TabItem>
             <TabItem Header="Appearance" Width="120">
                 <Border Margin="32, 0, 0, 0" BorderBrush="#aaa" BorderThickness="2" Padding="8">
-                    <!--<ScrollViewer>-->
+                    <ScrollViewer>
                         <StackPanel Background="Black" CanVerticallyScroll="True">
                             <!--
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Appearance</Label>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use pixel perfect graphics</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Presets</Label>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply preset</Label>
+                                <DockPanel Height="32">
+                                    <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use pixel perfect graphics</Label>
+                                    <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Presets</Label>
+                                <DockPanel Height="32">
+                                    <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply preset</Label>
+                                    <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Width="150" Height="25" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Right" VerticalContentAlignment="Center" 
+                                      FontSize="16" Padding="12, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      IsEnabled="False">
+                                    </ComboBox>
+                                </DockPanel>
+                            -->
+                                <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Skins</Label>
+                                <DockPanel Height="32">
+                                    <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Allow custom titlebars</Label>
+                                    <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <DockPanel Height="32">
+                                    <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply skin</Label>
+                                    <ComboBox Template="{DynamicResource Dropdown}" 
+                                          Width="150" Height="25" 
+                                          Margin="0,0,0,0" 
+                                          Background="Black" Foreground="White" 
+                                          SelectedValue="0" 
+                                          HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                          HorizontalAlignment="Right"
+                                          FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                          DockPanel.Dock="Right">
+                                    </ComboBox>
+                                </DockPanel>
+                                <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Splashes</Label>
+                                <DockPanel Height="32">
+                                    <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply splash</Label>
+
                                 <ComboBox Template="{DynamicResource Dropdown}" 
-                                  Width="150" Height="25" 
-                                  Background="Black" Foreground="White" 
-                                  SelectedValue="0" 
-                                  HorizontalContentAlignment="Right" VerticalContentAlignment="Center" 
-                                  FontSize="16" Padding="12, 0" FontFamily="Candara" FontWeight="SemiBold"
-                                  IsEnabled="False">
+                                      Name="SplashDropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold">
                                 </ComboBox>
                             </DockPanel>
-                            <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Skins</Label>
                             <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Allow custom titlebars</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Randomise splash image</Label>
+                                <CheckBox Name="RandomSplashes" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
                             </DockPanel>
                             <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply skin</Label>
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Try to use my screenshots</Label>
+
                                 <ComboBox Template="{DynamicResource Dropdown}" 
-                                  Width="150" Height="25" 
-                                  Background="Black" Foreground="White" 
-                                  SelectedValue="0" 
-                                  HorizontalContentAlignment="Right" VerticalContentAlignment="Center" 
-                                  FontSize="16" Padding="12, 0" FontFamily="Candara" FontWeight="SemiBold"
-                                  IsEnabled="False">
+                                      Name="ScreenshotDropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
                                 </ComboBox>
+                                <CheckBox Name="UseScreenshots" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
                             </DockPanel>
-                    -->
-                            <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Splashes</Label>
                             <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply splash</Label>
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Allow developer splash text</Label>
+                                <CheckBox Name="DeveloperSplashText" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Allow developer splash images</Label>
+                                <CheckBox Name="DeveloperSplashImages" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
+                            </DockPanel>
 
-                            <ComboBox Template="{DynamicResource Dropdown}" 
-                                  Name="SplashDropdown" 
-                                  Width="150" Height="25" 
-                                  Margin="0,0,0,0" 
-                                  Background="Black" Foreground="White" 
-                                  SelectedValue="0" 
-                                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                                  HorizontalAlignment="Right"
-                                  FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold">
-                            </ComboBox>
-                        </DockPanel>
-                        <DockPanel Height="32">
-                            <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Randomise splash image</Label>
-                            <CheckBox Name="RandomSplashes" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
-                        </DockPanel>
-                        <DockPanel Height="32">
-                            <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Allow developer splash text</Label>
-                            <CheckBox Name="DeveloperSplashText" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
-                        </DockPanel>
-                        <DockPanel Height="32">
-                            <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Allow developer splash images</Label>
-                            <CheckBox Name="DeveloperSplashImages" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
-                        </DockPanel>
-
-                        <!--
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Allow seasonal backgrounds</Label>
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
+                            <!--
                             <DockPanel Height="32" Margin="16, 0, 0, 0">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use HD models</Label>
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
+                            </DockPanel>-->
                             <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Logos</Label>
                             <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Profiles</Label>
-                    -->
                         </StackPanel>
-                    <!--</ScrollViewer>-->
+                    </ScrollViewer>
                 </Border>
             </TabItem>
-            <TabItem Header="Buttons and news" Width="120" IsEnabled="False">
+            <TabItem Header="Buttons and news" Width="120" >
                 <Border Margin="32, 0, 0, 0" BorderBrush="#aaa" BorderThickness="2" Padding="8">
                     <ScrollViewer>
                         <StackPanel Background="Black">
@@ -129,11 +148,7 @@
                             </DockPanel>
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">News icons</Label>
                             <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use history accurate icons</Label>
-                                <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use dynamic history accurate icons (experimental)</Label>
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use historically accurate icons</Label>
                                 <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
                             <DockPanel Height="32">
@@ -141,7 +156,9 @@
                                 <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Banner content</Label>
-                            <Label FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal">The banner is not displayed on the Vanilla skin.</Label>
+                            <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal">
+                                The banner is not displayed on the Vanilla skin.
+                            </TextBlock>
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Do not display banner</Label>
                                 <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -220,6 +237,9 @@
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Show button for the Blizzard Store</Label>
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
+                            <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
+                            The 'Blizzard Store' button is not displayed on the Vanilla skin.
+                            </TextBlock>
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Show buttons for official sites</Label>
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -264,18 +284,44 @@
                     </ScrollViewer>
                 </Border>
             </TabItem>
+            <TabItem Header="Audio" Width="120">
+                <StackPanel Background="Black">
+                    <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Sounds</Label>
+                    <DockPanel Height="32">
+                        <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Enable interface sounds</Label>
+                        <CheckBox Name="InterfaceSounds" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True" Checked="OnCheck" Unchecked="OnCheck"/>
+                    </DockPanel>
+                    <DockPanel Height="32">
+                        <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Enable 'PLAY' sound</Label>
+                        <CheckBox Name="PlaySound" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True" Checked="OnCheck" Unchecked="OnCheck"/>
+                    </DockPanel>
+                    <DockPanel Height="32">
+                        <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">'PLAY' sound effect</Label>
+
+                        <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Name="PlaySoundDropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold">
+                            <ComboBoxItem Content="Vanilla Installer"/>
+                            <ComboBoxItem Content="WOTLK Installer"/>
+                            <ComboBoxItem Content="Cataclysm"/>
+                            <ComboBoxItem Content="Enter World"/>
+                        </ComboBox>
+                    </DockPanel>
+                    <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
+                            The notorious 'PLAY' sound wasn't actually added before Cataclysm, but it was a decision of creative liberty to enable it by default in pre-Cataclysm presets.
+                    </TextBlock>
+                </StackPanel>
+            </TabItem>
             <TabItem Header="Misc" Width="120">
                 <Border Margin="32, 0, 0, 0" BorderBrush="#aaa" BorderThickness="2" Padding="8">
                     <StackPanel Background="Black">
                         <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Miscellaneous</Label>
-                        <DockPanel Height="32">
-                            <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Enable interface sounds</Label>
-                            <CheckBox Name="InterfaceSounds" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True" Checked="OnCheck" Unchecked="OnCheck"/>
-                        </DockPanel>
-                        <DockPanel Height="32">
-                            <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Enable 'PLAY' sound</Label>
-                            <CheckBox Name="PlaySound" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True" Checked="OnCheck" Unchecked="OnCheck"/>
-                        </DockPanel>
                         <DockPanel Height="32">
                             <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Check for software updates on startup</Label>
                             <CheckBox Name="CheckUpdatesOnStartup" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True" Checked="OnCheck" Unchecked="OnCheck"/>

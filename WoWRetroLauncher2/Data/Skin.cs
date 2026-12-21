@@ -12,29 +12,29 @@ namespace WoWRetroLauncher2
 {
     struct Skin
     {
-        private string id;
-        private string name;
+        public string id;
+        public string name;
 
-        private Grid grid;
-        private ComboBox versionDropdown;
-        private Button playButton;
-        private Label[] newsTitles;
-        private Image[] newsIcons;
-        private TextBlock[][] newsBlocks;
+        public Grid grid;
+        public ComboBox versionDropdown;
+        public Button playButton;
+        public Label[] newsTitles;
+        public Image[] newsIcons;
+        public TextBlock[][] newsBlocks;
 
-        private BitmapImage newsTitleTexture;
-        private Brush newsTitleColor;
+        public BitmapImage newsTitleTexture;
+        public Brush newsTitleColor;
 
-        private BitmapImage newsBlizzTitleTexture;
-        private Brush newsBlizzTitleColor;
+        public BitmapImage newsBlizzTitleTexture;
+        public Brush newsBlizzTitleColor;
 
-        private Label versionLabel;
+        public Label versionLabel;
 
-        private Image splashBackground;
-        private Image splashForeground;
-        private Image splashText;
+        public Image splashBackground;
+        public Image splashForeground;
+        public Image splashText;
 
-        private bool customTitleBar; // Should not be a boolean, MOP uses another custom titlebar
+        public bool customTitleBar; // Should not be a boolean, MOP uses another custom titlebar
 
         /*
          * Link buttons

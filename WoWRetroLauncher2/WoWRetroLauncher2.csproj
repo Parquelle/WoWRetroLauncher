@@ -126,6 +126,7 @@
     <None Remove="Resources\newsicon.png" />
     <None Remove="Resources\parchment.png" />
     <None Remove="Resources\parchment_mask.png" />
+    <None Remove="Resources\screenshot.jpg" />
     <None Remove="Resources\shadow.png" />
     <None Remove="Resources\Skins\wotlk-banner.png" />
     <None Remove="Resources\Skins\wotlk-bot.png" />
@@ -445,6 +446,10 @@
 
   <ItemGroup>
     <Page Remove="Styles.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\screenshot.jpg" />
   </ItemGroup>
 
   <ItemGroup>

@@ -537,44 +537,10 @@
         </Setter>
     </Style>
 
-    <Style TargetType="{x:Type Hyperlink}">
-        <Setter Property="Foreground" Value="Black"/>
-        <Setter Property="TextDecorations" Value="None"/>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="TextDecorations" Value="Underline"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
-    <Style x:Key="BlizzLink" TargetType="{x:Type Hyperlink}">
-        <Setter Property="Foreground" Value="#08d"/>
-        <Setter Property="TextDecorations" Value="None"/>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="TextDecorations" Value="Underline"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
-    <Style x:Key="WotlkLink" TargetType="{x:Type Hyperlink}">
-        <Setter Property="Foreground" Value="#c8d1d8"/>
-        <Setter Property="TextDecorations" Value="None"/>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="TextDecorations" Value="Underline"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
-    <Style x:Key="WotlkBlizzLink" TargetType="{x:Type Hyperlink}">
-        <Setter Property="Foreground" Value="#7eafe2"/>
-        <Setter Property="TextDecorations" Value="None"/>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="TextDecorations" Value="Underline"/>
-            </Trigger>
-        </Style.Triggers>
+    <Style TargetType="{x:Type Separator}">
+        <Setter Property="Background" Value="Black"/>
+        <Setter Property="Opacity" Value="0.5"/>
+        <Setter Property="Margin" Value="60, 2"/>
     </Style>
     
 </ResourceDictionary>

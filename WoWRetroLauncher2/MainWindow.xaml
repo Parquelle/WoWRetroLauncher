@@ -44,151 +44,9 @@
         <WrapPanel>
             <Grid Margin="1,1,1,1" Name="Vanilla" Visibility="Visible">
                 <Image Name="SplashBackground" Source="/Resources/duskwood.jpg" Stretch="UniformToFill"/>
+                <Image Name="SplashScreenshot" Source="/Resources/screenshot.jpg" Stretch="UniformToFill" Margin="-252,52,310,132" Visibility="Collapsed"/>
 
                 <Image Source="/Resources/parchment.png"  Width="900" Height="487" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0, 128"/>
-                <Canvas Width="545" Height="410" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0, 148">
-                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0, 4, 0, 0" Width="512">
-                        <Canvas Margin="0, 16, 0, 0"  Height="48">
-                            <Image Source="/Resources/title.png" Width="484" Height="36" />
-                            <Label Margin="10, 14, 0, 0" Foreground="#ddcc00" FontWeight="Bold" FontFamily="Arial" FontSize="12" FontStyle="Italic">
-                                News
-                            </Label>
-                            <Image Source="/Resources/newsicon.png" Width="38" Height="35" Margin="10,48,0,0"/>
-                        </Canvas>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News1" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News2" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News3" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News4" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <Canvas Margin="0, 16, 0, 0" Height="48" Visibility="Collapsed">
-                            <Image Source="/Resources/title_blizz.png" Width="484" Height="36" />
-                            <Label Margin="10, 14, 0, 0" Foreground="#0088dd" FontWeight="Bold" FontFamily="Arial" FontSize="12" FontStyle="Italic">
-                                Blizz tracker
-                            </Label>
-                            <Image Source="/Resources/blizzicon.png" Width="38" Height="35" Margin="10,48,0,0"/>
-                        </Canvas>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News5" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News6" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News7" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News8" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Canvas Margin="0, 16, 0, 0"  Height="48" Visibility="Visible">
-                            <Image Source="/Resources/title.png" Width="484" Height="36" />
-                            <Label Margin="10, 14, 0, 0" Foreground="#ddcc00" FontWeight="Bold" FontFamily="Arial" FontSize="12" FontStyle="Italic">
-                                Wowhead news
-                            </Label>
-                            <Image Source="/Resources/wowheadicon.png" Width="38" Height="35" Margin="10,48,0,0"/>
-                        </Canvas>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News9" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News10" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News11" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News12" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News13" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News14" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News15" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News16" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                        <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                        <StackPanel Orientation="Horizontal" Width="400" Margin="60, 0">
-                            <Image Source="/Resources/bullet.png" Width="12" Height="12" VerticalAlignment="Top" />
-                            <TextBlock Name="News17" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388">
-                                    ...
-                            </TextBlock>
-                        </StackPanel>
-                    </StackPanel>
-                </Canvas>
 
                 <Rectangle Width="auto" Height="48" VerticalAlignment="Top">
                     <Rectangle.Fill>
@@ -209,6 +67,13 @@
                 <Image Source="/Resources/cornerBottomLeft.png" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="80" Height="82" Margin="0, 128"/>
 
                 <Image Name="SplashText" Source="/Resources/Splashes/Texts/empty.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,128" />
+                <Grid Width="545" Height="410" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0, 148">
+                    <Label Name="NewsStatus" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        Loading news...
+                    </Label>
+
+                    <local:NewsPanel x:Name="NewsPanel" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0, 4, 0, 0" Width="512" />
+                </Grid>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="10, 0, 0, 138" >
                     <TextBlock Name="VersionLabel" Foreground="Gray"></TextBlock>

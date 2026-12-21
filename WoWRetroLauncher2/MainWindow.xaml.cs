@@ -19,6 +19,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using WoWRetroLauncher2;
 using WoWRetroLauncher2.Properties;
+using static System.Collections.Specialized.BitVector32;
 using static WoWRetroLauncher2.MainWindow;
 
 namespace WoWRetroLauncher2
@@ -31,6 +32,8 @@ namespace WoWRetroLauncher2
         private float lastPlay;
 
         private LauncherUtils util;
+
+        private Dictionary<string, Skin> skins;
 
         public MainWindow()
         {
@@ -46,7 +49,7 @@ namespace WoWRetroLauncher2
             AssignMenuButton("MenuOptions", OpenSettings);
             AssignDropdown("GameVersions", OnVersionSelect);
 
-            ((Grid) FindName("Titlebar")).MouseDown += OnMouseDownHeader;
+            ((Grid)FindName("Titlebar")).MouseDown += OnMouseDownHeader;
 
 
             ((Grid)FindName("Vanilla")).Visibility = Visibility.Visible;
@@ -62,13 +65,97 @@ namespace WoWRetroLauncher2
             util.OnlineSplashDownloadedEvent += OnSplashUpdated;
 
 
+            skins = new Dictionary<string, Skin> {
+                { "vanilla", new Skin("vanilla", "Vanilla", this, "") }
+             };
+
             if (Settings.Default.randomSplashes)
                 util.SetRandomSplash();
             else
                 util.SetSplashFromId(Settings.Default.selectedSplash);
 
-            if(!util.ValidateGamePath(Settings.Default.gamepath))
+            if (!util.ValidateGamePath(Settings.Default.gamepath))
                 ShowDialog(new MissingGamePathDialog());
+
+            LoadNewsData();
+        }
+
+        private async void LoadNewsData()
+        {
+            bool result = await util.DownloadNewsData();
+
+            if(result)
+            {
+                ((Label)FindName("NewsStatus")).Visibility= Visibility.Collapsed;
+
+                NewsDataCollection officialCollection = util.GetNewsData()["official"];
+                NewsDataCollection blizzCollection = util.GetNewsData()["blizztracker"];
+                NewsDataCollection wowheadCollection = util.GetNewsData()["wowhead"];
+
+                int section1 = 5;
+                int section2 = 3;
+                int section3 = 4;
+
+
+                RenderNewsLine(officialCollection, section1);
+                RenderNewsLine(blizzCollection, section2);
+                RenderNewsLine(wowheadCollection, section3);
+            } else
+            {
+                ((Label)FindName("NewsStatus")).Content = "Could not load news";
+            }
+
+            /*
+            foreach (NewsDataCollection loopCollection in util.GetNewsData().Values)
+            {
+                if(result && loopCollection.sourceType == NewsDataType.Official)
+                {
+                    for (int i = 0; i < loopCollection.newsElements.Length; i++)
+                    {
+                        if ((TextBlock)FindName($"News{i}") != null)
+                        {
+                            Hyperlink hyperLink = new Hyperlink();
+                            hyperLink.NavigateUri = new Uri(loopCollection.newsElements[i].link);
+                            hyperLink.Inlines.Add(loopCollection.newsElements[i].title);
+                            hyperLink.RequestNavigate += OnHyperlinkClick;
+                            //hyperLink.Style = FindResource("WotlkLink") as Style;                       // Only for WOTLK
+                            ((TextBlock)FindName($"News{i}")).Text = "";
+                            ((TextBlock)FindName($"News{i}")).Inlines.Add(hyperLink);
+                        }
+                    }
+                }
+            }*/
+        }
+
+        public void RenderNewsLine(NewsDataCollection collection, int lines)
+        {
+            NewsTitle header = new NewsTitle();
+            header.Title = collection.title;
+            header.IconSource = collection.iconPath;
+            ((StackPanel)FindName("NewsPanel")).Children.Add(header);
+            for (int i = 0; i < lines; i++)
+            {
+                string title = "ERROR";
+                string link = "https://www.worldofwarcraft.com";
+                if (i < collection.newsElements.Length)
+                {
+                    title = collection.newsElements[i].title;
+                    link = collection.newsElements[i].link;
+                }
+                NewsLine line = new NewsLine();
+                if(collection.sourceType == NewsDataType.BlizzTracker)
+                {
+                    header.LinkStyle = LinkStyleType.Blizzard;
+                    line.LinkStyle = LinkStyleType.Blizzard;
+                }
+                line.Text = title;
+                line.Link = link;
+                if (i > 0)
+                    ((StackPanel)FindName("NewsPanel")).Children.Add(new Separator());
+                ((StackPanel)FindName("NewsPanel")).Children.Add(line);
+                //hyperLink.NavigateUri = new Uri(officialCollection.newsElements[i].link);
+                //hyperLink.RequestNavigate += OnHyperlinkClick;
+            }
         }
 
         private void OnHyperlinkClick(object sender, RequestNavigateEventArgs e)
