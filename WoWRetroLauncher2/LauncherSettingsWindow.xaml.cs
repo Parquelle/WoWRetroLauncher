@@ -107,7 +107,7 @@ namespace WoWRetroLauncher2
 
         private void InitInfoPage()
         {
-            ignoreBlizzTrackerHotfixesToggle = InitCheckBox("IgnoreBlizzTrackerHotfixes", ToggleIgnoreBlizzTrackerHotfixes);
+            ignoreBlizzTrackerHotfixesToggle = InitCheckBox("IgnoreBlizzTrackerHotfixes", Settings.Default.ignoreHotfixesInBlizzTracker, ToggleIgnoreBlizzTrackerHotfixes);
         }
 
         private void InitAudioPage()
