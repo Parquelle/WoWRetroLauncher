@@ -191,7 +191,6 @@ namespace WoWRetroLauncher2
         {
             currentLogo = logo;
 
-            Debug.Print("Set logo to " + logo.Name);
             LogoUpdatedEvent?.Invoke(this, new EventArgs());
         }
 

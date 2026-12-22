@@ -39,6 +39,8 @@ namespace WoWRetroLauncher2
         private ComboBox logoDropdown;
 
         private CheckBox ignoreBlizzTrackerHotfixesToggle;
+        private Dictionary<string, string> newsIconSettings;
+        private ComboBox newsIconsDropdown;
 
         private CheckBox interfaceSoundsToggle;
         private CheckBox playSoundToggle;
@@ -108,6 +110,17 @@ namespace WoWRetroLauncher2
         private void InitInfoPage()
         {
             ignoreBlizzTrackerHotfixesToggle = InitCheckBox("IgnoreBlizzTrackerHotfixes", Settings.Default.ignoreHotfixesInBlizzTracker, ToggleIgnoreBlizzTrackerHotfixes);
+
+
+            newsIconsDropdown = InitComboBox("NewsIconsDropdown", OnNewsIconStyleSelect);
+            newsIconSettings = new Dictionary<string, string>();
+            newsIconSettings["square"] = "Historically accurate";
+            newsIconSettings["forums"] = "Forums style";
+            foreach(string loopSetting in newsIconSettings.Values)
+            {
+                newsIconsDropdown.Items.Add(loopSetting);
+            }
+            newsIconsDropdown.SelectedValue = newsIconSettings[Settings.Default.newsIconStyle];
         }
 
         private void InitAudioPage()
@@ -230,6 +243,17 @@ namespace WoWRetroLauncher2
         private void ToggleIgnoreBlizzTrackerHotfixes(object sender, RoutedEventArgs e)
         {
             Settings.Default.ignoreHotfixesInBlizzTracker = ignoreBlizzTrackerHotfixesToggle.IsChecked.Value;
+            Settings.Default.Save();
+        }
+
+        private void OnNewsIconStyleSelect(object sender, SelectionChangedEventArgs e)
+        {
+            string _styleFromDropdown = newsIconsDropdown.SelectedValue.ToString();
+            string _selectedStyle = newsIconSettings.FirstOrDefault(x => x.Value.Equals(_styleFromDropdown)).Key;
+
+            Debug.Print("Selected " + _selectedStyle);
+
+            Settings.Default.newsIconStyle = _selectedStyle;
             Settings.Default.Save();
         }
 

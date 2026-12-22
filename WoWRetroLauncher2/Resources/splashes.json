@@ -2302,7 +2302,7 @@
     {
       "id": "illidan",
       "name": "Illidan",
-      "background": "illidan",
+      "background": "tbc/illidan",
       "foreground": "empty",
       "text": "empty",
       "seasonal": false,

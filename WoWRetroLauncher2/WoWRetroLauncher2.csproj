@@ -162,6 +162,11 @@
     <None Remove="Resources\logo_1.png" />
     <None Remove="Resources\menuHighlight.png" />
     <None Remove="Resources\newsicon.png" />
+    <None Remove="Resources\NewsIcons\blizzicon_sq.png" />
+    <None Remove="Resources\NewsIcons\forumicon.png" />
+    <None Remove="Resources\NewsIcons\forumicon_sq.png" />
+    <None Remove="Resources\NewsIcons\newsicon_sq.png" />
+    <None Remove="Resources\NewsIcons\wowheadicon_sq.png" />
     <None Remove="Resources\parchment.png" />
     <None Remove="Resources\parchment_mask.png" />
     <None Remove="Resources\screenshot.jpg" />
@@ -301,6 +306,7 @@
     <None Remove="Resources\Splashes\Backgrounds\sunkenship.png" />
     <None Remove="Resources\Splashes\Backgrounds\sunkentemple.png" />
     <None Remove="Resources\Splashes\Backgrounds\swampofsorrows.png" />
+    <None Remove="Resources\Splashes\Backgrounds\tbc\illidan.png" />
     <None Remove="Resources\Splashes\Backgrounds\teldrassil.png" />
     <None Remove="Resources\Splashes\Backgrounds\teldrassil2.png" />
     <None Remove="Resources\Splashes\Backgrounds\teldrassil3.png" />
@@ -525,6 +531,14 @@
     <Resource Include="Resources\Logos\retail_warlords.png" />
     <Resource Include="Resources\Logos\retail_warwithin.png" />
     <Resource Include="Resources\Logos\retail_warwithin_custom.png" />
+    <Resource Include="Resources\NewsIcons\blizzicon.png" />
+    <Resource Include="Resources\NewsIcons\blizzicon_sq.png" />
+    <Resource Include="Resources\NewsIcons\forumicon.png" />
+    <Resource Include="Resources\NewsIcons\forumicon_sq.png" />
+    <Resource Include="Resources\NewsIcons\newsicon.png" />
+    <Resource Include="Resources\NewsIcons\newsicon_sq.png" />
+    <Resource Include="Resources\NewsIcons\wowheadicon.png" />
+    <Resource Include="Resources\NewsIcons\wowheadicon_sq.png" />
     <Resource Include="Resources\screenshot.jpg" />
   </ItemGroup>
 
@@ -663,6 +677,7 @@
     <Resource Include="Resources\Splashes\Backgrounds\sunkenship.png" />
     <Resource Include="Resources\Splashes\Backgrounds\sunkentemple.png" />
     <Resource Include="Resources\Splashes\Backgrounds\swampofsorrows.png" />
+    <Resource Include="Resources\Splashes\Backgrounds\tbc\illidan.png" />
     <Resource Include="Resources\Splashes\Backgrounds\teldrassil4.png" />
     <Resource Include="Resources\Splashes\Backgrounds\tirisfal.png" />
     <Resource Include="Resources\Splashes\Backgrounds\tirisfal2.png" />

@@ -166,15 +166,7 @@
                             <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
                             Hotfixes usually show in both official WoW news and in the Blizzard tracker. This setting is to avoid having the same hotfixes show up several places.
                             </TextBlock>
-                            <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">News icons</Label>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use historically accurate icons</Label>
-                                <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use forum icons</Label>
-                                <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
+                            <!--
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Banner content</Label>
                             <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal">
                                 The banner is not displayed on the Vanilla skin.
@@ -191,7 +183,22 @@
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Patch notes (experimental)</Label>
                                 <RadioButton HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
+                            -->
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">News</Label>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">News icons</Label>
+                                <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Name="NewsIconsDropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
+                                </ComboBox>
+                            </DockPanel>
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Official news</Label>
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>

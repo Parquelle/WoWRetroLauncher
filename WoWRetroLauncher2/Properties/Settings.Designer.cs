@@ -226,5 +226,17 @@ namespace WoWRetroLauncher2.Properties {
                 this["ignoreHotfixesInBlizzTracker"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("forums")]
+        public string newsIconStyle {
+            get {
+                return ((string)(this["newsIconStyle"]));
+            }
+            set {
+                this["newsIconStyle"] = value;
+            }
+        }
     }
 }

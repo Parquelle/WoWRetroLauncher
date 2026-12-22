@@ -53,5 +53,8 @@
     <Setting Name="ignoreHotfixesInBlizzTracker" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
+    <Setting Name="newsIconStyle" Type="System.String" Scope="User">
+      <Value Profile="(Default)">forums</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

@@ -138,7 +138,10 @@ namespace WoWRetroLauncher2
         {
             NewsTitle header = new NewsTitle();
             header.Title = collection.title;
-            header.IconSource = collection.iconPath;
+            if(Settings.Default.newsIconStyle.Equals("forums"))
+                header.IconSource = collection.iconPath;
+            else
+                header.IconSource = collection.iconPathSquare;
             ((StackPanel)FindName("NewsPanel")).Children.Add(header);
             for (int i = 0; i < lines; i++)
             {

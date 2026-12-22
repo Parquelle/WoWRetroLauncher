@@ -20,6 +20,7 @@ namespace WoWRetroLauncher2
         public NewsDataType sourceType;
         public string title;
         public string iconPath;
+        public string iconPathSquare;
         public BitmapImage icon;
         public NewsDataElement[] newsElements;
 
@@ -31,6 +32,7 @@ namespace WoWRetroLauncher2
             this.sourceType = sourceType;
             this.title = title;
             this.iconPath = $"Resources/{iconPath}.png";
+            this.iconPathSquare = $"Resources/NewsIcons/{iconPath}_sq.png";
             this.icon = new BitmapImage(new Uri($"Resources/{iconPath}.png", UriKind.Relative));
             this.newsElements = new NewsDataElement[0];
         }
