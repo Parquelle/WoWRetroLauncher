@@ -102,7 +102,7 @@ namespace WoWRetroLauncher2
                 if (_postIndex >= data.posts.Count)
                     _postIndex = data.posts.Count - 1;
 
-                if (data.posts[_postIndex].user_title.Equals("Blizzard News") || data.posts[_postIndex].topic_title.Contains("Hotfixes"))
+                if (data.posts[_postIndex].user_title.Equals("Blizzard News") || (Properties.Settings.Default.ignoreHotfixesInBlizzTracker && data.posts[_postIndex].topic_title.Contains("Hotfixes")))
                 {
                     i--;
                     _postIndex++;

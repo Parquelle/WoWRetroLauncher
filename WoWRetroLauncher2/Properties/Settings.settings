@@ -50,5 +50,8 @@
     <Setting Name="selectedLogo" Type="System.String" Scope="User">
       <Value Profile="(Default)">retail_vanilla1</Value>
     </Setting>
+    <Setting Name="ignoreHotfixesInBlizzTracker" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

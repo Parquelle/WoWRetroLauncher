@@ -214,5 +214,17 @@ namespace WoWRetroLauncher2.Properties {
                 this["selectedLogo"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool ignoreHotfixesInBlizzTracker {
+            get {
+                return ((bool)(this["ignoreHotfixesInBlizzTracker"]));
+            }
+            set {
+                this["ignoreHotfixesInBlizzTracker"] = value;
+            }
+        }
     }
 }

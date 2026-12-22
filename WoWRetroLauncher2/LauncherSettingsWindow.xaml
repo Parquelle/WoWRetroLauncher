@@ -153,14 +153,19 @@
                 <Border Margin="32, 0, 0, 0" BorderBrush="#aaa" BorderThickness="2" Padding="8">
                     <ScrollViewer>
                         <StackPanel Background="Black">
+                            <!--
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Display customer support warnings</Label>
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
+                            -->
                             <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Ignore hotfixes in Blizz tracker</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Ignore hotfixes in Blizzard tracker</Label>
+                                <CheckBox Name="IgnoreBlizzTrackerHotfixes" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
                             </DockPanel>
+                            <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
+                            Hotfixes usually show in both official WoW news and in the Blizzard tracker. This setting is to avoid having the same hotfixes show up several places.
+                            </TextBlock>
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">News icons</Label>
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Use historically accurate icons</Label>

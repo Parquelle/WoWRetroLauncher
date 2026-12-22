@@ -38,6 +38,8 @@ namespace WoWRetroLauncher2
         private CheckBox allowDeveloperSplashImagesToggle;
         private ComboBox logoDropdown;
 
+        private CheckBox ignoreBlizzTrackerHotfixesToggle;
+
         private CheckBox interfaceSoundsToggle;
         private CheckBox playSoundToggle;
 
@@ -105,7 +107,7 @@ namespace WoWRetroLauncher2
 
         private void InitInfoPage()
         {
-
+            ignoreBlizzTrackerHotfixesToggle = InitCheckBox("IgnoreBlizzTrackerHotfixes", ToggleIgnoreBlizzTrackerHotfixes);
         }
 
         private void InitAudioPage()
@@ -223,6 +225,12 @@ namespace WoWRetroLauncher2
             Settings.Default.Save();
 
             allowDeveloperSplashImagesToggle.IsEnabled = Settings.Default.allowDeveloperSplashText;
+        }
+
+        private void ToggleIgnoreBlizzTrackerHotfixes(object sender, RoutedEventArgs e)
+        {
+            Settings.Default.ignoreHotfixesInBlizzTracker = ignoreBlizzTrackerHotfixesToggle.IsChecked.Value;
+            Settings.Default.Save();
         }
 
         private void ToggleWarnOnOutdatedGame(object sender, RoutedEventArgs e)
