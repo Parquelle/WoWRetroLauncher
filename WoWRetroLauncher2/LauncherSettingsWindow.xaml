@@ -159,13 +159,6 @@
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
                             -->
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Ignore hotfixes in Blizzard tracker</Label>
-                                <CheckBox Name="IgnoreBlizzTrackerHotfixes" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
-                            </DockPanel>
-                            <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
-                            Hotfixes usually show in both official WoW news and in the Blizzard tracker. This setting is to avoid having the same hotfixes show up several places.
-                            </TextBlock>
                             <!--
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Banner content</Label>
                             <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal">
@@ -186,6 +179,67 @@
                             -->
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">News</Label>
                             <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">News section 1</Label>
+                                <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Name="NewsSection1Dropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
+                                </ComboBox>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Amount of elements to display</Label>
+                                <TextBox Name="NewsSection1Count" Width="32" Height="18" Background="#222" BorderBrush="#666" Margin="4, 0" Foreground="White" FontFamily="Candara" VerticalContentAlignment="Top" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">News section 2</Label>
+                                <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Name="NewsSection2Dropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
+                                </ComboBox>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Amount of elements to display</Label>
+                                <TextBox Name="NewsSection2Count" Width="32" Height="18" Background="#222" BorderBrush="#666" Margin="4, 0" Foreground="White" FontFamily="Candara" VerticalContentAlignment="Top" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">News section 3</Label>
+                                <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Name="NewsSection3Dropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
+                                </ComboBox>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Amount of elements to display</Label>
+                                <TextBox Name="NewsSection3Count" Width="32" Height="18" Background="#222" BorderBrush="#666" Margin="4, 0" Foreground="White" FontFamily="Candara" VerticalContentAlignment="Top" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Ignore hotfixes in Blizzard tracker</Label>
+                                <CheckBox Name="IgnoreBlizzTrackerHotfixes" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
+                            </DockPanel>
+                            <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
+                                Hotfixes usually show in both official WoW news and in the Blizzard tracker. This setting is to avoid having the same hotfixes show up several places.
+                            </TextBlock>
+                            <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">News icons</Label>
                                 <ComboBox Template="{DynamicResource Dropdown}" 
                                       Name="NewsIconsDropdown" 
@@ -199,62 +253,9 @@
                                       DockPanel.Dock="Right">
                                 </ComboBox>
                             </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Official news</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Blizz tracker</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Recent forum posts</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Retail</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Classic</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Forever</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Wowhead news</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Retail</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Retail PTR</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Retail Beta</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Classic</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32" Margin="16, 0, 0, 0">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Forever</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">IcyVeins news</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">RaiderIO news</Label>
-                                <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </DockPanel>
+                            <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
+                                'Forum style' uses textures from the old World of Warcraft Forums.
+                            </TextBlock>
                             <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Other buttons</Label>
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Show button for patch notes (experimental)</Label>

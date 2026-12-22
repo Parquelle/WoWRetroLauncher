@@ -81,19 +81,32 @@ namespace WoWRetroLauncher2
 
             splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Resources.Splashes));
 
-            newsData = new Dictionary<string, NewsDataCollection>
-            {
-                { "official", new NewsDataCollection(NewsDataType.Official, "News", "newsicon") },
-                { "blizztracker", new NewsDataCollection(NewsDataType.BlizzTracker, "Blizzard Tracker", "blizzicon") },
-                { "wowhead", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead News", "wowheadicon") },
-            };
-
             newsSources = new Dictionary<NewsDataType, string>
             {
                 {NewsDataType.Official, "https://news.blizzard.com/en-gb/api/news/blizzard?feedCxpProductIds[]=blt2caca37e42f19839" },
                 {NewsDataType.BlizzTracker, "https://eu.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json" },
                 {NewsDataType.Wowhead, "https://www.wowhead.com/news/rss/all-wow" },
             };
+
+            newsData = new Dictionary<string, NewsDataCollection>
+            {
+                { "official", new NewsDataCollection(NewsDataType.Official, "News", "newsicon", "https://news.blizzard.com/en-gb/api/news/blizzard?feedCxpProductIds[]=blt2caca37e42f19839") },
+                { "blizztracker", new NewsDataCollection(NewsDataType.BlizzTracker, "Blizzard Tracker", "blizzicon", "https://eu.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json") },
+                { "forums", new NewsDataCollection(NewsDataType.Forums, "Forums", "forumicon", "https://eu.forums.blizzard.com/en/wow/latest.json") },
+                { "forums_community", new NewsDataCollection(NewsDataType.Forums, "Forums (Community)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/community/6/l/latest.json?filter=latest") },
+                { "forums_gameplay", new NewsDataCollection(NewsDataType.Forums, "Forums (Gameplay)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/gameplay/47/l/latest.json?filter=latest") },
+                { "forums_pvp", new NewsDataCollection(NewsDataType.Forums, "Forums (PvP)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/pvp/18/l/latest.json?filter=latest") },
+                { "forums_classes", new NewsDataCollection(NewsDataType.Forums, "Forums (Classes)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/pvp/18/l/latest.json?filter=latest") },
+                { "forums_classic", new NewsDataCollection(NewsDataType.Forums, "Forums (Classic)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/wow-classic/249/l/latest.json?filter=latest") },
+                { "forums_forever", new NewsDataCollection(NewsDataType.Forums, "Forums (Forever)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/wow-forever/359/l/latest.json?filter=latest") },
+                { "forums_dev", new NewsDataCollection(NewsDataType.Forums, "Forums (Development)", "forumicon", "https://eu.forums.blizzard.com/en/wow/c/in-development/21/l/latest.json?filter=latest") },
+                { "wowhead", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead", "wowheadicon", "https://www.wowhead.com/news/rss/all-wow") },
+                { "wowhead_retail", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead (Retail)", "wowheadicon", "https://www.wowhead.com/news/rss/retail") },
+                { "wowhead_classic", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead (Classic)", "wowheadicon", "https://www.wowhead.com/news/rss/classic") },
+                { "wowhead_forever", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead (Forever)", "wowheadicon", "https://www.wowhead.com/news/rss/forever") },
+                { "wowhead_dev", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead (Development)", "wowheadicon", "https://www.wowhead.com/news/rss/in-dev") },
+            };
+
 
             logoData = JsonSerializer.Deserialize<LogoData>(Encoding.UTF8.GetString(Resources.Logos));
         }
@@ -320,13 +333,14 @@ namespace WoWRetroLauncher2
         public async Task<bool> DownloadNewsData()
         {
             bool downloadComplete = false;
-            foreach(NewsDataCollection loopCollection in newsData.Values)
+            foreach(string loopCollectionId in newsData.Keys)
             {
-                bool result = await loopCollection.DownloadNewsData(newsSources);
+                if (!loopCollectionId.Equals(Settings.Default.NewsSection1) && !loopCollectionId.Equals(Settings.Default.NewsSection2) && !loopCollectionId.Equals(Settings.Default.NewsSection3))
+                    continue;
+                bool result = await newsData[loopCollectionId].DownloadNewsData();
                 if (!downloadComplete)
                     downloadComplete = result;
             }
-
             return downloadComplete;
         }
     }

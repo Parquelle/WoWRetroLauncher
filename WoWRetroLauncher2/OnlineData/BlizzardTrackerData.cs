@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WoWRetroLauncher2
 {// Root myDeserializedClass = JsonConvert.DeserializeObject<Root>(myJsonResponse);
-    public class Post
+    public class BlizzPost
     {
         public string excerpt { get; set; }
         public bool truncated { get; set; }
@@ -27,16 +27,16 @@ namespace WoWRetroLauncher2
         public string avatar_template { get; set; }
         public string user_title { get; set; }
         public string primary_group_name { get; set; }
-        public User user { get; set; }
-        public Topic topic { get; set; }
+        public BlizzUser user { get; set; }
+        public BlizzTopic topic { get; set; }
     }
 
     public class BlizzardTrackerObject
     {
-        public List<Post> posts { get; set; }
+        public List<BlizzPost> posts { get; set; }
     }
 
-    public class Topic
+    public class BlizzTopic
     {
         public string fancy_title { get; set; }
         public int id { get; set; }
@@ -45,7 +45,7 @@ namespace WoWRetroLauncher2
         public int posts_count { get; set; }
     }
 
-    public class User
+    public class BlizzUser
     {
         public int id { get; set; }
         public string username { get; set; }

@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -21,28 +22,30 @@ namespace WoWRetroLauncher2
         public string title;
         public string iconPath;
         public string iconPathSquare;
-        public BitmapImage icon;
+        public string source;
         public NewsDataElement[] newsElements;
 
         public bool downloadTried;
         public bool downloadFailed;
 
-        public NewsDataCollection(NewsDataType sourceType, string title, string iconPath)
+        public NewsDataCollection(NewsDataType sourceType, string title, string iconPath, string source)
         {
             this.sourceType = sourceType;
             this.title = title;
-            this.iconPath = $"Resources/{iconPath}.png";
+            this.iconPath = $"Resources/NewsIcons/{iconPath}.png";
             this.iconPathSquare = $"Resources/NewsIcons/{iconPath}_sq.png";
-            this.icon = new BitmapImage(new Uri($"Resources/{iconPath}.png", UriKind.Relative));
+            this.source = source;
+
+
             this.newsElements = new NewsDataElement[0];
         }
 
-        public async Task<bool> DownloadNewsData(Dictionary<NewsDataType, string> newsSourceMap)
+        public async Task<bool> DownloadNewsData()
         {
             HttpClient client = new HttpClient();
             try
             {
-                HttpResponseMessage response = await client.GetAsync(newsSourceMap[sourceType]);
+                HttpResponseMessage response = await client.GetAsync(source);
                 response.EnsureSuccessStatusCode();
                 string responseBody = await response.Content.ReadAsStringAsync();
 
@@ -55,6 +58,7 @@ namespace WoWRetroLauncher2
                         DeserializeBlizzardTracker(responseBody);
                         break;
                     case NewsDataType.Forums:
+                        DeserializeForumData(responseBody);
                         break;
                     case NewsDataType.Wowhead:
                         DeserializeWowheadNews(responseBody);
@@ -80,14 +84,6 @@ namespace WoWRetroLauncher2
             {
                 newsElements[i].title = data.feed.contentItems[i].properties.title;
                 newsElements[i].link = data.feed.contentItems[i].properties.newsUrl;
-                /*
-                Hyperlink hyperLink = new Hyperlink();
-                hyperLink.NavigateUri = new Uri(data.feed.contentItems[i - 1].properties.newsUrl);
-                hyperLink.Inlines.Add(data.feed.contentItems[i - 1].properties.title);
-                hyperLink.RequestNavigate += OnHyperlinkClick;
-                ((TextBlock)FindName($"News{i}")).Text = "";
-                ((TextBlock)FindName($"News{i}")).Inlines.Add(hyperLink);
-                */
             }
         }
 
@@ -113,40 +109,44 @@ namespace WoWRetroLauncher2
 
                 newsElements[i].title = data.posts[_postIndex].topic_title;
                 newsElements[i].link = $"https://eu.forums.blizzard.com/en/wow/{data.posts[_postIndex].url}";
-                /*
-                Hyperlink hyperLink = new Hyperlink();
-                hyperLink.NavigateUri = new Uri($"https://eu.forums.blizzard.com/en/wow/{data.posts[_postIndex].url}");
-                hyperLink.Inlines.Add(data.posts[_postIndex].topic_title);
-                hyperLink.RequestNavigate += OnHyperlinkClick;
-                hyperLink.Style = FindResource("BlizzLink") as Style;
-                ((TextBlock)FindName($"News{i + 4}")).Text = "";
-                ((TextBlock)FindName($"News{i + 4}")).Inlines.Add(hyperLink);*/
                 _postIndex++;
             }
         }
 
         private void DeserializeWowheadNews(string responseData)
         {
+            Debug.Print("DEBUGGING WOWHEAD!");
             XmlSerializer serializer = new XmlSerializer(typeof(WowheadNewsObject));
             using (StringReader reader = new StringReader(responseData))
             {
                 WowheadNewsObject data = (WowheadNewsObject)serializer.Deserialize(reader);
 
+                Debug.Print("WOWHEAD: " + data.Channel.Item.Count);
                 newsElements = new NewsDataElement[data.Channel.Item.Count];
                 for (int i = 0; i < data.Channel.Item.Count; i++)
                 {
                     newsElements[i].title = data.Channel.Item[i].Title;
                     newsElements[i].link = data.Channel.Item[i].Link;
-                    /*
-                    Hyperlink hyperLink = new Hyperlink();
-                    hyperLink.NavigateUri = new Uri(data.Channel.Item[i - 1].Link);
-                    hyperLink.Inlines.Add(data.Channel.Item[i - 1].Title);
-                    hyperLink.RequestNavigate += OnHyperlinkClick;
-                    //hyperLink.Style = FindResource("WotlkLink") as Style;                       // Only for WOTLK
-                    ((TextBlock)FindName($"News{i + 8}")).Text = "";
-                    ((TextBlock)FindName($"News{i + 8}")).Inlines.Add(hyperLink);
-                    */
                 }
+            }
+        }
+
+        private void DeserializeForumData(string responseData)
+        {
+            try
+            {
+                ForumsDataObject data = JsonSerializer.Deserialize<ForumsDataObject>(responseData);
+
+                newsElements = new NewsDataElement[data.topic_list.topics.Count];
+                for (int i = 0; i < data.topic_list.topics.Count; i++)
+                {
+                    newsElements[i].title = data.topic_list.topics[i].title;
+                    newsElements[i].link = "https://eu.forums.blizzard.com/en/wow/t/" + data.topic_list.topics[i].slug;
+                    newsElements[i].datetime = data.topic_list.topics[i].last_posted_at;
+                }
+            } catch(Exception e)
+            {
+                Debug.Print(e.StackTrace);
             }
         }
     }
@@ -156,7 +156,7 @@ namespace WoWRetroLauncher2
     {
         public string title;
         public string link;
-        public string date;
+        public DateTime datetime;
     }
 
     public enum NewsDataType

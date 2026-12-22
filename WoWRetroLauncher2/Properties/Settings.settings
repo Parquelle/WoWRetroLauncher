@@ -56,5 +56,23 @@
     <Setting Name="newsIconStyle" Type="System.String" Scope="User">
       <Value Profile="(Default)">forums</Value>
     </Setting>
+    <Setting Name="NewsSection1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">official</Value>
+    </Setting>
+    <Setting Name="NewsSection2" Type="System.String" Scope="User">
+      <Value Profile="(Default)">blizztracker</Value>
+    </Setting>
+    <Setting Name="NewsSection3" Type="System.String" Scope="User">
+      <Value Profile="(Default)">wowhead</Value>
+    </Setting>
+    <Setting Name="NewsSection1Count" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">4</Value>
+    </Setting>
+    <Setting Name="NewsSection2Count" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">4</Value>
+    </Setting>
+    <Setting Name="NewsSection3Count" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">4</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

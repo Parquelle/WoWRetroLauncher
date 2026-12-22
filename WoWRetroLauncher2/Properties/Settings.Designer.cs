@@ -238,5 +238,77 @@ namespace WoWRetroLauncher2.Properties {
                 this["newsIconStyle"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("official")]
+        public string NewsSection1 {
+            get {
+                return ((string)(this["NewsSection1"]));
+            }
+            set {
+                this["NewsSection1"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("blizztracker")]
+        public string NewsSection2 {
+            get {
+                return ((string)(this["NewsSection2"]));
+            }
+            set {
+                this["NewsSection2"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("wowhead")]
+        public string NewsSection3 {
+            get {
+                return ((string)(this["NewsSection3"]));
+            }
+            set {
+                this["NewsSection3"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4")]
+        public int NewsSection1Count {
+            get {
+                return ((int)(this["NewsSection1Count"]));
+            }
+            set {
+                this["NewsSection1Count"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4")]
+        public int NewsSection2Count {
+            get {
+                return ((int)(this["NewsSection2Count"]));
+            }
+            set {
+                this["NewsSection2Count"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4")]
+        public int NewsSection3Count {
+            get {
+                return ((int)(this["NewsSection3Count"]));
+            }
+            set {
+                this["NewsSection3Count"] = value;
+            }
+        }
     }
 }

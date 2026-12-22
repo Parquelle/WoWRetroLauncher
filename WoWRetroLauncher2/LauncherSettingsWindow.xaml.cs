@@ -7,6 +7,7 @@ using System.Linq;
 using System.Media;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -41,6 +42,13 @@ namespace WoWRetroLauncher2
         private CheckBox ignoreBlizzTrackerHotfixesToggle;
         private Dictionary<string, string> newsIconSettings;
         private ComboBox newsIconsDropdown;
+        private ComboBox newsSection1Dropdown;
+        private ComboBox newsSection2Dropdown;
+        private ComboBox newsSection3Dropdown;
+
+        private TextBox newsSection1CountField;
+        private TextBox newsSection2CountField;
+        private TextBox newsSection3CountField;
 
         private CheckBox interfaceSoundsToggle;
         private CheckBox playSoundToggle;
@@ -105,6 +113,7 @@ namespace WoWRetroLauncher2
                 logoDropdown.Items.Add(loopLogo.Name);
             }
             logoDropdown.SelectedValue = LauncherUtils.GetInstance().GetLogoData().logos.Find(x => x.Path.Equals(Settings.Default.selectedLogo)).Name;
+
         }
 
         private void InitInfoPage()
@@ -121,6 +130,39 @@ namespace WoWRetroLauncher2
                 newsIconsDropdown.Items.Add(loopSetting);
             }
             newsIconsDropdown.SelectedValue = newsIconSettings[Settings.Default.newsIconStyle];
+
+            newsSection1Dropdown = InitComboBox("NewsSection1Dropdown", OnNewsSectionSelect);
+            foreach(NewsDataCollection loopCollect in LauncherUtils.GetInstance().GetNewsData().Values)
+            {
+                newsSection1Dropdown.Items.Add(loopCollect.title);
+            }
+            newsSection1Dropdown.SelectedValue = LauncherUtils.GetInstance().GetNewsData()[Settings.Default.NewsSection1].title;
+
+            newsSection2Dropdown = InitComboBox("NewsSection2Dropdown", OnNewsSectionSelect);
+            newsSection2Dropdown.Items.Add("None");
+            foreach (NewsDataCollection loopCollect in LauncherUtils.GetInstance().GetNewsData().Values)
+            {
+                newsSection2Dropdown.Items.Add(loopCollect.title);
+            }
+            if (Settings.Default.NewsSection2.Equals("none"))
+                newsSection2Dropdown.SelectedValue = "None";
+            else
+                newsSection2Dropdown.SelectedValue = LauncherUtils.GetInstance().GetNewsData()[Settings.Default.NewsSection2].title;
+
+            newsSection3Dropdown = InitComboBox("NewsSection3Dropdown", OnNewsSectionSelect);
+            newsSection3Dropdown.Items.Add("None");
+            foreach (NewsDataCollection loopCollect in LauncherUtils.GetInstance().GetNewsData().Values)
+            {
+                newsSection3Dropdown.Items.Add(loopCollect.title);
+            }
+            if (Settings.Default.NewsSection3.Equals("none"))
+                newsSection3Dropdown.SelectedValue = "None";
+            else
+                newsSection3Dropdown.SelectedValue = LauncherUtils.GetInstance().GetNewsData()[Settings.Default.NewsSection3].title;
+
+            newsSection1CountField = InitTextBox("NewsSection1Count", Settings.Default.NewsSection1Count.ToString(), OnNewsSectionCountInput);
+            newsSection2CountField = InitTextBox("NewsSection2Count", Settings.Default.NewsSection2Count.ToString(), OnNewsSectionCountInput, !Settings.Default.NewsSection2.Equals("none"));
+            newsSection3CountField = InitTextBox("NewsSection3Count", Settings.Default.NewsSection3Count.ToString(), OnNewsSectionCountInput, !Settings.Default.NewsSection3.Equals("none"));
         }
 
         private void InitAudioPage()
@@ -137,10 +179,12 @@ namespace WoWRetroLauncher2
             warnOnNoConnection = InitCheckBox("WarnOnNoConnection", Settings.Default.warnOnNoConnection, ToggleWarnOnNoConnection);
         }
 
-        private TextBox InitTextBox(string name, string setting)
+        private TextBox InitTextBox(string name, string setting, RoutedEventHandler function = null, bool enabled = true)
         {
             TextBox _textBox = (TextBox)FindName(name);
             _textBox.Text = setting;
+            if (function != null)
+                _textBox.LostFocus += function;
             return _textBox;
         }
 
@@ -251,10 +295,82 @@ namespace WoWRetroLauncher2
             string _styleFromDropdown = newsIconsDropdown.SelectedValue.ToString();
             string _selectedStyle = newsIconSettings.FirstOrDefault(x => x.Value.Equals(_styleFromDropdown)).Key;
 
-            Debug.Print("Selected " + _selectedStyle);
-
             Settings.Default.newsIconStyle = _selectedStyle;
             Settings.Default.Save();
+        }
+
+        private void OnNewsSectionSelect(object sender, SelectionChangedEventArgs e)
+        {
+            ComboBox dropdown = newsSection1Dropdown;
+            if (e.OriginalSource == newsSection2Dropdown)
+                dropdown = newsSection2Dropdown;
+            else if (e.OriginalSource == newsSection3Dropdown)
+                dropdown = newsSection3Dropdown;
+
+            string _newsFromDropdown = dropdown.SelectedValue.ToString();
+            string _selectedNews = "";
+            switch(_newsFromDropdown) {
+                case "None":
+                    _selectedNews = "none";
+                    break;
+                default:
+                    _selectedNews = LauncherUtils.GetInstance().GetNewsData().FirstOrDefault(x => x.Value.title.Equals(_newsFromDropdown)).Key;
+                    break;
+            }
+
+
+            if (e.OriginalSource == newsSection2Dropdown)
+            {
+                if(newsSection2CountField != null)
+                    newsSection2CountField.IsEnabled = !_selectedNews.Equals("none");
+                Settings.Default.NewsSection2 = _selectedNews;
+            }
+            else if (e.OriginalSource == newsSection3Dropdown)
+            {
+                if(newsSection3CountField != null)
+                    newsSection3CountField.IsEnabled = !_selectedNews.Equals("none");
+                Settings.Default.NewsSection3 = _selectedNews;
+            }
+            else
+                Settings.Default.NewsSection1 = _selectedNews;
+            Settings.Default.Save();
+        }
+
+        private void OnNewsSectionCountInput(object sender, RoutedEventArgs e)
+        {
+            TextBox input = newsSection1CountField;
+            if (e.OriginalSource == newsSection2CountField)
+                input = newsSection2CountField;
+            else if (e.OriginalSource == newsSection3CountField)
+                input = newsSection3CountField;
+
+
+            if (input.Text.Length == 0)
+            {
+                Settings.Default.NewsSection1Count = 1;
+                Settings.Default.Save();
+                return;
+            }
+            try
+            {
+                int _count = int.Parse(input.Text);
+                if (_count < 1)
+                    _count = 1;
+                if (_count > 24)
+                    _count = 24;
+
+                input.Text = _count.ToString();
+                if (e.OriginalSource == newsSection2CountField)
+                    Settings.Default.NewsSection2Count = _count;
+                else if (e.OriginalSource == newsSection3CountField)
+                    Settings.Default.NewsSection3Count = _count;
+                else
+                    Settings.Default.NewsSection1Count = _count;
+                Settings.Default.Save();
+            } catch(Exception ex)
+            {
+                input.Text = Settings.Default.NewsSection1Count.ToString();
+            }
         }
 
         private void ToggleWarnOnOutdatedGame(object sender, RoutedEventArgs e)
@@ -266,29 +382,29 @@ namespace WoWRetroLauncher2
         private void ToggleWarnOnNoConnection(object sender, RoutedEventArgs e)
         {
             bool _warnOnNoConnection = ((CheckBox)FindName("WarnOnNoConnection")).IsChecked.Value;
-            Properties.Settings.Default.warnOnNoConnection = _warnOnNoConnection;
-            Properties.Settings.Default.Save();
+            Settings.Default.warnOnNoConnection = _warnOnNoConnection;
+            Settings.Default.Save();
         }
 
         private void ToggleCheckUpdatesOnStartup(object sender, RoutedEventArgs e)
         {
             bool _enableCheckUpdatesOnStartup = ((CheckBox)FindName("CheckUpdatesOnStartup")).IsChecked.Value;
-            Properties.Settings.Default.checkUpdatesOnStartup = _enableCheckUpdatesOnStartup;
-            Properties.Settings.Default.Save();
+            Settings.Default.checkUpdatesOnStartup = _enableCheckUpdatesOnStartup;
+            Settings.Default.Save();
         }
 
         private void ToggleInterfaceSounds(object sender, RoutedEventArgs e)
         {
             bool _enableInterfaceSounds = ((CheckBox)FindName("InterfaceSounds")).IsChecked.Value;
-            Properties.Settings.Default.interfaceSounds = _enableInterfaceSounds;
-            Properties.Settings.Default.Save();
+            Settings.Default.interfaceSounds = _enableInterfaceSounds;
+            Settings.Default.Save();
         }
 
         private void TogglePlaySound(object sender, RoutedEventArgs e)
         {
             bool _enablePlaySound = ((CheckBox)FindName("PlaySound")).IsChecked.Value;
-            Properties.Settings.Default.playSound = _enablePlaySound;
-            Properties.Settings.Default.Save();
+            Settings.Default.playSound = _enablePlaySound;
+            Settings.Default.Save();
         }
 
         private void OnMouseDownHeader(object sender, MouseButtonEventArgs e)
