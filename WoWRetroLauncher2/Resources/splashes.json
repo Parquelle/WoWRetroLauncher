@@ -2300,6 +2300,18 @@
       ]
     },
     {
+      "id": "illidan",
+      "name": "Illidan",
+      "background": "illidan",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "tbc",
+        "flat"
+      ]
+    },
+    {
       "id": "lichking",
       "name": "Lich King",
       "background": "wotlk/lichking",

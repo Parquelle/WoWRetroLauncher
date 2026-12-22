@@ -39,6 +39,11 @@ namespace WoWRetroLauncher2
         {
             InitializeComponent();
 
+            this.Loaded += OnLoaded;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
             util = new LauncherUtils();
 
             AssignButton("LinkBnet", OpenBnet);
@@ -63,6 +68,7 @@ namespace WoWRetroLauncher2
             util.GameVersionSelectEvent += OnGameVersionSelected;
             util.SplashUpdatedEvent += OnSplashUpdated;
             util.OnlineSplashDownloadedEvent += OnSplashUpdated;
+            util.LogoUpdatedEvent += OnLogoUpdated;
 
 
             skins = new Dictionary<string, Skin> {
@@ -73,6 +79,7 @@ namespace WoWRetroLauncher2
                 util.SetRandomSplash();
             else
                 util.SetSplashFromId(Settings.Default.selectedSplash);
+            util.SetLogoFromId(Settings.Default.selectedLogo);
 
             if (!util.ValidateGamePath(Settings.Default.gamepath))
                 ShowDialog(new MissingGamePathDialog());
@@ -251,6 +258,13 @@ namespace WoWRetroLauncher2
             }
         }
 
+        private void OnLogoUpdated(object sender, EventArgs e)
+        {
+            Logo logo = util.GetCurrentLogo();
+
+            ((System.Windows.Controls.Image)FindName("Logo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
+        }
+
         private void OnGamePathValidated(object sender, GamePathValidatedEventArgs e)
         {
             if(e.valid)
@@ -293,7 +307,8 @@ namespace WoWRetroLauncher2
 
         private void OnGameVersionSelected(object sender, GameVersionSelectEventArgs e)
         {
-
+            if (util.GetSelectedGameVersion() == null)
+                return;
             ((ComboBox)FindName("GameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
             ((TextBlock)FindName("VersionLabel")).Text = e.gameVersion.versionName;
 

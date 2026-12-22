@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WoWRetroLauncher2
 {
-    public struct GameVersion
+    public class GameVersion
     {
         public string id;
         public string displayName;

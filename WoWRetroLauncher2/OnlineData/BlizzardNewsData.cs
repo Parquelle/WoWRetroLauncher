@@ -60,7 +60,7 @@ namespace WoWRetroLauncher2
         public string type { get; set; }
     }
 
-    public class Logo
+    public class NewsLogo
     {
         public string imageUrl { get; set; }
         public string imageFileType { get; set; }

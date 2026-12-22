@@ -32,12 +32,15 @@ namespace WoWRetroLauncher2
 
         private Dictionary<string, NewsDataCollection> newsData;
         private Dictionary<NewsDataType, string> newsSources;
+        private Logo currentLogo;
+        private LogoData logoData;
 
         public event EventHandler<GamePathValidatedEventArgs> GamePathValidatedEvent;
         public event EventHandler<GameVersionSelectEventArgs> GameVersionSelectEvent;
         public event EventHandler SplashesLoadedEvent;
         public event EventHandler SplashUpdatedEvent;
         public event EventHandler OnlineSplashDownloadedEvent;
+        public event EventHandler LogoUpdatedEvent;
         public event EventHandler NewsUpdateEvent;
         public event EventHandler NewsDownloadedEvent;
 
@@ -76,7 +79,7 @@ namespace WoWRetroLauncher2
                 //{"_beta_", new GameVersion("_beta_", "Beta: Retail", "WowB.exe", "wow_beta") },
             };
 
-            splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
+            splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Resources.Splashes));
 
             newsData = new Dictionary<string, NewsDataCollection>
             {
@@ -91,6 +94,8 @@ namespace WoWRetroLauncher2
                 {NewsDataType.BlizzTracker, "https://eu.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json" },
                 {NewsDataType.Wowhead, "https://www.wowhead.com/news/rss/all-wow" },
             };
+
+            logoData = JsonSerializer.Deserialize<LogoData>(Encoding.UTF8.GetString(Resources.Logos));
         }
 
         public async Task<SoftwareUpdateResult> CheckForSoftwareUpdates()
@@ -130,7 +135,9 @@ namespace WoWRetroLauncher2
 
         public void SetSplashFromId(string splashId)
         {
-            SetSplash(splashData.splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash)));
+            Splash splash = splashData.splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash));
+            if(splash != null)
+                SetSplash(splash);
         }
 
         public void SetSplash(Splash splash)
@@ -167,6 +174,30 @@ namespace WoWRetroLauncher2
             }
             catch
             { }
+        }
+        public LogoData GetLogoData()
+        {
+            return logoData;
+        }
+
+        public void SetLogoFromId(string logoId)
+        {
+            Logo logo = logoData.logos.Find(x => x.Path.Equals(Settings.Default.selectedLogo));
+            if(logo != null)
+                SetLogo(logo);
+        }
+
+        public void SetLogo(Logo logo)
+        {
+            currentLogo = logo;
+
+            Debug.Print("Set logo to " + logo.Name);
+            LogoUpdatedEvent?.Invoke(this, new EventArgs());
+        }
+
+        public Logo GetCurrentLogo()
+        {
+            return currentLogo;
         }
 
         public void SetGameVersion(string version)

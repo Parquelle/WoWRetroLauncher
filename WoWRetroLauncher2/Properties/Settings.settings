@@ -41,5 +41,14 @@
     <Setting Name="randomSplashes" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
+    <Setting Name="useScreenshots" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="selectedScreenshots" Type="System.String" Scope="User">
+      <Value Profile="(Default)">all</Value>
+    </Setting>
+    <Setting Name="selectedLogo" Type="System.String" Scope="User">
+      <Value Profile="(Default)">retail_vanilla1</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

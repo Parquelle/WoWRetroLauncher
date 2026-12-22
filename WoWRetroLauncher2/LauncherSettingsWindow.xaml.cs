@@ -16,6 +16,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using WoWRetroLauncher2.Properties;
 
 namespace WoWRetroLauncher2
 {
@@ -26,80 +27,208 @@ namespace WoWRetroLauncher2
     public partial class LauncherSettingsWindow : LauncherWindow
     {
         private bool hasOpened;
+
+        private TextBox datapathField;
+
+        private ComboBox splashDropdown;
+        private CheckBox randomSplashesToggle;
+        private CheckBox useScreenshotsToggle;
+        private ComboBox screenshotsDropdown;
+        private CheckBox allowDeveloperSplashTextToggle;
+        private CheckBox allowDeveloperSplashImagesToggle;
+        private ComboBox logoDropdown;
+
+        private CheckBox interfaceSoundsToggle;
+        private CheckBox playSoundToggle;
+
+        private CheckBox checkSoftwareUpdatesOnStartupToggle;
+        private CheckBox warnOnOutdatedGameToggle;
+        private CheckBox warnOnNoConnection;
+
+        private Dictionary<string, string> screenshotsSettings;
+
         public LauncherSettingsWindow()
         {
             InitializeComponent();
 
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.SettingsOpen).Play();
-
-            if (Properties.Settings.Default.gamepath.Length > 0)
-            {
-                ((TextBox) FindName("DatapathField")).Text = Properties.Settings.Default.gamepath;
-            }
-
-
-            SplashData data = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Properties.Resources.Splashes));
-            foreach (Splash loopSplash in data.splashes)
-            {
-                ((ComboBox)FindName("SplashDropdown")).Items.Add(loopSplash.name);
-            }
-            ((ComboBox)FindName("SplashDropdown")).SelectedValue = data.splashes.Find(x => x.id.Equals(Properties.Settings.Default.selectedSplash)).name;
-
 
             ((System.Windows.Controls.Image)FindName("Header")).MouseDown += OnMouseDownHeader;
-            ((CheckBox)FindName("InterfaceSounds")).IsChecked = Properties.Settings.Default.interfaceSounds;
-            ((CheckBox)FindName("InterfaceSounds")).Checked += ToggleInterfaceSounds;
-            ((CheckBox)FindName("InterfaceSounds")).Unchecked += ToggleInterfaceSounds;
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.SettingsOpen).Play();
 
-            ((CheckBox)FindName("PlaySound")).IsChecked = Properties.Settings.Default.playSound;
-            ((CheckBox)FindName("PlaySound")).Checked += TogglePlaySound;
-            ((CheckBox)FindName("PlaySound")).Unchecked += TogglePlaySound;
-
-            ((CheckBox)FindName("CheckUpdatesOnStartup")).IsChecked = Properties.Settings.Default.checkUpdatesOnStartup;
-            ((CheckBox)FindName("CheckUpdatesOnStartup")).Checked += ToggleCheckUpdatesOnStartup;
-            ((CheckBox)FindName("CheckUpdatesOnStartup")).Unchecked += ToggleCheckUpdatesOnStartup;
-
-            ((CheckBox)FindName("WarnOnOutdatedGame")).IsChecked = Properties.Settings.Default.warnOnOutdatedGame;
-            ((CheckBox)FindName("WarnOnOutdatedGame")).Checked += ToggleWarnOnOutdatedGame;
-            ((CheckBox)FindName("WarnOnOutdatedGame")).Unchecked += ToggleWarnOnOutdatedGame;
-
-            ((CheckBox)FindName("WarnOnNoConnection")).IsChecked = Properties.Settings.Default.warnOnNoConnection;
-            ((CheckBox)FindName("WarnOnNoConnection")).Checked += ToggleWarnOnNoConnection;
-            ((CheckBox)FindName("WarnOnNoConnection")).Unchecked += ToggleWarnOnNoConnection;
-
-            ((CheckBox)FindName("RandomSplashes")).IsChecked = Properties.Settings.Default.randomSplashes;
-            ((CheckBox)FindName("RandomSplashes")).Checked += ToggleRandomSplashes;
-            ((CheckBox)FindName("RandomSplashes")).Unchecked += ToggleRandomSplashes;
-
-            ((ComboBox)FindName("SplashDropdown")).SelectionChanged += OnSplashSelect;
-            ((ComboBox)FindName("SplashDropdown")).IsEnabled = !Properties.Settings.Default.randomSplashes;
+            InitDataPage();
+            InitAppearancePage();
+            InitInfoPage();
+            InitAudioPage();
+            InitMiscPage();
         }
+
+
+        private void InitDataPage()
+        {
+            datapathField = InitTextBox("DatapathField", Settings.Default.gamepath);
+        }
+
+        private void InitAppearancePage()
+        {
+            splashDropdown = InitComboBox("SplashDropdown", OnSplashSelect, !Settings.Default.randomSplashes);
+            foreach (Splash loopSplash in LauncherUtils.GetInstance().GetLoadedSplashData().splashes)
+            {
+                splashDropdown.Items.Add(loopSplash.name);
+            }
+            splashDropdown.SelectedValue = LauncherUtils.GetInstance().GetLoadedSplashData().splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash))?.name;
+
+            randomSplashesToggle = InitCheckBox("RandomSplashes", Settings.Default.randomSplashes, ToggleRandomSplashes);
+            useScreenshotsToggle = InitCheckBox("UseScreenshots", Settings.Default.useScreenshots, ToggleScreenshots);
+
+            screenshotsDropdown = InitComboBox("ScreenshotsDropdown", OnScreenshotsSelect, Settings.Default.useScreenshots);
+            screenshotsSettings = new Dictionary<string, string>();
+            screenshotsSettings["all"] = "From any version";
+            screenshotsDropdown.Items.Add(screenshotsSettings["all"]);
+            foreach (string loopVersionId in LauncherUtils.GetInstance().GetGameVersions().Keys)
+            {
+                screenshotsSettings[loopVersionId] = $"Only {LauncherUtils.GetInstance().GetGameVersions()[loopVersionId].displayName}";
+                screenshotsDropdown.Items.Add(screenshotsSettings[loopVersionId]);
+            }
+            screenshotsDropdown.SelectedValue = screenshotsSettings[Settings.Default.selectedScreenshots];
+
+            allowDeveloperSplashImagesToggle = InitCheckBox("DeveloperSplashImages", Settings.Default.allowDeveloperSplashImages, ToggleDeveloperSplashImages, Settings.Default.allowDeveloperSplashImages);
+            allowDeveloperSplashTextToggle = InitCheckBox("DeveloperSplashText", Settings.Default.allowDeveloperSplashText, ToggleDeveloperSplashText);
+
+
+            logoDropdown = InitComboBox("LogosDropdown", OnLogoSelect);
+            foreach (Logo loopLogo in LauncherUtils.GetInstance().GetLogoData().logos)
+            {
+                logoDropdown.Items.Add(loopLogo.Name);
+            }
+            logoDropdown.SelectedValue = LauncherUtils.GetInstance().GetLogoData().logos.Find(x => x.Path.Equals(Settings.Default.selectedLogo)).Name;
+        }
+
+        private void InitInfoPage()
+        {
+
+        }
+
+        private void InitAudioPage()
+        {
+            interfaceSoundsToggle = InitCheckBox("InterfaceSounds", Settings.Default.interfaceSounds, ToggleInterfaceSounds);
+            playSoundToggle = InitCheckBox("PlaySound", Settings.Default.playSound, TogglePlaySound);
+        }
+
+        private void InitMiscPage()
+        {
+
+            checkSoftwareUpdatesOnStartupToggle = InitCheckBox("CheckUpdatesOnStartup", Settings.Default.checkUpdatesOnStartup, ToggleCheckUpdatesOnStartup);
+            warnOnOutdatedGameToggle = InitCheckBox("WarnOnOutdatedGame", Settings.Default.warnOnOutdatedGame, ToggleWarnOnOutdatedGame);
+            warnOnNoConnection = InitCheckBox("WarnOnNoConnection", Settings.Default.warnOnNoConnection, ToggleWarnOnNoConnection);
+        }
+
+        private TextBox InitTextBox(string name, string setting)
+        {
+            TextBox _textBox = (TextBox)FindName(name);
+            _textBox.Text = setting;
+            return _textBox;
+        }
+
+        private CheckBox InitCheckBox(string name, bool setting, RoutedEventHandler function, bool enabled = true)
+        {
+            CheckBox _checkBox = (CheckBox)FindName(name);
+            _checkBox.IsChecked = setting;
+            _checkBox.Checked += function;
+            _checkBox.Unchecked += function;
+            _checkBox.IsEnabled = enabled;
+
+            return _checkBox;
+        }
+
+        private ComboBox InitComboBox(string name, SelectionChangedEventHandler function, bool enabled = true)
+        {
+            ComboBox _comboBox = (ComboBox)FindName(name);
+            _comboBox.SelectionChanged += function;
+            _comboBox.IsEnabled = enabled;
+
+            return _comboBox;
+        }
+
+        public void LoadDatapath(object sender, EventArgs e)
+        {
+            OpenFolderDialog dialog = new OpenFolderDialog();
+            var result = dialog.ShowDialog();
+            if (result.ToString().Equals("True"))
+            {
+                bool validatedPath = LauncherUtils.GetInstance().ValidateGamePath(dialog.FolderName);
+                if (validatedPath)
+                    ((TextBox)FindName("DatapathField")).Text = dialog.FolderName;
+                else
+                    ShowDialog(new InvalidGamePathDialog());
+            }
+        }
+
 
         private void ToggleRandomSplashes(object sender, RoutedEventArgs e)
         {
-            bool _randomSplashes = ((CheckBox)FindName("RandomSplashes")).IsChecked.Value;
-            Properties.Settings.Default.randomSplashes = _randomSplashes;
-            Properties.Settings.Default.Save();
+            Settings.Default.randomSplashes = randomSplashesToggle.IsChecked.Value;
+            Settings.Default.Save();
 
-            ((ComboBox)FindName("SplashDropdown")).IsEnabled = !Properties.Settings.Default.randomSplashes;
+            splashDropdown.IsEnabled = !Settings.Default.randomSplashes;
+        }
+
+        private void ToggleScreenshots(object sender, RoutedEventArgs e)
+        {
+            Settings.Default.useScreenshots = useScreenshotsToggle.IsChecked.Value;
+            Settings.Default.Save();
+
+            screenshotsDropdown.IsEnabled = Settings.Default.useScreenshots;
         }
 
         private void OnSplashSelect(object sender, SelectionChangedEventArgs e)
         {
-            string _splashNameFromDropdown = ((ComboBox)FindName("SplashDropdown")).SelectedValue.ToString();
+            string _splashNameFromDropdown = splashDropdown.SelectedValue.ToString();
             Splash _selectedSplash = LauncherUtils.GetInstance().GetLoadedSplashData().splashes.Find(x => x.name.Equals(_splashNameFromDropdown));
 
             LauncherUtils.GetInstance().SetSplash(_selectedSplash);
 
-            Properties.Settings.Default.selectedSplash = _selectedSplash.id;
-            Properties.Settings.Default.Save();
+            Settings.Default.selectedSplash = _selectedSplash.id;
+            Settings.Default.Save();
+        }
+
+        private void OnScreenshotsSelect(object sender, SelectionChangedEventArgs e)
+        {
+            string _screenshotSettingFromDropdown = screenshotsDropdown.SelectedValue.ToString();
+            string _selectedScreenshots = screenshotsSettings.FirstOrDefault(x => x.Value.Equals(_screenshotSettingFromDropdown)).Key;
+
+            Settings.Default.selectedScreenshots = _selectedScreenshots;
+            Settings.Default.Save();
+        }
+
+        private void OnLogoSelect(object sender, SelectionChangedEventArgs e)
+        {
+            string _logoNameFromDropdown = logoDropdown.SelectedValue.ToString();
+            Logo _selectedLogo = LauncherUtils.GetInstance().GetLogoData().logos.Find(x => x.Name.Equals(_logoNameFromDropdown));
+
+            LauncherUtils.GetInstance().SetLogo(_selectedLogo);
+
+            Settings.Default.selectedLogo = _selectedLogo.Path;
+            Settings.Default.Save();
+        }
+
+        private void ToggleDeveloperSplashImages(object sender, RoutedEventArgs e)
+        {
+            Settings.Default.allowDeveloperSplashImages = allowDeveloperSplashImagesToggle.IsChecked.Value;
+            Settings.Default.Save();
+        }
+
+        private void ToggleDeveloperSplashText(object sender, RoutedEventArgs e)
+        {
+            Settings.Default.allowDeveloperSplashText = allowDeveloperSplashTextToggle.IsChecked.Value;
+            Settings.Default.Save();
+
+            allowDeveloperSplashImagesToggle.IsEnabled = Settings.Default.allowDeveloperSplashText;
         }
 
         private void ToggleWarnOnOutdatedGame(object sender, RoutedEventArgs e)
         {
-            bool _warnOnOutdatedGame = ((CheckBox)FindName("WarnOnOutdatedGame")).IsChecked.Value;
-            Properties.Settings.Default.warnOnOutdatedGame = _warnOnOutdatedGame;
-            Properties.Settings.Default.Save();
+            Settings.Default.warnOnOutdatedGame = warnOnOutdatedGameToggle.IsChecked.Value;
+            Settings.Default.Save();
         }
 
         private void ToggleWarnOnNoConnection(object sender, RoutedEventArgs e)
@@ -136,20 +265,6 @@ namespace WoWRetroLauncher2
                 this.DragMove();
         }
 
-        public void LoadDatapath(object sender, EventArgs e)
-        {
-            OpenFolderDialog dialog = new OpenFolderDialog();
-            var result = dialog.ShowDialog();
-            if (result.ToString().Equals("True"))
-            {
-                bool validatedPath = LauncherUtils.GetInstance().ValidateGamePath(dialog.FolderName);
-                if (validatedPath)
-                    ((TextBox)FindName("DatapathField")).Text = dialog.FolderName;
-                else
-                    ShowDialog(new InvalidGamePathDialog());
-            }
-        }
-
         public void Close(object sender, EventArgs e)
         {
             Close();
@@ -157,7 +272,7 @@ namespace WoWRetroLauncher2
 
         public void PlayLightButtonSound(object sender, EventArgs e)
         {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
 
         private void OnTabSwitch(object sender, SelectionChangedEventArgs e)
@@ -167,12 +282,12 @@ namespace WoWRetroLauncher2
                 hasOpened = true;
                 return;
             }
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClick).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClick).Play();
         }
 
         private void OnCheck(object sender, RoutedEventArgs e)
         {
-            if (Properties.Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
     }
 }

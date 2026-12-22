@@ -80,7 +80,7 @@
                     <TextBlock Name="VersionWarning" Foreground="Red" Margin="8, 0"></TextBlock>
                 </StackPanel>
 
-                <Image Source="/Resources/logo_1.png" Width="266" Height="108" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 8" />
+                <Image Name="Logo" Source="/Resources/Logos/retail_vanilla1.png" Width="300" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 0" />
 
                 <Rectangle Width="auto" Height="15" VerticalAlignment="Bottom" Margin="0, 0, 0, 114">
                     <Rectangle.Fill>
@@ -391,8 +391,6 @@
 
 
                 </StackPanel>
-
-                <Image Source="/Resources/Skins/wotlk-logo.png" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 24, 0, 0" Width="266"/>
             </Grid>
         </WrapPanel>
     </DockPanel>

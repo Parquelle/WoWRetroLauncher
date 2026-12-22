@@ -1,0 +1,144 @@
+{
+    "logos": [
+        {
+            "Name": "Vanilla 1",
+            "Path": "retail_vanilla1"
+        },
+        {
+            "Name": "Vanilla 2",
+            "Path": "retail_vanilla2"
+        },
+        {
+            "Name": "Vanilla Horde",
+            "Path": "retail_vanillahorde"
+        },
+        {
+            "Name": "The Burning Crusade",
+            "Path": "retail_burningcrusade"
+        },
+        {
+            "Name": "Wrath of the Lich King",
+            "Path": "retail_lichking"
+        },
+        {
+            "Name": "Cataclysm",
+            "Path": "retail_cataclysm"
+        },
+        {
+            "Name": "Mists of Pandaria",
+            "Path": "retail_pandaria"
+        },
+        {
+            "Name": "Warlords of Draenor",
+            "Path": "retail_warlords"
+        },
+        {
+            "Name": "Legion",
+            "Path": "retail_legion"
+        },
+        {
+            "Name": "Battle for Azeroth",
+            "Path": "retail_battleforazeroth"
+        },
+        {
+            "Name": "Shadowlands",
+            "Path": "retail_shadowlands"
+        },
+        {
+            "Name": "Dragonflight",
+            "Path": "retail_dragonflight"
+        },
+        {
+            "Name": "The War Within",
+            "Path": "retail_warwithin"
+        },
+        {
+            "Name": "The War Within (Custom)",
+            "Path": "retail_warwithin_custom"
+        },
+        {
+            "Name": "Midnight",
+            "Path": "retail_midnight"
+        },
+        {
+            "Name": "Midnight (Custom)",
+            "Path": "retail_midnight_custom"
+        },
+        {
+            "Name": "Classic",
+            "Path": "classic"
+        },
+        {
+            "Name": "Classic TBC",
+            "Path": "classic_burningcrusade"
+        },
+        {
+            "Name": "Classic WOTLK",
+            "Path": "classic_lichking"
+        },
+        {
+            "Name": "Classic CATA",
+            "Path": "classic_cataclysm"
+        },
+        {
+            "Name": "Classic MOP",
+            "Path": "classic_pandaria"
+        },
+        {
+            "Name": "Season of Mastery",
+            "Path": "classic_som"
+        },
+        {
+            "Name": "Season of Discovery",
+            "Path": "classic_sod"
+        },
+        {
+            "Name": "Season of Discovery 2",
+            "Path": "classic_sod_logoless"
+        },
+        {
+            "Name": "Hardcore",
+            "Path": "classic_hardcore"
+        },
+        {
+            "Name": "Hardcore 2",
+            "Path": "classic_hardcore_logoless"
+        },
+        {
+            "Name": "Anniversary",
+            "Path": "classic_anniversary"
+        },
+        {
+            "Name": "Anniversary 2",
+            "Path": "classic_anniversary_logoless"
+        },
+        {
+            "Name": "Forever",
+            "Path": "forever"
+        },
+        {
+            "Name": "Forever (Custom)",
+            "Path": "forever_custom"
+        },
+        {
+            "Name": "MOP Remix",
+            "Path": "remix_pandaria"
+        },
+        {
+            "Name": "Legion Remix",
+            "Path": "remix_legion"
+        },
+        {
+            "Name": "Plunderstorm",
+            "Path": "mode_plunderstorm"
+        },
+        {
+            "Name": "Talebound",
+            "Path": "mode_talebound"
+        },
+        {
+            "Name": "Flat",
+            "Path": "flat"
+        }
+    ]
+}

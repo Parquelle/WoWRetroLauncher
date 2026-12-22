@@ -98,7 +98,7 @@
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Try to use my screenshots</Label>
 
                                 <ComboBox Template="{DynamicResource Dropdown}" 
-                                      Name="ScreenshotDropdown" 
+                                      Name="ScreenshotsDropdown" 
                                       Width="150" Height="25" 
                                       Margin="0,0,0,0" 
                                       Background="Black" Foreground="White" 
@@ -129,6 +129,25 @@
                                 <CheckBox HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>-->
                             <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Logos</Label>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">World of Warcraft logo</Label>
+
+                                <ComboBox Template="{DynamicResource Dropdown}" 
+                                      Name="LogosDropdown" 
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
+                                </ComboBox>
+                            </DockPanel>
+                            <DockPanel Height="32">
+                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Display Blizzard logo</Label>
+                                <CheckBox Name="EnableBlizzardLogo" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
+                            </DockPanel>
                             <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Profiles</Label>
                         </StackPanel>
                     </ScrollViewer>
