@@ -76,8 +76,8 @@
                 </Grid>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="10, 0, 0, 138" >
-                    <TextBlock Name="VersionLabel" Foreground="Gray"></TextBlock>
-                    <TextBlock Name="VersionWarning" Foreground="Red" Margin="8, 0"></TextBlock>
+                    <TextBlock Name="VersionLabel" Foreground="Gray">Teeest</TextBlock>
+                    <TextBlock Name="VersionWarning" Foreground="Red" Margin="8, 0">Teeeest</TextBlock>
                 </StackPanel>
 
                 <Image Name="Logo" Source="/Resources/Logos/retail_vanilla1.png" Width="300" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 0" />

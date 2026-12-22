@@ -144,10 +144,6 @@
                                       DockPanel.Dock="Right">
                                 </ComboBox>
                             </DockPanel>
-                            <DockPanel Height="32">
-                                <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Display Blizzard logo</Label>
-                                <CheckBox Name="EnableBlizzardLogo" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
-                            </DockPanel>
                             <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Profiles</Label>
                         </StackPanel>
                     </ScrollViewer>
