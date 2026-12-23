@@ -27,8 +27,6 @@ namespace WoWRetroLauncher2
 
     public partial class LauncherSettingsWindow : LauncherWindow
     {
-        private bool hasOpened;
-
         private TextBox datapathField;
 
         private ComboBox splashDropdown;
@@ -52,6 +50,8 @@ namespace WoWRetroLauncher2
 
         private CheckBox interfaceSoundsToggle;
         private CheckBox playSoundToggle;
+        private ComboBox playSoundDropdown;
+        private Dictionary<string, string> playSoundSettings;
 
         private CheckBox checkSoftwareUpdatesOnStartupToggle;
         private CheckBox warnOnOutdatedGameToggle;
@@ -63,15 +63,20 @@ namespace WoWRetroLauncher2
         {
             InitializeComponent();
 
-
             ((System.Windows.Controls.Image)FindName("Header")).MouseDown += OnMouseDownHeader;
-            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.SettingsOpen).Play();
 
             InitDataPage();
             InitAppearancePage();
             InitInfoPage();
             InitAudioPage();
             InitMiscPage();
+        }
+
+        protected override void OnLoad(object sender, RoutedEventArgs e)
+        {
+            base.OnLoad(sender, e);
+
+            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.SettingsOpen).Play();
         }
 
 
@@ -90,6 +95,8 @@ namespace WoWRetroLauncher2
             splashDropdown.SelectedValue = LauncherUtils.GetInstance().GetLoadedSplashData().splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash))?.name;
 
             randomSplashesToggle = InitCheckBox("RandomSplashes", Settings.Default.randomSplashes, ToggleRandomSplashes);
+
+            /*
             useScreenshotsToggle = InitCheckBox("UseScreenshots", Settings.Default.useScreenshots, ToggleScreenshots);
 
             screenshotsDropdown = InitComboBox("ScreenshotsDropdown", OnScreenshotsSelect, Settings.Default.useScreenshots);
@@ -102,6 +109,7 @@ namespace WoWRetroLauncher2
                 screenshotsDropdown.Items.Add(screenshotsSettings[loopVersionId]);
             }
             screenshotsDropdown.SelectedValue = screenshotsSettings[Settings.Default.selectedScreenshots];
+            */
 
             allowDeveloperSplashImagesToggle = InitCheckBox("DeveloperSplashImages", Settings.Default.allowDeveloperSplashImages, ToggleDeveloperSplashImages, Settings.Default.allowDeveloperSplashImages);
             allowDeveloperSplashTextToggle = InitCheckBox("DeveloperSplashText", Settings.Default.allowDeveloperSplashText, ToggleDeveloperSplashText);
@@ -169,6 +177,20 @@ namespace WoWRetroLauncher2
         {
             interfaceSoundsToggle = InitCheckBox("InterfaceSounds", Settings.Default.interfaceSounds, ToggleInterfaceSounds);
             playSoundToggle = InitCheckBox("PlaySound", Settings.Default.playSound, TogglePlaySound);
+
+            playSoundDropdown = InitComboBox("PlaySoundDropdown", OnPlaySoundSelect);
+            playSoundSettings = new Dictionary<string, string>
+            {
+                { "vanillainstaller", "Vanilla installer" },
+                { "wrathinstaller", "WOTLK installer" },
+                { "classic", "Cataclysm" },
+                { "enterworld", "Enter world" },
+            };
+            foreach(string loopSetting in playSoundSettings.Values)
+            {
+                playSoundDropdown.Items.Add(loopSetting);
+            }
+            playSoundDropdown.SelectedValue = playSoundSettings[Settings.Default.PlaySoundType];
         }
 
         private void InitMiscPage()
@@ -244,7 +266,8 @@ namespace WoWRetroLauncher2
             string _splashNameFromDropdown = splashDropdown.SelectedValue.ToString();
             Splash _selectedSplash = LauncherUtils.GetInstance().GetLoadedSplashData().splashes.Find(x => x.name.Equals(_splashNameFromDropdown));
 
-            LauncherUtils.GetInstance().SetSplash(_selectedSplash);
+            if(!Settings.Default.randomSplashes)
+                LauncherUtils.GetInstance().SetSplash(_selectedSplash);
 
             Settings.Default.selectedSplash = _selectedSplash.id;
             Settings.Default.Save();
@@ -407,6 +430,15 @@ namespace WoWRetroLauncher2
             Settings.Default.Save();
         }
 
+        private void OnPlaySoundSelect(object sender, SelectionChangedEventArgs e)
+        {
+            string _soundFromDropdown = playSoundDropdown.SelectedValue.ToString();
+            string _selectedSound = playSoundSettings.FirstOrDefault(x => x.Value.Equals(_soundFromDropdown)).Key;
+
+            Settings.Default.PlaySoundType = _selectedSound;
+            Settings.Default.Save();
+        }
+
         private void OnMouseDownHeader(object sender, MouseButtonEventArgs e)
         {
             if (e.ChangedButton == MouseButton.Left)
@@ -420,21 +452,19 @@ namespace WoWRetroLauncher2
 
         public void PlayLightButtonSound(object sender, EventArgs e)
         {
+            if (!HasLoaded()) return;
             if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
 
         private void OnTabSwitch(object sender, SelectionChangedEventArgs e)
         {
-            if (!hasOpened)
-            {
-                hasOpened = true;
-                return;
-            }
+            if (!HasLoaded()) return;
             if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClick).Play();
         }
 
         private void OnCheck(object sender, RoutedEventArgs e)
         {
+            if (!HasLoaded()) return;
             if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
     }

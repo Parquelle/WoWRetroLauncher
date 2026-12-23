@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Media;
 using System.Text;
@@ -11,10 +12,21 @@ using WoWRetroLauncher2.Properties;
 
 namespace WoWRetroLauncher2
 {
-    public class LauncherWindow : Window {
+    public class LauncherWindow : Window
+    {
+
+        private bool hasLoaded;
         public LauncherWindow()
         {
+            this.Loaded += OnLoad;
         }
+
+        protected virtual void OnLoad(object sender, RoutedEventArgs e)
+        {
+            hasLoaded = true;
+        }
+
+        protected bool HasLoaded() { return hasLoaded; }
 
         protected void Close(object sender, EventArgs e)
         {
@@ -23,17 +35,17 @@ namespace WoWRetroLauncher2
 
         protected void PlayHoverSound(object sender, EventArgs e)
         {
-            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.Hover).Play();
+            if (Settings.Default.interfaceSounds && hasLoaded) new SoundPlayer(Properties.Resources.Hover).Play();
         }
 
         protected void PlayLightButtonSound(object sender, EventArgs e)
         {
-            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
+            if (Settings.Default.interfaceSounds && hasLoaded) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
 
         protected void PlayButtonSound(object sender, EventArgs e)
         {
-            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.ButtonClick).Play();
+            if (Settings.Default.interfaceSounds && hasLoaded) new SoundPlayer(Properties.Resources.ButtonClick).Play();
         }
 
         protected void ShowDialog(Window dialog, bool muteCloseSound = false)
@@ -42,6 +54,24 @@ namespace WoWRetroLauncher2
             dialog.Owner = this;
             dialog.ShowDialog();
             if (Settings.Default.playSound && !muteCloseSound) new SoundPlayer(Properties.Resources.DialogClose).Play();
+        }
+
+        protected void PreviewPlaySound(object sender, EventArgs e)
+        {
+            UnmanagedMemoryStream audio = Properties.Resources.Play;
+            switch (Settings.Default.PlaySoundType)
+            {
+                case "enterworld":
+                    audio = Properties.Resources.PlayEnterWorld;
+                    break;
+                case "vanillainstaller":
+                    audio = Properties.Resources.PlayVanillaInstaller;
+                    break;
+                case "wrathinstaller":
+                    audio = Properties.Resources.PlayWrathInstaller;
+                    break;
+            }
+            new SoundPlayer(audio).Play();
         }
 
 

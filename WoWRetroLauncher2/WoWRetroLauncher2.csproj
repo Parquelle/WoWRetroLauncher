@@ -70,6 +70,14 @@
     <None Remove="Resources\Buttons\close.jpg" />
     <None Remove="Resources\Buttons\close_hover.jpg" />
     <None Remove="Resources\Buttons\close_press.jpg" />
+    <None Remove="Resources\Buttons\delete.png" />
+    <None Remove="Resources\Buttons\delete_disabled.png" />
+    <None Remove="Resources\Buttons\delete_hover.png" />
+    <None Remove="Resources\Buttons\delete_press.png" />
+    <None Remove="Resources\Buttons\playaudio.png" />
+    <None Remove="Resources\Buttons\playaudio_disabled.png" />
+    <None Remove="Resources\Buttons\playaudio_hover.png" />
+    <None Remove="Resources\Buttons\playaudio_press.png" />
     <None Remove="Resources\Buttons\red.png" />
     <None Remove="Resources\Buttons\red_disabled.png" />
     <None Remove="Resources\Buttons\red_hover.png" />
@@ -493,6 +501,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\Buttons\delete.png" />
+    <Resource Include="Resources\Buttons\delete_disabled.png" />
+    <Resource Include="Resources\Buttons\delete_hover.png" />
+    <Resource Include="Resources\Buttons\delete_press.png" />
+    <Resource Include="Resources\Buttons\playaudio.png" />
+    <Resource Include="Resources\Buttons\playaudio_disabled.png" />
+    <Resource Include="Resources\Buttons\playaudio_hover.png" />
+    <Resource Include="Resources\Buttons\playaudio_press.png" />
     <Resource Include="Resources\Checkbox\checkboxOff_disabled.png" />
     <Resource Include="Resources\Checkbox\checkboxOn_disabled.png" />
     <Resource Include="Resources\logos.json" />

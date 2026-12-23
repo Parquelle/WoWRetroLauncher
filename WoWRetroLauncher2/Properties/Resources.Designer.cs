@@ -61,16 +61,6 @@ namespace WoWRetroLauncher2.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap bar {
-            get {
-                object obj = ResourceManager.GetObject("bar", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
         /// </summary>
         internal static System.IO.UnmanagedMemoryStream ButtonClick {
@@ -125,16 +115,6 @@ namespace WoWRetroLauncher2.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] Footer {
-            get {
-                object obj = ResourceManager.GetObject("Footer", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
         /// </summary>
         internal static System.IO.UnmanagedMemoryStream Hover {
@@ -165,6 +145,33 @@ namespace WoWRetroLauncher2.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
         /// </summary>
+        internal static System.IO.UnmanagedMemoryStream PlayEnterWorld {
+            get {
+                return ResourceManager.GetStream("PlayEnterWorld", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream PlayVanillaInstaller {
+            get {
+                return ResourceManager.GetStream("PlayVanillaInstaller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream PlayWrathInstaller {
+            get {
+                return ResourceManager.GetStream("PlayWrathInstaller", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
         internal static System.IO.UnmanagedMemoryStream SettingsClose {
             get {
                 return ResourceManager.GetStream("SettingsClose", resourceCulture);
@@ -186,16 +193,6 @@ namespace WoWRetroLauncher2.Properties {
         internal static byte[] Splashes {
             get {
                 object obj = ResourceManager.GetObject("Splashes", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] vanilla_buttonPlay {
-            get {
-                object obj = ResourceManager.GetObject("vanilla_buttonPlay", resourceCulture);
                 return ((byte[])(obj));
             }
         }

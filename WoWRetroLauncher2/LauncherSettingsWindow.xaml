@@ -94,6 +94,7 @@
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Randomise splash image</Label>
                                 <CheckBox Name="RandomSplashes" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
                             </DockPanel>
+                            <!--
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Try to use my screenshots</Label>
 
@@ -109,7 +110,7 @@
                                       DockPanel.Dock="Right">
                                 </ComboBox>
                                 <CheckBox Name="UseScreenshots" DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
-                            </DockPanel>
+                            </DockPanel>-->
                             <DockPanel Height="32">
                                 <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Allow developer splash text</Label>
                                 <CheckBox Name="DeveloperSplashText" HorizontalAlignment="Right" VerticalAlignment="Center" IsChecked="True"/>
@@ -144,7 +145,6 @@
                                       DockPanel.Dock="Right">
                                 </ComboBox>
                             </DockPanel>
-                            <Label FontFamily="Presets" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Profiles</Label>
                         </StackPanel>
                     </ScrollViewer>
                 </Border>
@@ -334,16 +334,61 @@
                                       SelectedValue="0" 
                                       HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                                       HorizontalAlignment="Right"
-                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold">
-                            <ComboBoxItem Content="Vanilla Installer"/>
-                            <ComboBoxItem Content="WOTLK Installer"/>
-                            <ComboBoxItem Content="Cataclysm"/>
-                            <ComboBoxItem Content="Enter World"/>
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                      DockPanel.Dock="Right">
                         </ComboBox>
+                        <Button Style="{StaticResource PlayAudioButton}" Click="PreviewPlaySound" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="4, 0" />
                     </DockPanel>
                     <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
                             The notorious 'PLAY' sound wasn't actually added before Cataclysm, but it was a decision of creative liberty to enable it by default in pre-Cataclysm presets.
                     </TextBlock>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Profiles" Width="120">
+                <StackPanel Background="Black">
+                    <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Profiles</Label>
+                    <DockPanel Height="32">
+                        <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Current profile</Label>
+
+                        <ComboBox Template="{DynamicResource Dropdown}"
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                  DockPanel.Dock="Right">
+                        </ComboBox>
+                        <Button Style="{StaticResource DeleteButton}" Click="LoadDatapath" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="4, 0"/>
+                    </DockPanel>
+                    <DockPanel Height="32">
+                        <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Profile name</Label>
+                        <TextBox Width="140" Height="18" Background="#222" BorderBrush="#666" Margin="4, 0" Foreground="White" FontFamily="Candara" VerticalContentAlignment="Top" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+                    </DockPanel>
+                    <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Mapped profiles</Label>
+                    <DockPanel Height="32">
+                        <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center">When I select version</Label>
+                        <ComboBox Template="{DynamicResource Dropdown}"
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"/>
+                        
+                        <ComboBox Template="{DynamicResource Dropdown}"
+                                      Width="150" Height="25" 
+                                      Margin="0,0,0,0" 
+                                      Background="Black" Foreground="White" 
+                                      SelectedValue="0" 
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      HorizontalAlignment="Right"
+                                      FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
+                                   DockPanel.Dock="Right"/>
+                        <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" DockPanel.Dock="Right" HorizontalAlignment="Right">switch to profile</Label>
+                    </DockPanel>
                 </StackPanel>
             </TabItem>
             <TabItem Header="Misc" Width="120">

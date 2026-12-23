@@ -49,7 +49,7 @@ namespace WoWRetroLauncher2
                 response.EnsureSuccessStatusCode();
                 string responseBody = await response.Content.ReadAsStringAsync();
 
-                switch(sourceType)
+                switch (sourceType)
                 {
                     case NewsDataType.Official:
                         DeserializeOfficialNews(responseBody);
@@ -104,6 +104,8 @@ namespace WoWRetroLauncher2
                 {
                     i--;
                     _postIndex++;
+                    if (_postIndex >= data.posts.Count)
+                        break;
                     continue;
                 }
 
@@ -115,7 +117,6 @@ namespace WoWRetroLauncher2
 
         private void DeserializeWowheadNews(string responseData)
         {
-            Debug.Print("DEBUGGING WOWHEAD!");
             XmlSerializer serializer = new XmlSerializer(typeof(WowheadNewsObject));
             using (StringReader reader = new StringReader(responseData))
             {

@@ -310,5 +310,17 @@ namespace WoWRetroLauncher2.Properties {
                 this["NewsSection3Count"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("classic")]
+        public string PlaySoundType {
+            get {
+                return ((string)(this["PlaySoundType"]));
+            }
+            set {
+                this["PlaySoundType"] = value;
+            }
+        }
     }
 }

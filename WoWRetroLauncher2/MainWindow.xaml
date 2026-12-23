@@ -44,7 +44,7 @@
         <WrapPanel>
             <Grid Margin="1,1,1,1" Name="Vanilla" Visibility="Visible">
                 <Image Name="SplashBackground" Source="/Resources/duskwood.jpg" Stretch="UniformToFill"/>
-                <Image Name="SplashScreenshot" Source="/Resources/screenshot.jpg" Stretch="UniformToFill" Margin="-252,52,310,132" Visibility="Collapsed"/>
+                <!--<Image Name="SplashScreenshot" Source="/Resources/screenshot.jpg" Height="540" Stretch="UniformToFill" Margin="-250,0,300,80" Visibility="Visible"/>-->
 
                 <Image Source="/Resources/parchment.png"  Width="900" Height="487" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0, 128"/>
 

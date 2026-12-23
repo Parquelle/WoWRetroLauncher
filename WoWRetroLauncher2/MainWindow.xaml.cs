@@ -85,6 +85,7 @@ namespace WoWRetroLauncher2
                 ShowDialog(new MissingGamePathDialog());
 
             LoadNewsData();
+            util.DownloadOnlineSplashInformation();
         }
 
         private async void LoadNewsData()
@@ -222,7 +223,7 @@ namespace WoWRetroLauncher2
             ((System.Windows.Controls.Image)FindName("SplashBackground")).Source = new BitmapImage(new Uri($"Resources/Splashes/Backgrounds/{splash.background}.png", UriKind.Relative));
             ((System.Windows.Controls.Image)FindName("SplashForeground")).Source = new BitmapImage(new Uri($"Resources/Splashes/Foregrounds/{splash.foreground}.png", UriKind.Relative));
 
-            if(util.GetOnlineSplashData() != null)
+            if (util.GetOnlineSplashData() != null)
                 TryApplyOnlineSpash();
         }
 

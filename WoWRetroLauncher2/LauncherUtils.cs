@@ -11,6 +11,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 using WoWRetroLauncher2.Properties;
 
 namespace WoWRetroLauncher2
@@ -29,6 +30,7 @@ namespace WoWRetroLauncher2
         private Splash currentSplash;
         private SplashData splashData;
         private OnlineSplashData onlineSplashData;
+        private BitmapImage splashScreenshot;
 
         private Dictionary<string, NewsDataCollection> newsData;
         private Dictionary<NewsDataType, string> newsSources;
@@ -188,6 +190,37 @@ namespace WoWRetroLauncher2
             catch
             { }
         }
+
+        public void FindSplashScreenshot(string folder = "")
+        {
+            List<string> possibleScreenshots = new List<string>();
+            foreach(GameVersion loopVersion in gameVersions.Values)
+            {
+                string _screenshotsPath = $"{Settings.Default.gamepath}/{loopVersion.id}/Screenshots";
+                if (!Directory.Exists(_screenshotsPath))
+                    continue;
+
+                foreach(string loopFileName in Directory.GetFiles(_screenshotsPath))
+                {
+                    if (!loopFileName.EndsWith(".jpg"))
+                        continue;
+
+                    possibleScreenshots.Add(loopFileName);
+                }
+            }
+
+
+            //string[] files = Directory.GetFiles($"{Settings.Default.gamepath}/{path}/screenshots");
+
+            string path = possibleScreenshots[new Random().Next(0, possibleScreenshots.Count)];
+            splashScreenshot = new BitmapImage(new Uri(path, UriKind.Absolute));
+        }
+
+        public BitmapImage GetSplashScreenshot()
+        {
+            return splashScreenshot;
+        }
+
         public LogoData GetLogoData()
         {
             return logoData;
