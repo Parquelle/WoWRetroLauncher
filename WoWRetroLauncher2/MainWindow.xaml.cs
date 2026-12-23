@@ -33,8 +33,6 @@ namespace WoWRetroLauncher2
 
         private LauncherUtils util;
 
-        private Dictionary<string, Skin> skins;
-
         public MainWindow()
         {
             InitializeComponent();
@@ -46,18 +44,25 @@ namespace WoWRetroLauncher2
         {
             util = new LauncherUtils();
 
+
             AssignButton("LinkBnet", OpenBnet);
             AssignButton("LinkNews", OpenNews);
             AssignButton("LinkSupport", OpenSupport);
             AssignButton("LinkForums", OpenForums);
             AssignButton("LinkArmory", OpenArmory);
             AssignMenuButton("MenuOptions", OpenSettings);
-            AssignDropdown("GameVersions", OnVersionSelect);
+
+            AssignDropdown("VanillaInstallerGameVersions", OnVersionSelect);
+            AssignButton("VanillaInstallerSettings", OpenSettings);
+            AssignButton("VanillaInstallerInfo", OpenInfo);
+
+            AssignButton("VanillaInstallerPlay", EnterGame);
 
             ((Grid)FindName("Titlebar")).MouseDown += OnMouseDownHeader;
 
 
-            ((Grid)FindName("Vanilla")).Visibility = Visibility.Visible;
+            ((Grid)FindName("VanillaInstaller")).Visibility = Visibility.Visible;
+            ((Grid)FindName("Vanilla")).Visibility = Visibility.Collapsed;
             ((Grid)FindName("Wotlk")).Visibility = Visibility.Collapsed;
             ((Grid)FindName("Titlebar")).Visibility = Visibility.Collapsed;
             //WindowStyle = WindowStyle.None;
@@ -70,10 +75,6 @@ namespace WoWRetroLauncher2
             util.OnlineSplashDownloadedEvent += OnSplashUpdated;
             util.LogoUpdatedEvent += OnLogoUpdated;
 
-
-            skins = new Dictionary<string, Skin> {
-                { "vanilla", new Skin("vanilla", "Vanilla", this, "") }
-             };
 
             if (Settings.Default.randomSplashes)
                 util.SetRandomSplash();
@@ -181,7 +182,7 @@ namespace WoWRetroLauncher2
 
         private void OnVersionSelect(object sender, SelectionChangedEventArgs e)
         {
-            util.SetGameVersionFromName(((ComboBox)FindName("GameVersions")).SelectedValue.ToString());
+            util.SetGameVersionFromName(((ComboBox)FindName("VanillaInstallerGameVersions")).SelectedValue.ToString());
         }
 
         private void OpenSettings(object sender, RoutedEventArgs e)
@@ -198,7 +199,9 @@ namespace WoWRetroLauncher2
             if (Environment.TickCount - lastPlay < 5000)
                 return;
 
-            if (Settings.Default.playSound) new SoundPlayer(Properties.Resources.Play).Play();
+            if (Settings.Default.playSound)
+                PlayEnterGameSound(sender, e);
+
             lastPlay = Environment.TickCount;
 
             Process game = new Process();
@@ -254,6 +257,7 @@ namespace WoWRetroLauncher2
             Logo logo = util.GetCurrentLogo();
 
             ((System.Windows.Controls.Image)FindName("Logo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
+            ((System.Windows.Controls.Image)FindName("VanillaInstallerLogo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
         }
 
         private void OnGamePathValidated(object sender, GamePathValidatedEventArgs e)
@@ -269,26 +273,26 @@ namespace WoWRetroLauncher2
 
         private void PopulateGameVersionDropdown()
         {
-            ((ComboBox)FindName("GameVersions")).Items.Clear();
-            ((ComboBox)FindName("GameVersions")).IsEnabled = false;
+            ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Clear();
+            ((ComboBox)FindName("VanillaInstallerGameVersions")).IsEnabled = false;
 
             if (Settings.Default.gamepath.Length > 0)
             {
                 foreach (GameVersion loopVersion in util.GetGameVersions().Values)
                 {
-                    ((ComboBox)FindName("GameVersions")).Items.Add(loopVersion.displayName);
+                    ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Add(loopVersion.displayName);
                 }
             }
 
-            if (((ComboBox)FindName("GameVersions")).Items.Count > 0)
+            if (((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Count > 0)
             {
-                ((ComboBox)FindName("GameVersions")).IsEnabled = true;
+                ((ComboBox)FindName("VanillaInstallerGameVersions")).IsEnabled = true;
 
                 if (Settings.Default.version.Length > 0)
                 {
                     // If saved version exists, and if dropdown contains the displayname of the existing version
                     string _savedVersionId = Settings.Default.version;
-                    if (util.GetGameVersions().ContainsKey(_savedVersionId) && ((ComboBox)FindName("GameVersions")).Items.Contains(util.GetGameVersions()[_savedVersionId].displayName))
+                    if (util.GetGameVersions().ContainsKey(_savedVersionId) && ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Contains(util.GetGameVersions()[_savedVersionId].displayName))
                     {
                         util.SetGameVersion(_savedVersionId);
                     }
@@ -300,7 +304,7 @@ namespace WoWRetroLauncher2
         {
             if (util.GetSelectedGameVersion() == null)
                 return;
-            ((ComboBox)FindName("GameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
+            ((ComboBox)FindName("VanillaInstallerGameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
             ((TextBlock)FindName("VersionLabel")).Text = e.gameVersion.versionName;
 
             if(!e.updateCheckDone)

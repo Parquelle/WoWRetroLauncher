@@ -56,7 +56,7 @@ namespace WoWRetroLauncher2
             if (Settings.Default.playSound && !muteCloseSound) new SoundPlayer(Properties.Resources.DialogClose).Play();
         }
 
-        protected void PreviewPlaySound(object sender, EventArgs e)
+        protected void PlayEnterGameSound(object sender, EventArgs e)
         {
             UnmanagedMemoryStream audio = Properties.Resources.Play;
             switch (Settings.Default.PlaySoundType)

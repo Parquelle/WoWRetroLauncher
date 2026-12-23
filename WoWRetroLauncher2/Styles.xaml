@@ -90,6 +90,50 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="PlayButtonVanillaInstaller" TargetType="{x:Type Button}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/big.png" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Background}" BorderThickness="0" Width="543" Height="92" Margin="0" Padding="0">
+                        <ContentPresenter>
+                            <ContentPresenter.Content>
+                                <Image Source="/Resources/Skins/VanillaInstaller/Buttons/Titles/play.png" />
+                            </ContentPresenter.Content>
+                        </ContentPresenter>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/big_hover.png" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/big_press.png" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/Resources/Buttons/bigwotlk_disabled.png" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="SmallButton" TargetType="{x:Type Button}">
         <Setter Property="Background">
             <Setter.Value>
@@ -117,6 +161,42 @@
                 <Setter Property="Background">
                     <Setter.Value>
                         <ImageBrush ImageSource="/Resources/Buttons/small_press.png" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <EventTrigger RoutedEvent="PreviewMouseDown">
+                <SoundPlayerAction Source="/Resources/Sounds/click"/>
+            </EventTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SmallButtonVanillaInstaller" TargetType="{x:Type Button}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/small.png" />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Background}" BorderThickness="0" Width="261" Height="68" Margin="0" Padding="0">
+                        <ContentPresenter ContentSource="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/small_hover.png" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/small_press.png" />
                     </Setter.Value>
                 </Setter>
             </Trigger>

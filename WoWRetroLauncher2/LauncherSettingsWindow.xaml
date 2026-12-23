@@ -337,7 +337,7 @@
                                       FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"
                                       DockPanel.Dock="Right">
                         </ComboBox>
-                        <Button Style="{StaticResource PlayAudioButton}" Click="PreviewPlaySound" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="4, 0" />
+                        <Button Style="{StaticResource PlayAudioButton}" Click="PlayEnterGameSound" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="4, 0" />
                     </DockPanel>
                     <TextBlock FontFamily="Candara" Foreground="LightGray" FontSize="12" FontWeight="Normal" Padding="4, 0" TextWrapping="Wrap">
                             The notorious 'PLAY' sound wasn't actually added before Cataclysm, but it was a decision of creative liberty to enable it by default in pre-Cataclysm presets.

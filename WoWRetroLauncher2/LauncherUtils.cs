@@ -26,6 +26,7 @@ namespace WoWRetroLauncher2
         private Dictionary<string, GameVersion> gameVersions;
         private string selectedGameVersion;
 
+        private Dictionary<string, Skin> skins;
 
         private Splash currentSplash;
         private SplashData splashData;
@@ -80,6 +81,11 @@ namespace WoWRetroLauncher2
                 {"_classic_beta_", new GameVersion("_classic_beta_", "PTR: Forever", "WowT.exe", "wow_classic_beta") },
                 //{"_beta_", new GameVersion("_beta_", "Beta: Retail", "WowB.exe", "wow_beta") },
             };
+
+            skins = new Dictionary<string, Skin> {
+                { "vanillainstaller", new Skin("vanillainstaller", "Original Installer", "VanillaInstaller") },
+                { "vanilla", new Skin("vanilla", "Vanilla", "") },
+             };
 
             splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Resources.Splashes));
 

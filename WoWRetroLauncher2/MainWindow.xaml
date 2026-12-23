@@ -42,7 +42,7 @@
             </MenuItem>
         </Menu>
         <WrapPanel>
-            <Grid Margin="1,1,1,1" Name="Vanilla" Visibility="Visible">
+            <Grid Margin="1,1,1,1" Name="Vanilla" Visibility="Collapsed">
                 <Image Name="SplashBackground" Source="/Resources/duskwood.jpg" Stretch="UniformToFill"/>
                 <!--<Image Name="SplashScreenshot" Source="/Resources/screenshot.jpg" Height="540" Stretch="UniformToFill" Margin="-250,0,300,80" Visibility="Visible"/>-->
 
@@ -126,22 +126,26 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Height="114">
-                    <StackPanel Margin="0,18,0,0">
+                    <WrapPanel Orientation="Vertical" Margin="0, 18, 0, 0">
+                        <Button HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
+                            <Image Source="/Resources/Buttons/Titles/Community/icyveins.png" />
+                        </Button>
+                        <Button HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
+                            <Image Source="/Resources/Buttons/Titles/Community/raiderio.png" />
+                        </Button>
                         <Button Name="LinkForums" HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
                             <Image Source="/Resources/Buttons/Titles/forums.png" />
                         </Button>
                         <Button Name="LinkArmory" HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
                             <Image Source="/Resources/Buttons/Titles/armory.png" />
                         </Button>
-                    </StackPanel>
-                    <StackPanel Margin="0,18,0,0">
                         <Button Name="LinkNews" HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
                             <Image Source="/Resources/Buttons/Titles/news.png" />
                         </Button>
                         <Button Name="LinkSupport" HorizontalAlignment="Left" VerticalAlignment="Bottom" Style="{StaticResource ResourceKey=SmallButton}" Click="PlayButtonSound" MouseEnter="PlayHoverSound">
                             <Image Source="/Resources/Buttons/Titles/support.png" />
                         </Button>
-                    </StackPanel>
+                    </WrapPanel>
                     <Button Name="Play" Style="{StaticResource ResourceKey=PlayButton}" IsEnabled="False" Click="EnterGame" MouseEnter="PlayHoverSound">
 
                     </Button>
@@ -150,6 +154,90 @@
 
                 <DockPanel>
                 </DockPanel>
+            </Grid>
+            <Grid Name="VanillaInstaller" Visibility="Visible">
+                <Image Name="VanillaInstallerSplashBackground" Source="/Resources/Skins/VanillaInstaller/Background.png" Stretch="UniformToFill"/>
+
+                <Rectangle Width="12" Height="Auto" HorizontalAlignment="Left" Margin="0, 4">
+                    <Rectangle.Fill>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/BorderLeft.png"
+                            Viewport="0, 0, 12, 26"
+                            Stretch="Fill"
+                            ViewportUnits="Absolute"
+                            TileMode="Tile"/>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <Rectangle Width="12" Height="Auto" HorizontalAlignment="Right" Margin="0, 4">
+                    <Rectangle.Fill>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/BorderRight.png"
+                            Viewport="0, 0, 12, 26"
+                            Stretch="Fill"
+                            ViewportUnits="Absolute"
+                            TileMode="Tile"/>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Rectangle Height="12" Width="Auto" VerticalAlignment="Top">
+                    <Rectangle.Fill>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/BorderTop.png"
+                            Viewport="0, 0, 26, 12"
+                            Stretch="Fill"
+                            ViewportUnits="Absolute"
+                            TileMode="Tile"/>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <Rectangle Width="auto" Height="12" VerticalAlignment="Bottom" Margin="0,0,0,0">
+                    <Rectangle.Fill>
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/BorderBot.png"
+                            Viewport="0, 0, 26, 12"
+                            Stretch="Fill"
+                            ViewportUnits="Absolute"
+                            TileMode="Tile"/>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Image Source="/Resources/skins/VanillaInstaller/CornerTopLeft.png" Width="120" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0, 0"/>
+                <Image Source="/Resources/skins/VanillaInstaller/CornerBotLeft.png" Width="120" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0, 0"/>
+                <Image Source="/Resources/skins/VanillaInstaller/CornerTopRight.png" Width="120" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0, 0"/>
+                <Image Source="/Resources/skins/VanillaInstaller/CornerBotRight.png" Width="120" HorizontalAlignment="right" VerticalAlignment="Bottom" Margin="0, 0"/>
+
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0, 200, 0, 0">
+                    <Button Name="VanillaInstallerPlay" Style="{StaticResource ResourceKey=PlayButtonVanillaInstaller}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" />
+                    <Button Name="VanillaInstallerSettings" Style="{StaticResource ResourceKey=SmallButtonVanillaInstaller}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" Margin="0, 10, 0, -4">
+                        <Image Source="/Resources/Skins/VanillaInstaller/Buttons/Titles/settings.png" />
+                    </Button>
+                    <Button Name="VanillaInstallerInfo" Style="{StaticResource ResourceKey=SmallButtonVanillaInstaller}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" Margin="0, -4">
+                        <Image Source="/Resources/Skins/VanillaInstaller/Buttons/Titles/info.png" />
+                    </Button>
+                    <Button Style="{StaticResource ResourceKey=SmallButtonVanillaInstaller}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" Margin="0, -4">
+                        <Image Source="/Resources/Skins/VanillaInstaller/Buttons/Titles/github.png" />
+                    </Button>
+                    <Button Style="{StaticResource ResourceKey=SmallButtonVanillaInstaller}" Click="PlayButtonSound" MouseEnter="PlayHoverSound" Margin="0, 24, 0, 0">
+                        <Image Source="/Resources/Skins/VanillaInstaller/Buttons/Titles/battlenet.png" />
+                    </Button>
+                </StackPanel>
+
+                <ComboBox Template="{DynamicResource Dropdown}" 
+                          Name="VanillaInstallerGameVersions" 
+                          Width="200" Height="34" 
+                          Margin="38" 
+                          Background="Black" Foreground="White" 
+                          SelectedValue="0" 
+                          HorizontalContentAlignment="Left" VerticalContentAlignment="Center" 
+                          HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                          FontSize="16" Padding="12, 0" FontFamily="Candara" FontWeight="SemiBold"
+                          DropDownOpened="PlayButtonSound"
+                          DropDownClosed="PlayLightButtonSound"
+                          MouseEnter="PlayHoverSound"
+                          IsEnabled="False">
+                </ComboBox>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="24, 0, 0, 16" >
+                    <TextBlock Name="VanillaInstallerVersionLabel" Foreground="Gray"></TextBlock>
+                    <TextBlock Name="VanillaInstallerVersionWarning" Foreground="Red" Margin="8, 0"></TextBlock>
+                </StackPanel>
+                <Image Name="VanillaInstallerLogo" Source="/Resources/Logos/retail_vanilla1.png" Width="300" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 16" />
             </Grid>
             <Grid Name="Wotlk" Visibility="Collapsed">
                 <Image Name="SplashBackground2" Source="/Resources/Splashes/Backgrounds/wotlk/lichking.png" Stretch="UniformToFill" Margin="15, 41, 15, 120" />

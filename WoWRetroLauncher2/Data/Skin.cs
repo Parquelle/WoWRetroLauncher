@@ -14,19 +14,12 @@ namespace WoWRetroLauncher2
     {
         public string id;
         public string name;
+        private string prefix;
 
         public Grid grid;
         public ComboBox versionDropdown;
         public Button playButton;
-        public Label[] newsTitles;
-        public Image[] newsIcons;
-        public TextBlock[][] newsBlocks;
-
-        public BitmapImage newsTitleTexture;
-        public Brush newsTitleColor;
-
-        public BitmapImage newsBlizzTitleTexture;
-        public Brush newsBlizzTitleColor;
+        public StackPanel[] newsPanel;
 
         public Label versionLabel;
 
@@ -35,6 +28,7 @@ namespace WoWRetroLauncher2
         public Image splashText;
 
         public bool customTitleBar; // Should not be a boolean, MOP uses another custom titlebar
+        public bool displayMenu;
 
         /*
          * Link buttons
@@ -46,17 +40,16 @@ namespace WoWRetroLauncher2
          * Shop element
          */
 
-        public Skin(string id, string name, Window window, string prefix)
+        public Skin(string id, string name, string prefix)
         {
             this.name = name;
+            this.prefix = prefix;
+        }
 
-            grid = (Grid) window.FindName(prefix);
+        public void Init(Window window)
+        {
 
-            newsTitles = new Label[3];
-            for(int i = 0; i < 3; i++)
-            {
-                newsTitles[i] = (Label) window.FindName(prefix + "NewsTitle" + (i + 1));
-            }
+            grid = (Grid)window.FindName(prefix);
         }
     }
 }
