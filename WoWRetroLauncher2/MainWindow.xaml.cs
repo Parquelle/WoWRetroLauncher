@@ -280,7 +280,8 @@ namespace WoWRetroLauncher2
             {
                 foreach (GameVersion loopVersion in util.GetGameVersions().Values)
                 {
-                    ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Add(loopVersion.displayName);
+                    if(loopVersion.found)
+                        ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Add(loopVersion.displayName);
                 }
             }
 
