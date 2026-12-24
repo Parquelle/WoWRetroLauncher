@@ -1107,6 +1107,9 @@
   </ItemGroup>
 
   <ItemGroup>
+	  <Compile Update="Dialogs\NewProfileDialog.xaml.cs">
+	    <SubType>Code</SubType>
+	  </Compile>
 	  <Compile Update="LauncherWindow.cs">
 		  <SubType>Code</SubType>
 	  </Compile>

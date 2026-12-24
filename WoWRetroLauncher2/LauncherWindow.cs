@@ -35,31 +35,31 @@ namespace WoWRetroLauncher2
 
         protected void PlayHoverSound(object sender, EventArgs e)
         {
-            if (Settings.Default.interfaceSounds && hasLoaded) new SoundPlayer(Properties.Resources.Hover).Play();
+            if ((bool) LauncherUtils.GetInstance().GetSetting("EnableInterfaceSounds") && hasLoaded) new SoundPlayer(Properties.Resources.Hover).Play();
         }
 
         protected void PlayLightButtonSound(object sender, EventArgs e)
         {
-            if (Settings.Default.interfaceSounds && hasLoaded) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
+            if ((bool)LauncherUtils.GetInstance().GetSetting("EnableInterfaceSounds") && hasLoaded) new SoundPlayer(Properties.Resources.ButtonClickLight).Play();
         }
 
         protected void PlayButtonSound(object sender, EventArgs e)
         {
-            if (Settings.Default.interfaceSounds && hasLoaded) new SoundPlayer(Properties.Resources.ButtonClick).Play();
+            if ((bool)LauncherUtils.GetInstance().GetSetting("EnableInterfaceSounds") && hasLoaded) new SoundPlayer(Properties.Resources.ButtonClick).Play();
         }
 
         protected void ShowDialog(Window dialog, bool muteCloseSound = false)
         {
-            if (Settings.Default.playSound) new SoundPlayer(Properties.Resources.DialogOpen).Play();
+            if ((bool)LauncherUtils.GetInstance().GetSetting("EnableInterfaceSounds")) new SoundPlayer(Properties.Resources.DialogOpen).Play();
             dialog.Owner = this;
             dialog.ShowDialog();
-            if (Settings.Default.playSound && !muteCloseSound) new SoundPlayer(Properties.Resources.DialogClose).Play();
+            if ((bool)LauncherUtils.GetInstance().GetSetting("EnableInterfaceSounds")) new SoundPlayer(Properties.Resources.DialogClose).Play();
         }
 
         protected void PlayEnterGameSound(object sender, EventArgs e)
         {
             UnmanagedMemoryStream audio = Properties.Resources.Play;
-            switch (Settings.Default.PlaySoundType)
+            switch (LauncherUtils.GetInstance().GetSetting("SelectedPlaySound"))
             {
                 case "enterworld":
                     audio = Properties.Resources.PlayEnterWorld;
@@ -129,7 +129,7 @@ namespace WoWRetroLauncher2
             switch (result)
             {
                 case SoftwareUpdateResult.UpdateAvailable:
-                    if (Settings.Default.warnOnOutdatedGame)
+                    if (Settings.Default.WarnOnOutdatedGame)
                         ShowDialog(new GameUpdatesAvailableDialog());
                     break;
                 case SoftwareUpdateResult.UpToDate:

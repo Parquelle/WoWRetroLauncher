@@ -351,6 +351,7 @@
                         <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Current profile</Label>
 
                         <ComboBox Template="{DynamicResource Dropdown}"
+                                      Name="ProfilesDropdown"
                                       Width="150" Height="25" 
                                       Margin="0,0,0,0" 
                                       Background="Black" Foreground="White" 
@@ -363,13 +364,20 @@
                         <Button Style="{StaticResource DeleteButton}" Click="LoadDatapath" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="4, 0"/>
                     </DockPanel>
                     <DockPanel Height="32">
-                        <Label FontFamily="Candara" Foreground="White" FontSize="10" FontWeight="SemiBold" Margin="16, 0, 0, 0" >Profile name</Label>
-                        <TextBox Width="140" Height="18" Background="#222" BorderBrush="#666" Margin="4, 0" Foreground="White" FontFamily="Candara" VerticalContentAlignment="Top" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+                        <Button Style="{StaticResource RedButton}" Click="LoadDatapath" HorizontalAlignment="Right">
+                            <Label FontFamily="Candara" Foreground="#fd0" HorizontalAlignment="Center" VerticalAlignment="Center">Edit profile</Label>
+                        </Button>
+                    </DockPanel>
+                    <DockPanel Height="32">
+                        <Button Style="{StaticResource RedButton}" Click="LoadDatapath" HorizontalAlignment="Right">
+                            <Label FontFamily="Candara" Foreground="#fd0" HorizontalAlignment="Center" VerticalAlignment="Center">New profile</Label>
+                        </Button>
                     </DockPanel>
                     <Label FontFamily="Candara" Foreground="#fd0" FontSize="18" FontWeight="SemiBold">Mapped profiles</Label>
                     <DockPanel Height="32">
                         <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center">When I select version</Label>
                         <ComboBox Template="{DynamicResource Dropdown}"
+                                      Name="MappedVersionsDropdown"
                                       Width="150" Height="25" 
                                       Margin="0,0,0,0" 
                                       Background="Black" Foreground="White" 
@@ -377,8 +385,9 @@
                                       HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                                       HorizontalAlignment="Right"
                                       FontSize="12" Padding="6, 0" FontFamily="Candara" FontWeight="SemiBold"/>
-                        
+
                         <ComboBox Template="{DynamicResource Dropdown}"
+                                      Name="MappedProfilesDropdown"
                                       Width="150" Height="25" 
                                       Margin="0,0,0,0" 
                                       Background="Black" Foreground="White" 

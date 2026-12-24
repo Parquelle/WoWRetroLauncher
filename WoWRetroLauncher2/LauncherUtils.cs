@@ -38,6 +38,9 @@ namespace WoWRetroLauncher2
         private Logo currentLogo;
         private LogoData logoData;
 
+        private ProfileDataObject profileData;
+        private Profile currentProfile;
+
         public event EventHandler<GamePathValidatedEventArgs> GamePathValidatedEvent;
         public event EventHandler<GameVersionSelectEventArgs> GameVersionSelectEvent;
         public event EventHandler SplashesLoadedEvent;
@@ -45,7 +48,7 @@ namespace WoWRetroLauncher2
         public event EventHandler OnlineSplashDownloadedEvent;
         public event EventHandler LogoUpdatedEvent;
         public event EventHandler NewsUpdateEvent;
-        public event EventHandler NewsDownloadedEvent;
+        public event EventHandler<NewsDownloadedEventArgs> NewsDownloadedEvent;
 
 
         public LauncherUtils()
@@ -115,8 +118,9 @@ namespace WoWRetroLauncher2
                 { "wowhead_dev", new NewsDataCollection(NewsDataType.Wowhead, "Wowhead (Development)", "wowheadicon", "https://www.wowhead.com/news/rss/in-dev") },
             };
 
-
             logoData = JsonSerializer.Deserialize<LogoData>(Encoding.UTF8.GetString(Resources.Logos));
+
+            profileData = JsonSerializer.Deserialize<ProfileDataObject>(Settings.Default.ProfileData);
         }
 
         public async Task<SoftwareUpdateResult> CheckForSoftwareUpdates()
@@ -156,7 +160,7 @@ namespace WoWRetroLauncher2
 
         public void SetSplashFromId(string splashId)
         {
-            Splash splash = splashData.splashes.Find(x => x.id.Equals(Settings.Default.selectedSplash));
+            Splash splash = splashData.splashes.Find(x => x.id.Equals(splashId));
             if(splash != null)
                 SetSplash(splash);
         }
@@ -202,7 +206,7 @@ namespace WoWRetroLauncher2
             List<string> possibleScreenshots = new List<string>();
             foreach(GameVersion loopVersion in gameVersions.Values)
             {
-                string _screenshotsPath = $"{Settings.Default.gamepath}/{loopVersion.id}/Screenshots";
+                string _screenshotsPath = $"{Settings.Default.GamePath}/{loopVersion.id}/Screenshots";
                 if (!Directory.Exists(_screenshotsPath))
                     continue;
 
@@ -234,7 +238,7 @@ namespace WoWRetroLauncher2
 
         public void SetLogoFromId(string logoId)
         {
-            Logo logo = logoData.logos.Find(x => x.Path.Equals(Settings.Default.selectedLogo));
+            Logo logo = logoData.logos.Find(x => x.Path.Equals(logoId));
             if(logo != null)
                 SetLogo(logo);
         }
@@ -255,7 +259,13 @@ namespace WoWRetroLauncher2
         {
             selectedGameVersion = version;
 
-            Settings.Default.version = selectedGameVersion;
+            ProfileMapping _mapping = profileData.ProfileMappings.FirstOrDefault(x => x.MappedVersion.Equals(version));
+            if (_mapping == null)
+                SetProfile(null);
+            else
+                SetProfileById(_mapping.MappedProfile);
+
+            Settings.Default.LauncherVersion = selectedGameVersion;
             Settings.Default.Save();
 
             GameVersionSelectEvent?.Invoke(this, new GameVersionSelectEventArgs(gameVersions[selectedGameVersion]));
@@ -281,13 +291,13 @@ namespace WoWRetroLauncher2
                 {
                     if(!_anyGameFound)
                     {
-                        Settings.Default.gamepath = _path;
+                        Settings.Default.GamePath = _path;
                         Settings.Default.Save();
                         _anyGameFound = true;
                     }
 
                     GameVersion _version = gameVersions[loopVersion];
-                    string _fileVersion = FileVersionInfo.GetVersionInfo($"{Settings.Default.gamepath}/{loopVersion}/{_version.executableName}").FileVersion;
+                    string _fileVersion = FileVersionInfo.GetVersionInfo($"{Settings.Default.GamePath}/{loopVersion}/{_version.executableName}").FileVersion;
 
                     _version.found = true;
                     _version.version = int.Parse(_fileVersion.Replace(".", ""));
@@ -374,13 +384,123 @@ namespace WoWRetroLauncher2
             bool downloadComplete = false;
             foreach(string loopCollectionId in newsData.Keys)
             {
-                if (!loopCollectionId.Equals(Settings.Default.NewsSection1) && !loopCollectionId.Equals(Settings.Default.NewsSection2) && !loopCollectionId.Equals(Settings.Default.NewsSection3))
+                if (!loopCollectionId.Equals((string) GetSetting("NewsSection1")) && !loopCollectionId.Equals((string)GetSetting("NewsSection2")) && !loopCollectionId.Equals((string)GetSetting("NewsSection3")))
                     continue;
+                if (newsData[loopCollectionId].downloaded)
+                {
+                    if (!downloadComplete)
+                        downloadComplete = true;
+                    continue;
+                }
+
                 bool result = await newsData[loopCollectionId].DownloadNewsData();
                 if (!downloadComplete)
                     downloadComplete = result;
             }
+
+            NewsDownloadedEvent?.Invoke(this, new NewsDownloadedEventArgs(downloadComplete));
             return downloadComplete;
+        }
+
+        public void SaveProfile(string id, string name)
+        {
+            Profile _profile = new Profile();
+
+            _profile.ProfileId = id;
+            _profile.ProfileName = name;
+            _profile.AllowDeveloperSplashImages = Settings.Default.AllowDeveloperSplashImages;
+            _profile.AllowDeveloperSplashText = Settings.Default.AllowDeveloperSplashText;
+            _profile.AllowSeasonalSplashText = Settings.Default.AllowSeasonalSplashText;
+            _profile.AllowSeasonalSplashImages = Settings.Default.AllowSeasonalSplashImages;
+            _profile.EnableInterfaceSounds = Settings.Default.EnableInterfaceSounds;
+            _profile.EnablePlaySound = Settings.Default.EnablePlaySound;
+            _profile.IgnoreHotfixesInBlizzardTracker = Settings.Default.IgnoreHotfixesInBlizzTracker;
+            _profile.NewsIconStyle = Settings.Default.NewsIconStyle;
+            _profile.NewsSection1 = Settings.Default.NewsSection1;
+            _profile.NewsSection2 = Settings.Default.NewsSection2;
+            _profile.NewsSection3 = Settings.Default.NewsSection3;
+            _profile.NewsSection1Count = Settings.Default.NewsSection1Count;
+            _profile.NewsSection2Count = Settings.Default.NewsSection2Count;
+            _profile.NewsSection3Count = Settings.Default.NewsSection3Count;
+            _profile.UseRandomSplashes = Settings.Default.UseRandomSplashes;
+            _profile.SelectedLogo = Settings.Default.SelectedLogo;
+            _profile.SelectedPlaySound = Settings.Default.SelectedPlaySound;
+            _profile.SelectedSplash = Settings.Default.SelectedSplash;
+            _profile.AllowCustomTitleBars = Settings.Default.AllowCustomTitleBars;
+            _profile.IncludeTagsInRandomSplash = Settings.Default.IncludeTagsInRandomSplash;
+            _profile.ExcludeTagsFromRandomSplash = Settings.Default.ExcludeTagsFromRandomSplash;
+            _profile.SelectedSkin = Settings.Default.SelectedSkin;
+
+            profileData.Profiles.Add(_profile);
+
+            Settings.Default.ProfileData = JsonSerializer.Serialize(profileData);
+        }
+
+        public void SetSetting(string setting, object value)
+        {
+            if (currentProfile == null)
+                Settings.Default[setting] = value;
+            else
+            {
+                currentProfile.GetType().GetProperty(setting).SetValue(currentProfile, value);
+
+                Settings.Default.ProfileData = JsonSerializer.Serialize(profileData);
+            }
+
+            Settings.Default.Save();
+        }
+
+        public object GetSetting(string setting)
+        {
+            if (currentProfile == null)
+                return Settings.Default[setting];
+            return currentProfile.GetType().GetProperty(setting).GetValue(currentProfile);
+        }
+
+        public void SetProfileById(string id)
+        {
+            SetProfile(profileData.Profiles.Find(x => x.ProfileId.Equals(id)));
+        }
+
+        public void SetProfile(Profile profile)
+        {
+            currentProfile = profile;
+
+            if ((bool) GetSetting("UseRandomSplashes"))
+                SetRandomSplash();
+            else
+                SetSplashFromId((string) GetSetting("SelectedSplash"));
+            SetLogoFromId((string) GetSetting("SelectedLogo"));
+            DownloadNewsData();
+        }
+
+        public ProfileDataObject GetProfileData()
+        {
+            return profileData;
+        }
+
+        public Profile GetCurrentProfile()
+        {
+            return currentProfile;
+        }
+
+        public void MapVersionToProfile(string versionId, string profileId)
+        {
+            ProfileMapping _mapping = profileData.ProfileMappings.FirstOrDefault(x => x.MappedVersion.Equals(versionId));
+            if (_mapping != null)
+                profileData.ProfileMappings.Remove(profileData.ProfileMappings.FirstOrDefault(x => x.MappedVersion.Equals(versionId)));
+            _mapping = new ProfileMapping();
+
+            _mapping.MappedVersion = versionId;
+            _mapping.MappedProfile = profileId;
+
+            profileData.ProfileMappings.Add(_mapping);
+
+            if (selectedGameVersion.Equals(versionId))
+                SetProfileById(profileId);
+
+            Settings.Default.ProfileData = JsonSerializer.Serialize(profileData);
+            Settings.Default.Save();
         }
     }
 
@@ -414,6 +534,16 @@ namespace WoWRetroLauncher2
             this.updateCheckDone = gameVersion.liveVersion != 0;
             this.updateCheckFailed = gameVersion.liveVersion == -1;
             this.upToDate = updateCheckDone && !updateCheckFailed && gameVersion.version >= gameVersion.liveVersion;
+        }
+    }
+
+    public class NewsDownloadedEventArgs : EventArgs
+    {
+        public bool valid;
+
+        public NewsDownloadedEventArgs(bool valid)
+        {
+            this.valid = valid;
         }
     }
 }

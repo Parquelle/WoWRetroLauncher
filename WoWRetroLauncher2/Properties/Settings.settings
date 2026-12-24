@@ -2,58 +2,58 @@
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="WoWRetroLauncher2.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
-    <Setting Name="gamepath" Type="System.String" Scope="User">
+    <Setting Name="GamePath" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="version" Type="System.String" Scope="User">
+    <Setting Name="LauncherVersion" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="interfaceSounds" Type="System.Boolean" Scope="User">
+    <Setting Name="EnableInterfaceSounds" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="playSound" Type="System.Boolean" Scope="User">
+    <Setting Name="EnablePlaySound" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="checkUpdatesOnStartup" Type="System.Boolean" Scope="User">
+    <Setting Name="CheckUpdatesOnStartup" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="warnOnNoConnection" Type="System.Boolean" Scope="User">
+    <Setting Name="WarnOnNoConnection" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="warnOnOutdatedGame" Type="System.Boolean" Scope="User">
+    <Setting Name="WarnOnOutdatedGame" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
-    <Setting Name="selectedSplash" Type="System.String" Scope="User">
+    <Setting Name="SelectedSplash" Type="System.String" Scope="User">
       <Value Profile="(Default)">murlocs</Value>
     </Setting>
-    <Setting Name="allowDeveloperSplashText" Type="System.Boolean" Scope="User">
+    <Setting Name="AllowDeveloperSplashText" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="allowDeveloperSplashImages" Type="System.Boolean" Scope="User">
+    <Setting Name="AllowDeveloperSplashImages" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="allowSeasonalSplashImages" Type="System.Boolean" Scope="User">
+    <Setting Name="AllowSeasonalSplashImages" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="allowSeasonalSplashText" Type="System.Boolean" Scope="User">
+    <Setting Name="AllowSeasonalSplashText" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="randomSplashes" Type="System.Boolean" Scope="User">
+    <Setting Name="UseRandomSplashes" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="useScreenshots" Type="System.Boolean" Scope="User">
+    <Setting Name="UseScreenshots" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
-    <Setting Name="selectedScreenshots" Type="System.String" Scope="User">
+    <Setting Name="SelectedScreenshots" Type="System.String" Scope="User">
       <Value Profile="(Default)">all</Value>
     </Setting>
-    <Setting Name="selectedLogo" Type="System.String" Scope="User">
+    <Setting Name="SelectedLogo" Type="System.String" Scope="User">
       <Value Profile="(Default)">retail_vanilla1</Value>
     </Setting>
-    <Setting Name="ignoreHotfixesInBlizzTracker" Type="System.Boolean" Scope="User">
+    <Setting Name="IgnoreHotfixesInBlizzTracker" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="newsIconStyle" Type="System.String" Scope="User">
+    <Setting Name="NewsIconStyle" Type="System.String" Scope="User">
       <Value Profile="(Default)">forums</Value>
     </Setting>
     <Setting Name="NewsSection1" Type="System.String" Scope="User">
@@ -74,8 +74,23 @@
     <Setting Name="NewsSection3Count" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">4</Value>
     </Setting>
-    <Setting Name="PlaySoundType" Type="System.String" Scope="User">
+    <Setting Name="SelectedPlaySound" Type="System.String" Scope="User">
       <Value Profile="(Default)">classic</Value>
+    </Setting>
+    <Setting Name="ProfileData" Type="System.String" Scope="User">
+      <Value Profile="(Default)">{"Profiles":[],"ProfileMappings":[]}</Value>
+    </Setting>
+    <Setting Name="AllowCustomTitleBars" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="SelectedSkin" Type="System.String" Scope="User">
+      <Value Profile="(Default)">vanilla</Value>
+    </Setting>
+    <Setting Name="IncludeTagsInRandomSplash" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="ExcludeTagsFromRandomSplash" Type="System.String" Scope="User">
+      <Value Profile="(Default)">fullscreen</Value>
     </Setting>
   </Settings>
 </SettingsFile>

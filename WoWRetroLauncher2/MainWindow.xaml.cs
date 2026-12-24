@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Media;
 using System.Net.Http;
+using System.Reflection.PortableExecutable;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Text.Json;
@@ -52,7 +53,7 @@ namespace WoWRetroLauncher2
             AssignButton("LinkArmory", OpenArmory);
             AssignMenuButton("MenuOptions", OpenSettings);
 
-            AssignDropdown("VanillaInstallerGameVersions", OnVersionSelect);
+            AssignDropdown("GameVersions", OnVersionSelect);
             AssignButton("VanillaInstallerSettings", OpenSettings);
             AssignButton("VanillaInstallerInfo", OpenInfo);
 
@@ -61,8 +62,8 @@ namespace WoWRetroLauncher2
             ((Grid)FindName("Titlebar")).MouseDown += OnMouseDownHeader;
 
 
-            ((Grid)FindName("VanillaInstaller")).Visibility = Visibility.Visible;
-            ((Grid)FindName("Vanilla")).Visibility = Visibility.Collapsed;
+            ((Grid)FindName("VanillaInstaller")).Visibility = Visibility.Collapsed;
+            ((Grid)FindName("Vanilla")).Visibility = Visibility.Visible;
             ((Grid)FindName("Wotlk")).Visibility = Visibility.Collapsed;
             ((Grid)FindName("Titlebar")).Visibility = Visibility.Collapsed;
             //WindowStyle = WindowStyle.None;
@@ -74,44 +75,45 @@ namespace WoWRetroLauncher2
             util.SplashUpdatedEvent += OnSplashUpdated;
             util.OnlineSplashDownloadedEvent += OnSplashUpdated;
             util.LogoUpdatedEvent += OnLogoUpdated;
+            util.NewsDownloadedEvent += OnNewsDownloaded;
 
 
-            if (Settings.Default.randomSplashes)
+            if ((bool)util.GetSetting("UseRandomSplashes"))
                 util.SetRandomSplash();
             else
-                util.SetSplashFromId(Settings.Default.selectedSplash);
-            util.SetLogoFromId(Settings.Default.selectedLogo);
+                util.SetSplashFromId((string) util.GetSetting("SelectedSplash"));
+            util.SetLogoFromId((string)util.GetSetting("SelectedLogo"));
 
-            if (!util.ValidateGamePath(Settings.Default.gamepath))
+            if (!util.ValidateGamePath(Settings.Default.GamePath))
                 ShowDialog(new MissingGamePathDialog());
 
-            LoadNewsData();
+            util.DownloadNewsData();
             util.DownloadOnlineSplashInformation();
         }
-
-        private async void LoadNewsData()
+        private void OnNewsDownloaded(object? sender, NewsDownloadedEventArgs e)
         {
-            bool result = await util.DownloadNewsData();
+            bool result = e.valid;
+            ((StackPanel)FindName("NewsPanel")).Children.Clear();
 
-            if(result)
+            if (result)
             {
                 ((Label)FindName("NewsStatus")).Visibility= Visibility.Collapsed;
 
 
-                int _count = Settings.Default.NewsSection1Count;
-                NewsDataCollection _collection = util.GetNewsData()[Settings.Default.NewsSection1];
+                int _count = (int)util.GetSetting("NewsSection1Count");
+                NewsDataCollection _collection = util.GetNewsData()[(string) util.GetSetting("NewsSection1")];
                 RenderNewsLine(_collection, _count);
 
-                if (!Settings.Default.NewsSection2.Equals("none"))
+                if (!((string)util.GetSetting("NewsSection2")).Equals("none"))
                 {
-                    _count = Settings.Default.NewsSection2Count;
-                    _collection = util.GetNewsData()[Settings.Default.NewsSection2];
+                    _count = (int)util.GetSetting("NewsSection2Count");
+                    _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection2")];
                     RenderNewsLine(_collection, _count);
                 }
-                if (!Settings.Default.NewsSection3.Equals("none"))
+                if (!((string)util.GetSetting("NewsSection3")).Equals("none"))
                 {
-                    _count = Settings.Default.NewsSection3Count;
-                    _collection = util.GetNewsData()[Settings.Default.NewsSection3];
+                    _count = (int)util.GetSetting("NewsSection3Count");
+                    _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection3")];
                     RenderNewsLine(_collection, _count);
                 }
 
@@ -128,7 +130,7 @@ namespace WoWRetroLauncher2
 
             NewsTitle header = new NewsTitle();
             header.Title = collection.title;
-            if(Settings.Default.newsIconStyle.Equals("forums"))
+            if((bool) util.GetSetting("NewsIconStyle").Equals("forums"))
                 header.IconSource = collection.iconPath;
             else
                 header.IconSource = collection.iconPathSquare;
@@ -182,7 +184,7 @@ namespace WoWRetroLauncher2
 
         private void OnVersionSelect(object sender, SelectionChangedEventArgs e)
         {
-            util.SetGameVersionFromName(((ComboBox)FindName("VanillaInstallerGameVersions")).SelectedValue.ToString());
+            util.SetGameVersionFromName(((ComboBox)FindName("GameVersions")).SelectedValue.ToString());
         }
 
         private void OpenSettings(object sender, RoutedEventArgs e)
@@ -191,7 +193,7 @@ namespace WoWRetroLauncher2
             window.Owner = this;
             window.ShowDialog();
 
-            if (Settings.Default.interfaceSounds) new SoundPlayer(Properties.Resources.SettingsClose).Play();
+            if ((bool) util.GetSetting("EnableInterfaceSounds")) new SoundPlayer(Properties.Resources.SettingsClose).Play();
         }
 
         private void EnterGame(object sender, RoutedEventArgs e)
@@ -199,13 +201,13 @@ namespace WoWRetroLauncher2
             if (Environment.TickCount - lastPlay < 5000)
                 return;
 
-            if (Settings.Default.playSound)
+            if ((bool)util.GetSetting("EnablePlaySound"))
                 PlayEnterGameSound(sender, e);
 
             lastPlay = Environment.TickCount;
 
             Process game = new Process();
-            game.StartInfo.FileName = $"{Settings.Default.gamepath}/{util.GetSelectedGameVersion().id}/{util.GetSelectedGameVersion().executableName}";
+            game.StartInfo.FileName = $"{Settings.Default.GamePath}/{util.GetSelectedGameVersion().id}/{util.GetSelectedGameVersion().executableName}";
             game.Start();
 
             this.WindowState = WindowState.Minimized;
@@ -214,7 +216,7 @@ namespace WoWRetroLauncher2
         private void OpenBnet(object sender, RoutedEventArgs e)
         {
             Process bnet = new Process();
-            bnet.StartInfo.FileName = $"{Settings.Default.gamepath}/World of Warcraft Launcher.exe";
+            bnet.StartInfo.FileName = $"{Settings.Default.GamePath}/World of Warcraft Launcher.exe";
             bnet.Start();
         }
 
@@ -236,8 +238,8 @@ namespace WoWRetroLauncher2
             if (util.GetCurrentSplash().seasonal && !onlineSplash.overwriteSeasonals) return;
 
             // If text exists AND text is allowed AND either it can overwrite, or it can't overwrite but there is no text already anyway
-            bool textAllowed = Settings.Default.allowDeveloperSplashText && (onlineSplash.overwriteText || onlineSplash.emptyText);
-            bool imageAllowed = onlineSplash.hasImage && Settings.Default.allowDeveloperSplashImages;
+            bool textAllowed = (bool)util.GetSetting("AllowDeveloperSplashText") && (onlineSplash.overwriteText || onlineSplash.emptyText);
+            bool imageAllowed = onlineSplash.hasImage && (bool)util.GetSetting("AllowDeveloperSplashImages");
 
             // If text is ok AND either it doesn't need an image, or it does but there is an image anyway
             if (textAllowed && (!onlineSplash.requireImage || imageAllowed))
@@ -257,7 +259,7 @@ namespace WoWRetroLauncher2
             Logo logo = util.GetCurrentLogo();
 
             ((System.Windows.Controls.Image)FindName("Logo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
-            ((System.Windows.Controls.Image)FindName("VanillaInstallerLogo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
+            ((System.Windows.Controls.Image)FindName("Logo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
         }
 
         private void OnGamePathValidated(object sender, GamePathValidatedEventArgs e)
@@ -273,27 +275,27 @@ namespace WoWRetroLauncher2
 
         private void PopulateGameVersionDropdown()
         {
-            ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Clear();
-            ((ComboBox)FindName("VanillaInstallerGameVersions")).IsEnabled = false;
+            ((ComboBox)FindName("GameVersions")).Items.Clear();
+            ((ComboBox)FindName("GameVersions")).IsEnabled = false;
 
-            if (Settings.Default.gamepath.Length > 0)
+            if (Settings.Default.GamePath.Length > 0)
             {
                 foreach (GameVersion loopVersion in util.GetGameVersions().Values)
                 {
                     if(loopVersion.found)
-                        ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Add(loopVersion.displayName);
+                        ((ComboBox)FindName("GameVersions")).Items.Add(loopVersion.displayName);
                 }
             }
 
-            if (((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Count > 0)
+            if (((ComboBox)FindName("GameVersions")).Items.Count > 0)
             {
-                ((ComboBox)FindName("VanillaInstallerGameVersions")).IsEnabled = true;
+                ((ComboBox)FindName("GameVersions")).IsEnabled = true;
 
-                if (Settings.Default.version.Length > 0)
+                if (Settings.Default.LauncherVersion.Length > 0)
                 {
                     // If saved version exists, and if dropdown contains the displayname of the existing version
-                    string _savedVersionId = Settings.Default.version;
-                    if (util.GetGameVersions().ContainsKey(_savedVersionId) && ((ComboBox)FindName("VanillaInstallerGameVersions")).Items.Contains(util.GetGameVersions()[_savedVersionId].displayName))
+                    string _savedVersionId = Settings.Default.LauncherVersion;
+                    if (util.GetGameVersions().ContainsKey(_savedVersionId) && ((ComboBox)FindName("GameVersions")).Items.Contains(util.GetGameVersions()[_savedVersionId].displayName))
                     {
                         util.SetGameVersion(_savedVersionId);
                     }
@@ -305,7 +307,7 @@ namespace WoWRetroLauncher2
         {
             if (util.GetSelectedGameVersion() == null)
                 return;
-            ((ComboBox)FindName("VanillaInstallerGameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
+            ((ComboBox)FindName("GameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
             ((TextBlock)FindName("VersionLabel")).Text = e.gameVersion.versionName;
 
             if(!e.updateCheckDone)

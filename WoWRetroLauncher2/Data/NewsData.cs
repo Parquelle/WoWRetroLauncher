@@ -25,8 +25,7 @@ namespace WoWRetroLauncher2
         public string source;
         public NewsDataElement[] newsElements;
 
-        public bool downloadTried;
-        public bool downloadFailed;
+        public bool downloaded;
 
         public NewsDataCollection(NewsDataType sourceType, string title, string iconPath, string source)
         {
@@ -66,6 +65,7 @@ namespace WoWRetroLauncher2
                     default:
                         return false;
                 }
+                downloaded = true;
                 return true;
             }
             catch
@@ -100,7 +100,7 @@ namespace WoWRetroLauncher2
                 if (_postIndex >= data.posts.Count)
                     _postIndex = data.posts.Count - 1;
 
-                if (data.posts[_postIndex].user_title.Equals("Blizzard News") || (Properties.Settings.Default.ignoreHotfixesInBlizzTracker && data.posts[_postIndex].topic_title.Contains("Hotfixes")))
+                if (data.posts[_postIndex].user_title.Equals("Blizzard News") || (Properties.Settings.Default.IgnoreHotfixesInBlizzTracker && data.posts[_postIndex].topic_title.Contains("Hotfixes")))
                 {
                     i--;
                     _postIndex++;

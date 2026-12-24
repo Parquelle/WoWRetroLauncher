@@ -26,216 +26,216 @@ namespace WoWRetroLauncher2.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string gamepath {
+        public string GamePath {
             get {
-                return ((string)(this["gamepath"]));
+                return ((string)(this["GamePath"]));
             }
             set {
-                this["gamepath"] = value;
+                this["GamePath"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string version {
+        public string LauncherVersion {
             get {
-                return ((string)(this["version"]));
+                return ((string)(this["LauncherVersion"]));
             }
             set {
-                this["version"] = value;
+                this["LauncherVersion"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool interfaceSounds {
+        public bool EnableInterfaceSounds {
             get {
-                return ((bool)(this["interfaceSounds"]));
+                return ((bool)(this["EnableInterfaceSounds"]));
             }
             set {
-                this["interfaceSounds"] = value;
+                this["EnableInterfaceSounds"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool playSound {
+        public bool EnablePlaySound {
             get {
-                return ((bool)(this["playSound"]));
+                return ((bool)(this["EnablePlaySound"]));
             }
             set {
-                this["playSound"] = value;
+                this["EnablePlaySound"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool checkUpdatesOnStartup {
+        public bool CheckUpdatesOnStartup {
             get {
-                return ((bool)(this["checkUpdatesOnStartup"]));
+                return ((bool)(this["CheckUpdatesOnStartup"]));
             }
             set {
-                this["checkUpdatesOnStartup"] = value;
+                this["CheckUpdatesOnStartup"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool warnOnNoConnection {
+        public bool WarnOnNoConnection {
             get {
-                return ((bool)(this["warnOnNoConnection"]));
+                return ((bool)(this["WarnOnNoConnection"]));
             }
             set {
-                this["warnOnNoConnection"] = value;
+                this["WarnOnNoConnection"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool warnOnOutdatedGame {
+        public bool WarnOnOutdatedGame {
             get {
-                return ((bool)(this["warnOnOutdatedGame"]));
+                return ((bool)(this["WarnOnOutdatedGame"]));
             }
             set {
-                this["warnOnOutdatedGame"] = value;
+                this["WarnOnOutdatedGame"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("murlocs")]
-        public string selectedSplash {
+        public string SelectedSplash {
             get {
-                return ((string)(this["selectedSplash"]));
+                return ((string)(this["SelectedSplash"]));
             }
             set {
-                this["selectedSplash"] = value;
+                this["SelectedSplash"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool allowDeveloperSplashText {
+        public bool AllowDeveloperSplashText {
             get {
-                return ((bool)(this["allowDeveloperSplashText"]));
+                return ((bool)(this["AllowDeveloperSplashText"]));
             }
             set {
-                this["allowDeveloperSplashText"] = value;
+                this["AllowDeveloperSplashText"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool allowDeveloperSplashImages {
+        public bool AllowDeveloperSplashImages {
             get {
-                return ((bool)(this["allowDeveloperSplashImages"]));
+                return ((bool)(this["AllowDeveloperSplashImages"]));
             }
             set {
-                this["allowDeveloperSplashImages"] = value;
+                this["AllowDeveloperSplashImages"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool allowSeasonalSplashImages {
+        public bool AllowSeasonalSplashImages {
             get {
-                return ((bool)(this["allowSeasonalSplashImages"]));
+                return ((bool)(this["AllowSeasonalSplashImages"]));
             }
             set {
-                this["allowSeasonalSplashImages"] = value;
+                this["AllowSeasonalSplashImages"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool allowSeasonalSplashText {
+        public bool AllowSeasonalSplashText {
             get {
-                return ((bool)(this["allowSeasonalSplashText"]));
+                return ((bool)(this["AllowSeasonalSplashText"]));
             }
             set {
-                this["allowSeasonalSplashText"] = value;
+                this["AllowSeasonalSplashText"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool randomSplashes {
+        public bool UseRandomSplashes {
             get {
-                return ((bool)(this["randomSplashes"]));
+                return ((bool)(this["UseRandomSplashes"]));
             }
             set {
-                this["randomSplashes"] = value;
+                this["UseRandomSplashes"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool useScreenshots {
+        public bool UseScreenshots {
             get {
-                return ((bool)(this["useScreenshots"]));
+                return ((bool)(this["UseScreenshots"]));
             }
             set {
-                this["useScreenshots"] = value;
+                this["UseScreenshots"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("all")]
-        public string selectedScreenshots {
+        public string SelectedScreenshots {
             get {
-                return ((string)(this["selectedScreenshots"]));
+                return ((string)(this["SelectedScreenshots"]));
             }
             set {
-                this["selectedScreenshots"] = value;
+                this["SelectedScreenshots"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("retail_vanilla1")]
-        public string selectedLogo {
+        public string SelectedLogo {
             get {
-                return ((string)(this["selectedLogo"]));
+                return ((string)(this["SelectedLogo"]));
             }
             set {
-                this["selectedLogo"] = value;
+                this["SelectedLogo"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool ignoreHotfixesInBlizzTracker {
+        public bool IgnoreHotfixesInBlizzTracker {
             get {
-                return ((bool)(this["ignoreHotfixesInBlizzTracker"]));
+                return ((bool)(this["IgnoreHotfixesInBlizzTracker"]));
             }
             set {
-                this["ignoreHotfixesInBlizzTracker"] = value;
+                this["IgnoreHotfixesInBlizzTracker"] = value;
             }
         }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("forums")]
-        public string newsIconStyle {
+        public string NewsIconStyle {
             get {
-                return ((string)(this["newsIconStyle"]));
+                return ((string)(this["NewsIconStyle"]));
             }
             set {
-                this["newsIconStyle"] = value;
+                this["NewsIconStyle"] = value;
             }
         }
         
@@ -314,12 +314,72 @@ namespace WoWRetroLauncher2.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("classic")]
-        public string PlaySoundType {
+        public string SelectedPlaySound {
             get {
-                return ((string)(this["PlaySoundType"]));
+                return ((string)(this["SelectedPlaySound"]));
             }
             set {
-                this["PlaySoundType"] = value;
+                this["SelectedPlaySound"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("{\"Profiles\":[],\"ProfileMappings\":[]}")]
+        public string ProfileData {
+            get {
+                return ((string)(this["ProfileData"]));
+            }
+            set {
+                this["ProfileData"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool AllowCustomTitleBars {
+            get {
+                return ((bool)(this["AllowCustomTitleBars"]));
+            }
+            set {
+                this["AllowCustomTitleBars"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("vanilla")]
+        public string SelectedSkin {
+            get {
+                return ((string)(this["SelectedSkin"]));
+            }
+            set {
+                this["SelectedSkin"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string IncludeTagsInRandomSplash {
+            get {
+                return ((string)(this["IncludeTagsInRandomSplash"]));
+            }
+            set {
+                this["IncludeTagsInRandomSplash"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("fullscreen")]
+        public string ExcludeTagsFromRandomSplash {
+            get {
+                return ((string)(this["ExcludeTagsFromRandomSplash"]));
+            }
+            set {
+                this["ExcludeTagsFromRandomSplash"] = value;
             }
         }
     }

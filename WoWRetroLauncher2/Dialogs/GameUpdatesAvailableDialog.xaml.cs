@@ -47,7 +47,7 @@ namespace WoWRetroLauncher2
         private void OpenBnet(object sender, RoutedEventArgs e)
         {
             Process bnet = new Process();
-            bnet.StartInfo.FileName = $"{Properties.Settings.Default.gamepath}/World of Warcraft Launcher.exe";
+            bnet.StartInfo.FileName = $"{Properties.Settings.Default.GamePath}/World of Warcraft Launcher.exe";
             bnet.Start();
 
             Close();
