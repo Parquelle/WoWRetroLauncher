@@ -145,6 +145,22 @@ namespace WoWRetroLauncher2
             set { SetValue(TitleMarginProperty, value); }
         }
 
+        public static readonly DependencyProperty BackgroundMarginProperty =
+            DependencyProperty.Register(
+                name: "BackgroundMargin",
+                propertyType: typeof(Thickness),
+                ownerType: typeof(NewsTitle),
+                typeMetadata: new FrameworkPropertyMetadata(
+                    new Thickness(0, 0, 0, 0),
+                    flags: FrameworkPropertyMetadataOptions.AffectsRender)
+                );
+
+        public Thickness BackgroundMargin
+        {
+            get { return (Thickness)GetValue(BackgroundMarginProperty); }
+            set { SetValue(BackgroundMarginProperty, value); }
+        }
+
         public string Title { get; set; } = "News";
         public string IconSource { get; set; } = "Resources/newsicon.png";
 

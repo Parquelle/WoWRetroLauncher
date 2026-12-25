@@ -10,6 +10,7 @@
                         <Image Source="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IconSource}"  Width="40" Margin="10,48,0,0"/>
                         <Image
                             Source="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleSource}"
+                            Margin="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=BackgroundMargin}" 
                             Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleWidth}"
                             Height="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleHeight}"/>
                         <Label FontWeight="Bold" FontFamily="Arial" FontSize="12" FontStyle="Italic"
@@ -21,8 +22,9 @@
                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:NewsPanel}}, Path=NewsStyle}" Value="Wotlk">
                             <Setter Property="TitleWidth" Value="350"/>
                             <Setter Property="TitleHeight" Value="79"/>
-                            <Setter Property="TitleMargin" Value="32, 18"/>
+                            <Setter Property="TitleMargin" Value="0, 18"/>
                             <Setter Property="TitleSource" Value="/Resources/Skins/wotlk-title.png"/>
+                            <Setter Property="BackgroundMargin" Value="-32, 0"/>
                         </DataTrigger>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
