@@ -7,6 +7,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:NewsTitle}">
                     <Canvas Margin="0, 16, 0, 0"  Height="48">
+                        <Image Source="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IconSource}"  Width="40" Margin="10,48,0,0"/>
                         <Image
                             Source="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleSource}"
                             Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleWidth}"
@@ -15,7 +16,6 @@
                                Margin="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleMargin}" 
                                Foreground="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=TitleColor}" 
                                Content="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Title}"/>
-                        <Image Source="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IconSource}"  Width="40" Margin="10,48,0,0"/>
                     </Canvas>
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:NewsPanel}}, Path=NewsStyle}" Value="Wotlk">
@@ -49,7 +49,7 @@
                                 <Condition Binding="{Binding RelativeSource={RelativeSource Mode=Self}, Path=LinkStyle}" Value="Normal" />
                             </MultiDataTrigger.Conditions>
                             <MultiDataTrigger.Setters>
-                                <Setter Property="TitleColor" Value="#0088dd"/>
+                                <Setter Property="TitleColor" Value="#789dc3"/>
                             </MultiDataTrigger.Setters>
                         </MultiDataTrigger>
                         <MultiDataTrigger>
@@ -58,7 +58,7 @@
                                 <Condition Binding="{Binding RelativeSource={RelativeSource Mode=Self}, Path=LinkStyle}" Value="Blizzard" />
                             </MultiDataTrigger.Conditions>
                             <MultiDataTrigger.Setters>
-                                <Setter Property="TitleColor" Value="#789dc3"/>
+                                <Setter Property="TitleColor" Value="#0088dd"/>
                             </MultiDataTrigger.Setters>
                         </MultiDataTrigger>
                     </ControlTemplate.Triggers>

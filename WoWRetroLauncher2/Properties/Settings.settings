@@ -5,7 +5,7 @@
     <Setting Name="GamePath" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="LauncherVersion" Type="System.String" Scope="User">
+    <Setting Name="SelectedVersion" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="EnableInterfaceSounds" Type="System.Boolean" Scope="User">
@@ -50,7 +50,7 @@
     <Setting Name="SelectedLogo" Type="System.String" Scope="User">
       <Value Profile="(Default)">retail_vanilla1</Value>
     </Setting>
-    <Setting Name="IgnoreHotfixesInBlizzTracker" Type="System.Boolean" Scope="User">
+    <Setting Name="IgnoreHotfixesInBlizzardTracker" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="NewsIconStyle" Type="System.String" Scope="User">
@@ -91,6 +91,9 @@
     </Setting>
     <Setting Name="ExcludeTagsFromRandomSplash" Type="System.String" Scope="User">
       <Value Profile="(Default)">fullscreen</Value>
+    </Setting>
+    <Setting Name="SelectedProfile" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>

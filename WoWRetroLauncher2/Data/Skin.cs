@@ -10,11 +10,11 @@ using System.Windows.Media.Imaging;
 
 namespace WoWRetroLauncher2
 {
-    struct Skin
+    public class Skin
     {
         public string id;
         public string name;
-        private string prefix;
+        public string prefix;
 
         public Grid grid;
         public ComboBox versionDropdown;
@@ -42,6 +42,7 @@ namespace WoWRetroLauncher2
 
         public Skin(string id, string name, string prefix)
         {
+            this.id = id;
             this.name = name;
             this.prefix = prefix;
         }

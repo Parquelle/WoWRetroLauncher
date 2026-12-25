@@ -65,6 +65,7 @@
                                 <DockPanel Height="32">
                                     <Label FontFamily="Candara" Foreground="White" FontSize="14" FontWeight="SemiBold">Apply skin</Label>
                                     <ComboBox Template="{DynamicResource Dropdown}" 
+                                          Name="SkinsDropdown"
                                           Width="150" Height="25" 
                                           Margin="0,0,0,0" 
                                           Background="Black" Foreground="White" 

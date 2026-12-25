@@ -2322,6 +2322,32 @@
         "wotlk",
         "flat"
       ]
+    },
+    {
+      "id": "darkportal_full",
+      "name": "Dark Portal (Vanilla)",
+      "background": "fullscreen/darkportal",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "fullscreen",
+        "flat",
+        "vanilla"
+      ]
+    },
+    {
+      "id": "darkportaltbc_full",
+      "name": "Dark Portal (TBC)",
+      "background": "fullscreen/darkportaltbc",
+      "foreground": "empty",
+      "text": "empty",
+      "seasonal": false,
+      "tags": [
+        "fullscreen",
+        "flat",
+        "tbc"
+      ]
     }
   ]
 }

@@ -127,7 +127,7 @@
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Background">
                     <Setter.Value>
-                        <ImageBrush ImageSource="/Resources/Buttons/bigwotlk_disabled.png" />
+                        <ImageBrush ImageSource="/Resources/Skins/VanillaInstaller/Buttons/big_disabled.png" />
                     </Setter.Value>
                 </Setter>
             </Trigger>

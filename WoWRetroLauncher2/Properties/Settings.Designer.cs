@@ -38,12 +38,12 @@ namespace WoWRetroLauncher2.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string LauncherVersion {
+        public string SelectedVersion {
             get {
-                return ((string)(this["LauncherVersion"]));
+                return ((string)(this["SelectedVersion"]));
             }
             set {
-                this["LauncherVersion"] = value;
+                this["SelectedVersion"] = value;
             }
         }
         
@@ -218,12 +218,12 @@ namespace WoWRetroLauncher2.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool IgnoreHotfixesInBlizzTracker {
+        public bool IgnoreHotfixesInBlizzardTracker {
             get {
-                return ((bool)(this["IgnoreHotfixesInBlizzTracker"]));
+                return ((bool)(this["IgnoreHotfixesInBlizzardTracker"]));
             }
             set {
-                this["IgnoreHotfixesInBlizzTracker"] = value;
+                this["IgnoreHotfixesInBlizzardTracker"] = value;
             }
         }
         
@@ -380,6 +380,18 @@ namespace WoWRetroLauncher2.Properties {
             }
             set {
                 this["ExcludeTagsFromRandomSplash"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SelectedProfile {
+            get {
+                return ((string)(this["SelectedProfile"]));
+            }
+            set {
+                this["SelectedProfile"] = value;
             }
         }
     }

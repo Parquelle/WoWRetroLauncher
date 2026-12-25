@@ -42,7 +42,7 @@
             </MenuItem>
         </Menu>
         <WrapPanel>
-            <Grid Margin="1,1,1,1" Name="Vanilla" Visibility="Collapsed">
+            <Grid Margin="1,1,1,1" Name="vanilla" Visibility="Collapsed">
                 <Image Name="SplashBackground" Source="/Resources/duskwood.jpg" Stretch="UniformToFill"/>
                 <!--<Image Name="SplashScreenshot" Source="/Resources/screenshot.jpg" Height="540" Stretch="UniformToFill" Margin="-250,0,300,80" Visibility="Visible"/>-->
 
@@ -76,8 +76,8 @@
                 </Grid>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="10, 0, 0, 138" >
-                    <TextBlock Name="VersionLabel" Foreground="Gray">Teeest</TextBlock>
-                    <TextBlock Name="VersionWarning" Foreground="Red" Margin="8, 0">Teeeest</TextBlock>
+                    <TextBlock Name="VersionLabel" Foreground="Gray"></TextBlock>
+                    <TextBlock Name="VersionWarning" Foreground="Red" Margin="8, 0"></TextBlock>
                 </StackPanel>
 
                 <Image Name="Logo" Source="/Resources/Logos/retail_vanilla1.png" Width="300" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 0" />
@@ -155,7 +155,7 @@
                 <DockPanel>
                 </DockPanel>
             </Grid>
-            <Grid Name="VanillaInstaller" Visibility="Visible">
+            <Grid Name="vanillainstaller" Visibility="Collapsed">
                 <Image Name="VanillaInstallerSplashBackground" Source="/Resources/Skins/VanillaInstaller/Background.png" Stretch="UniformToFill"/>
 
                 <Rectangle Width="12" Height="Auto" HorizontalAlignment="Left" Margin="0, 4">
@@ -239,10 +239,10 @@
                 </StackPanel>
                 <Image Name="VanillaInstallerLogo" Source="/Resources/Logos/retail_vanilla1.png" Width="300" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 16" />
             </Grid>
-            <Grid Name="Wotlk" Visibility="Collapsed">
-                <Image Name="SplashBackground2" Source="/Resources/Splashes/Backgrounds/wotlk/lichking.png" Stretch="UniformToFill" Margin="15, 41, 15, 120" />
+            <Grid Name="wotlk" Visibility="Visible">
+                <Image Name="WotlkSplashBackground" Source="/Resources/Splashes/Backgrounds/wotlk/lichking.png" Stretch="UniformToFill" Margin="15, 41, 15, 120" />
                 <Image Source="/Resources/wotlk_background_a.png" Margin="15, 25, 15, 120"  Stretch="UniformToFill"/>
-                <Image Name="SplashForeground2" Source="/Resources/Splashes/Foregrounds/empty.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="15,0,0,128" />
+                <Image Name="WotlkSplashForeground" Source="/Resources/Splashes/Foregrounds/empty.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="15,0,0,128" />
                 <Image Source="/Resources/wotlk_background_b.png" Margin="15, 25, 15, 120"  Stretch="UniformToFill"/>
                 <Image Source="/Resources/Splashes/Texts/wotlk.png" Width="560" Height="560" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,128" />
 
@@ -303,8 +303,13 @@
                 <Image Source="/Resources/skins/wotlk-botright.png" Width="384" Height="144" HorizontalAlignment="right" VerticalAlignment="Bottom" Margin="-4, 0"/>
 
 
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="500" Margin="0, 128">
+                <Grid Width="545" Height="410" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0, 148">
+                    <Label Name="WotlkNewsStatus" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        Loading news...
+                    </Label>
 
+
+                    <!--
                     <Canvas Width="464" Height="141" Margin="0, 0, 40, 0">
                         <Image Width="420" Height="108" Margin="22, 16" Stretch="UniformToFill">
                             <Image.Source>
@@ -313,11 +318,9 @@
                         </Image>
 
                         <Image Source="/Resources/Skins/wotlk-banner.png" Height="141"/>
-                        <!--
                         <TextBlock FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Foreground="White" Canvas.Bottom="0" Margin="32">
                                     Now Live! Talebound’s Twisted Tales and Deadly Fates Await
                         </TextBlock>
-                        -->
                         <StackPanel Orientation="Vertical" Width="420" Height="78" Margin="22, 43">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <Image Source="/Resources/BannerText/patch.png" Height="36" Margin="0, 0, 8, 0"/>
@@ -329,113 +332,17 @@
                                 <Image Source="/Resources/BannerText/Numbers/th.png" Height="22" Margin="-2, 0"/>
                             </StackPanel>
                         </StackPanel>
-                    </Canvas>
+                    </Canvas>-->
+                    <local:NewsPanel x:Name="WotlkNewsPanel" Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0, 4, 0, 0" Width="512" NewsStyle="Wotlk" />
+                </Grid>
 
-                    <Canvas Height="125">
-                        <Image Source="/Resources/Skins/wotlk-title.png" Width="350" Height="79"/>
+                <Image Name="WotlkLogo" Source="/Resources/Logos/retail_vanilla1.png" Width="300" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0, 0" />
 
-                        <Label Margin="32, 18, 0, 0" Foreground="#789dc3" FontWeight="Bold" FontFamily="Arial" FontSize="12" FontStyle="Italic">
-                            Blizz tracker
-                        </Label>
-
-                        <Rectangle Width="38" Height="35"  Margin="32,48,0,0">
-                            <Rectangle.Fill>
-                                <ImageBrush ImageSource="/Resources/blizzicon.png"/>
-                            </Rectangle.Fill>
-                        </Rectangle>
-
-                        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="76, 48, 0, 0" Width="400" MaxHeight="120">
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#789dc3">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews2_1" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#c8d1d8">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                            <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#789dc3">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews2_2" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#0088dd">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                            <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#789dc3">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews2_3" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#0088dd">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                            <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#789dc3">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews2_4" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#0088dd">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                        </StackPanel>
-                    </Canvas>
-
-                    <Canvas Height="140">
-                        <Image Source="/Resources/Skins/wotlk-title.png" Width="350" Height="79"/>
-
-                        <Label Margin="32, 18, 0, 0" Foreground="#c3aa78" FontWeight="Bold" FontFamily="Arial" FontSize="12" FontStyle="Italic">
-                            Wowhead News
-                        </Label>
-
-                        <Rectangle Width="38" Height="35"  Margin="32,48,0,0">
-                            <Rectangle.Fill>
-                                <ImageBrush ImageSource="/Resources/wowheadicon.png"/>
-                            </Rectangle.Fill>
-                        </Rectangle>
-
-                        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="76, 48, 0, 0" Width="400" MaxHeight="120">
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#c8d1d8">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews3_1" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#c8d1d8">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                            <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#c8d1d8">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews3_2" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#c8d1d8">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                            <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#c8d1d8">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews3_3" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#c8d1d8">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                            <Separator Background="Black" Opacity="0.5" Margin="60, 2"/>
-                            <StackPanel Orientation="Horizontal" Width="400">
-                                <Label FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" Foreground="#c8d1d8">
-                                    •
-                                </Label>
-                                <TextBlock Name="WotlkNews3_4" FontFamily="Arial" FontWeight="Bold" Opacity="0.75" FontSize="10" Padding="4,0,0,0" TextWrapping="Wrap" Width="388" Foreground="#c8d1d8">
-                                    ...
-                                </TextBlock>
-                            </StackPanel>
-                        </StackPanel>
-                    </Canvas>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="24, 0, 0, 144" >
+                    <TextBlock Name="WotlkVersionLabel" Foreground="Gray"></TextBlock>
+                    <TextBlock Name="WotlkVersionWarning" Foreground="Red" Margin="8, 0"></TextBlock>
                 </StackPanel>
-
+                
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Height="114">
                     <StackPanel Margin="18,28,0,0">
                         <ComboBox Template="{DynamicResource Dropdown}" 
@@ -475,7 +382,7 @@
                             <Image Source="/Resources/Buttons/Titles/support.png" />
                         </Button>
                     </StackPanel>
-                    <Button Style="{StaticResource ResourceKey=PlayButtonWotlk}" IsEnabled="False" Click="EnterGame" MouseEnter="PlayHoverSound" Margin="0, -24, 0, 0"/>
+                    <Button Name="WotlkPlay" Style="{StaticResource ResourceKey=PlayButtonWotlk}" IsEnabled="False" Click="EnterGame" MouseEnter="PlayHoverSound" Margin="0, -24, 0, 0"/>
 
 
                 </StackPanel>

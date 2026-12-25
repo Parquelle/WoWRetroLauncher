@@ -53,20 +53,25 @@ namespace WoWRetroLauncher2
             AssignButton("LinkArmory", OpenArmory);
             AssignMenuButton("MenuOptions", OpenSettings);
 
-            AssignDropdown("GameVersions", OnVersionSelect);
             AssignButton("VanillaInstallerSettings", OpenSettings);
             AssignButton("VanillaInstallerInfo", OpenInfo);
 
-            AssignButton("VanillaInstallerPlay", EnterGame);
+            foreach(Skin loopSkin in util.GetSkins().Values)
+            {
+                if (loopSkin.id.Equals("vanilla"))
+                    continue;
+                AssignButton($"{loopSkin.prefix}Play", EnterGame);
+                AssignDropdown($"{loopSkin.prefix}GameVersions", OnVersionSelectSkin);
+            }
+            AssignButton("Play", EnterGame);
+            AssignDropdown("GameVersions", OnVersionSelect);
 
             ((Grid)FindName("Titlebar")).MouseDown += OnMouseDownHeader;
 
 
-            ((Grid)FindName("VanillaInstaller")).Visibility = Visibility.Collapsed;
-            ((Grid)FindName("Vanilla")).Visibility = Visibility.Visible;
-            ((Grid)FindName("Wotlk")).Visibility = Visibility.Collapsed;
-            ((Grid)FindName("Titlebar")).Visibility = Visibility.Collapsed;
-            //WindowStyle = WindowStyle.None;
+            ((Grid)FindName("vanillainstaller")).Visibility = Visibility.Collapsed;
+            ((Grid)FindName("vanilla")).Visibility = Visibility.Visible;
+            ((Grid)FindName("wotlk")).Visibility = Visibility.Collapsed;
 
 
 
@@ -76,54 +81,92 @@ namespace WoWRetroLauncher2
             util.OnlineSplashDownloadedEvent += OnSplashUpdated;
             util.LogoUpdatedEvent += OnLogoUpdated;
             util.NewsDownloadedEvent += OnNewsDownloaded;
+            util.SkinUpdatedEvent += OnSkinUpdated;
 
 
+
+            util.SetProfileById(Settings.Default.SelectedProfile);
+
+            /*
+            util.SetSkinById((string)util.GetSetting("SelectedSkin"));
             if ((bool)util.GetSetting("UseRandomSplashes"))
                 util.SetRandomSplash();
             else
                 util.SetSplashFromId((string) util.GetSetting("SelectedSplash"));
             util.SetLogoFromId((string)util.GetSetting("SelectedLogo"));
+            util.DownloadNewsData();
+            */
 
             if (!util.ValidateGamePath(Settings.Default.GamePath))
                 ShowDialog(new MissingGamePathDialog());
+            else if (Settings.Default.SelectedVersion.Length > 0 && util.GetGameVersions()[Settings.Default.SelectedVersion].found)
+                util.SetGameVersion(Settings.Default.SelectedVersion);
 
-            util.DownloadNewsData();
             util.DownloadOnlineSplashInformation();
         }
-        private void OnNewsDownloaded(object? sender, NewsDownloadedEventArgs e)
+
+        private void OnSkinUpdated(object? sender, EventArgs e)
         {
-            bool result = e.valid;
-            ((StackPanel)FindName("NewsPanel")).Children.Clear();
-
-            if (result)
+            foreach(string loopSkinId in util.GetSkins().Keys)
             {
-                ((Label)FindName("NewsStatus")).Visibility= Visibility.Collapsed;
+                if(util.GetSkins()[loopSkinId] == util.GetCurrentSkin())
+                    ((Grid)FindName(loopSkinId)).Visibility = Visibility.Visible;
+                else
+                    ((Grid)FindName(loopSkinId)).Visibility = Visibility.Collapsed;
+            }
 
-
-                int _count = (int)util.GetSetting("NewsSection1Count");
-                NewsDataCollection _collection = util.GetNewsData()[(string) util.GetSetting("NewsSection1")];
-                RenderNewsLine(_collection, _count);
-
-                if (!((string)util.GetSetting("NewsSection2")).Equals("none"))
-                {
-                    _count = (int)util.GetSetting("NewsSection2Count");
-                    _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection2")];
-                    RenderNewsLine(_collection, _count);
-                }
-                if (!((string)util.GetSetting("NewsSection3")).Equals("none"))
-                {
-                    _count = (int)util.GetSetting("NewsSection3Count");
-                    _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection3")];
-                    RenderNewsLine(_collection, _count);
-                }
-
-            } else
+            if(util.GetCurrentSkin().id.Equals("wotlk")) {
+                ((Grid)FindName("Titlebar")).Visibility = Visibility.Visible;
+                WindowStyle = WindowStyle.None;
+            }
+            else
             {
-                ((Label)FindName("NewsStatus")).Content = "Could not load news";
+                ((Grid)FindName("Titlebar")).Visibility = Visibility.Collapsed;
+                WindowStyle = WindowStyle.SingleBorderWindow;
             }
         }
 
-        public void RenderNewsLine(NewsDataCollection collection, int lines)
+        private void OnNewsDownloaded(object? sender, NewsDownloadedEventArgs e)
+        {
+            bool result = e.valid;
+            foreach (Skin loopSkin in util.GetSkins().Values)
+            {
+                if (FindName($"{loopSkin.prefix}NewsPanel") == null)
+                    continue;
+
+                ((StackPanel)FindName($"{loopSkin.prefix}NewsPanel")).Children.Clear();
+
+                if (result)
+                {
+                    ((Label)FindName($"{loopSkin.prefix}NewsStatus")).Visibility = Visibility.Collapsed;
+
+
+                    int _count = (int)util.GetSetting("NewsSection1Count");
+                    NewsDataCollection _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection1")];
+                    RenderNewsLine(_collection, _count, $"{loopSkin.prefix}NewsPanel");
+
+                    if (!((string)util.GetSetting("NewsSection2")).Equals("none"))
+                    {
+                        _count = (int)util.GetSetting("NewsSection2Count");
+                        _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection2")];
+                        RenderNewsLine(_collection, _count, $"{loopSkin.prefix}NewsPanel");
+                    }
+                    if (!((string)util.GetSetting("NewsSection3")).Equals("none"))
+                    {
+                        _count = (int)util.GetSetting("NewsSection3Count");
+                        _collection = util.GetNewsData()[(string)util.GetSetting("NewsSection3")];
+                        RenderNewsLine(_collection, _count, $"{loopSkin.prefix}NewsPanel");
+                    }
+
+                }
+                else
+                {
+                    ((Label)FindName($"{loopSkin.prefix}NewsStatus")).Content = "Could not load news";
+                }
+            }
+        }
+
+        public void RenderNewsLine(NewsDataCollection collection, int lines, string panelName)
         {
             if (collection == null)
                 return;
@@ -134,7 +177,7 @@ namespace WoWRetroLauncher2
                 header.IconSource = collection.iconPath;
             else
                 header.IconSource = collection.iconPathSquare;
-            ((StackPanel)FindName("NewsPanel")).Children.Add(header);
+            ((StackPanel)FindName(panelName)).Children.Add(header);
             for (int i = 0; i < lines; i++)
             {
                 string title = "ERROR";
@@ -154,8 +197,8 @@ namespace WoWRetroLauncher2
                 line.Text = title;
                 line.Link = link;
                 if (i > 0)
-                    ((StackPanel)FindName("NewsPanel")).Children.Add(new Separator());
-                ((StackPanel)FindName("NewsPanel")).Children.Add(line);
+                    ((StackPanel)FindName(panelName)).Children.Add(new Separator());
+                ((StackPanel)FindName(panelName)).Children.Add(line);
             }
         }
 
@@ -185,6 +228,11 @@ namespace WoWRetroLauncher2
         private void OnVersionSelect(object sender, SelectionChangedEventArgs e)
         {
             util.SetGameVersionFromName(((ComboBox)FindName("GameVersions")).SelectedValue.ToString());
+        }
+
+        private void OnVersionSelectSkin(object sender, SelectionChangedEventArgs e)
+        {
+            ((ComboBox)FindName("GameVersions")).SelectedValue = ((ComboBox)e.Source).SelectedValue;
         }
 
         private void OpenSettings(object sender, RoutedEventArgs e)
@@ -223,10 +271,20 @@ namespace WoWRetroLauncher2
         private void OnSplashUpdated(object sender, EventArgs e)
         {
             Splash splash = util.GetCurrentSplash();
+            BitmapImage _text = new BitmapImage(new Uri($"Resources/Splashes/Texts/{splash.text}.png", UriKind.Relative));
+            BitmapImage _background = new BitmapImage(new Uri($"Resources/Splashes/Backgrounds/{splash.background}.png", UriKind.Relative));
+            BitmapImage _foreground = new BitmapImage(new Uri($"Resources/Splashes/Foregrounds/{splash.foreground}.png", UriKind.Relative));
 
-            ((System.Windows.Controls.Image)FindName("SplashText")).Source = new BitmapImage(new Uri($"Resources/Splashes/Texts/{splash.text}.png", UriKind.Relative));
-            ((System.Windows.Controls.Image)FindName("SplashBackground")).Source = new BitmapImage(new Uri($"Resources/Splashes/Backgrounds/{splash.background}.png", UriKind.Relative));
-            ((System.Windows.Controls.Image)FindName("SplashForeground")).Source = new BitmapImage(new Uri($"Resources/Splashes/Foregrounds/{splash.foreground}.png", UriKind.Relative));
+            foreach (Skin loopSkin in util.GetSkins().Values)
+            {
+                if(FindName($"{loopSkin.prefix}SplashText") != null)
+                    ((System.Windows.Controls.Image)FindName($"{loopSkin.prefix}SplashText")).Source = _text;
+                if (FindName($"{loopSkin.prefix}SplashBackground") != null)
+                    ((System.Windows.Controls.Image)FindName($"{loopSkin.prefix}SplashBackground")).Source = _background;
+                if (FindName($"{loopSkin.prefix}SplashForeground") != null)
+                    ((System.Windows.Controls.Image)FindName($"{loopSkin.prefix}SplashForeground")).Source = _foreground;
+            }
+
 
             if (util.GetOnlineSplashData() != null)
                 TryApplyOnlineSpash();
@@ -257,9 +315,13 @@ namespace WoWRetroLauncher2
         private void OnLogoUpdated(object sender, EventArgs e)
         {
             Logo logo = util.GetCurrentLogo();
+            BitmapImage logoImage = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
 
-            ((System.Windows.Controls.Image)FindName("Logo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
-            ((System.Windows.Controls.Image)FindName("Logo")).Source = new BitmapImage(new Uri($"Resources/Logos/{logo.Path}.png", UriKind.Relative));
+            foreach (Skin loopSkin in util.GetSkins().Values)
+            {
+                ((System.Windows.Controls.Image)FindName($"{loopSkin.prefix}Logo")).Source = logoImage;
+            }
+
         }
 
         private void OnGamePathValidated(object sender, GamePathValidatedEventArgs e)
@@ -275,30 +337,23 @@ namespace WoWRetroLauncher2
 
         private void PopulateGameVersionDropdown()
         {
-            ((ComboBox)FindName("GameVersions")).Items.Clear();
-            ((ComboBox)FindName("GameVersions")).IsEnabled = false;
-
-            if (Settings.Default.GamePath.Length > 0)
+            foreach(Skin loopSkin in util.GetSkins().Values)
             {
-                foreach (GameVersion loopVersion in util.GetGameVersions().Values)
-                {
-                    if(loopVersion.found)
-                        ((ComboBox)FindName("GameVersions")).Items.Add(loopVersion.displayName);
-                }
-            }
+                ((ComboBox)FindName($"{loopSkin.prefix}GameVersions")).Items.Clear();
+                ((ComboBox)FindName($"{loopSkin.prefix}GameVersions")).IsEnabled = false;
 
-            if (((ComboBox)FindName("GameVersions")).Items.Count > 0)
-            {
-                ((ComboBox)FindName("GameVersions")).IsEnabled = true;
-
-                if (Settings.Default.LauncherVersion.Length > 0)
+                if (Settings.Default.GamePath.Length > 0)
                 {
-                    // If saved version exists, and if dropdown contains the displayname of the existing version
-                    string _savedVersionId = Settings.Default.LauncherVersion;
-                    if (util.GetGameVersions().ContainsKey(_savedVersionId) && ((ComboBox)FindName("GameVersions")).Items.Contains(util.GetGameVersions()[_savedVersionId].displayName))
+                    foreach (GameVersion loopVersion in util.GetGameVersions().Values)
                     {
-                        util.SetGameVersion(_savedVersionId);
+                        if (loopVersion.found)
+                            ((ComboBox)FindName($"{loopSkin.prefix}GameVersions")).Items.Add(loopVersion.displayName);
                     }
+                }
+
+                if (((ComboBox)FindName($"{loopSkin.prefix}GameVersions")).Items.Count > 0)
+                {
+                    ((ComboBox)FindName($"{loopSkin.prefix}GameVersions")).IsEnabled = true;
                 }
             }
         }
@@ -307,27 +362,33 @@ namespace WoWRetroLauncher2
         {
             if (util.GetSelectedGameVersion() == null)
                 return;
-            ((ComboBox)FindName("GameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
-            ((TextBlock)FindName("VersionLabel")).Text = e.gameVersion.versionName;
 
-            if(!e.updateCheckDone)
+            //((ComboBox)FindName("GameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
+            foreach (Skin loopSkin in util.GetSkins().Values)
             {
-                ((Button)FindName("Play")).IsEnabled = false;
-                ((TextBlock)FindName("VersionWarning")).Text = "";
-            }
-            else if (e.upToDate)
-            {
-                ((Button)FindName("Play")).IsEnabled = true;
-                ((TextBlock)FindName("VersionWarning")).Text = "";
-            }
-            else if(!e.updateCheckFailed)
-            {
-                ((Button)FindName("Play")).IsEnabled = false;
-                ((TextBlock)FindName("VersionWarning")).Text = "(UPDATE REQUIRED)";
-            } else if(e.updateCheckDone)
-            {
-                ((Button)FindName("Play")).IsEnabled = true;
-                ((TextBlock)FindName("VersionWarning")).Text = "(LIVE VERSION UNKNOWN)";
+                ((ComboBox)FindName($"{loopSkin.prefix}GameVersions")).SelectedValue = util.GetSelectedGameVersion().displayName;
+                ((TextBlock)FindName($"{loopSkin.prefix}VersionLabel")).Text = e.gameVersion.versionName;
+
+                if (!e.updateCheckDone)
+                {
+                    ((Button)FindName($"{loopSkin.prefix}Play")).IsEnabled = false;
+                    ((TextBlock)FindName($"{loopSkin.prefix}VersionWarning")).Text = "";
+                }
+                else if (e.upToDate)
+                {
+                    ((Button)FindName($"{loopSkin.prefix}Play")).IsEnabled = true;
+                    ((TextBlock)FindName($"{loopSkin.prefix}VersionWarning")).Text = "";
+                }
+                else if (!e.updateCheckFailed)
+                {
+                    ((Button)FindName($"{loopSkin.prefix}Play")).IsEnabled = false;
+                    ((TextBlock)FindName($"{loopSkin.prefix}VersionWarning")).Text = "(UPDATE REQUIRED)";
+                }
+                else if (e.updateCheckDone)
+                {
+                    ((Button)FindName($"{loopSkin.prefix}Play")).IsEnabled = true;
+                    ((TextBlock)FindName($"{loopSkin.prefix}VersionWarning")).Text = "(LIVE VERSION UNKNOWN)";
+                }
             }
         }
 

@@ -26,6 +26,7 @@ namespace WoWRetroLauncher2
         private Dictionary<string, GameVersion> gameVersions;
         private string selectedGameVersion;
 
+        public Skin currentSkin;
         private Dictionary<string, Skin> skins;
 
         private Splash currentSplash;
@@ -49,6 +50,7 @@ namespace WoWRetroLauncher2
         public event EventHandler LogoUpdatedEvent;
         public event EventHandler NewsUpdateEvent;
         public event EventHandler<NewsDownloadedEventArgs> NewsDownloadedEvent;
+        public event EventHandler SkinUpdatedEvent;
 
 
         public LauncherUtils()
@@ -86,8 +88,9 @@ namespace WoWRetroLauncher2
             };
 
             skins = new Dictionary<string, Skin> {
-                { "vanillainstaller", new Skin("vanillainstaller", "Original Installer", "VanillaInstaller") },
+                { "vanillainstaller", new Skin("vanillainstaller", "Vanilla Installer", "VanillaInstaller") },
                 { "vanilla", new Skin("vanilla", "Vanilla", "") },
+                { "wotlk", new Skin("wotlk", "Wrath of the Lich King", "Wotlk") }
              };
 
             splashData = JsonSerializer.Deserialize<SplashData>(Encoding.UTF8.GetString(Resources.Splashes));
@@ -257,6 +260,7 @@ namespace WoWRetroLauncher2
 
         public void SetGameVersion(string version)
         {
+            Debug.Print("SET GAME VERSION TO " + version);
             selectedGameVersion = version;
 
             ProfileMapping _mapping = profileData.ProfileMappings.FirstOrDefault(x => x.MappedVersion.Equals(version));
@@ -265,7 +269,7 @@ namespace WoWRetroLauncher2
             else
                 SetProfileById(_mapping.MappedProfile);
 
-            Settings.Default.LauncherVersion = selectedGameVersion;
+            Settings.Default.SelectedVersion = selectedGameVersion;
             Settings.Default.Save();
 
             GameVersionSelectEvent?.Invoke(this, new GameVersionSelectEventArgs(gameVersions[selectedGameVersion]));
@@ -273,6 +277,7 @@ namespace WoWRetroLauncher2
 
         public void SetGameVersionFromName(string versionName)
         {
+            Debug.Print("SET GAME VERSION FROM NAME TO " + versionName);
             selectedGameVersion = gameVersions.First(x => x.Value.displayName == versionName).Key;
             SetGameVersion(selectedGameVersion);
         }
@@ -408,28 +413,28 @@ namespace WoWRetroLauncher2
 
             _profile.ProfileId = id;
             _profile.ProfileName = name;
-            _profile.AllowDeveloperSplashImages = Settings.Default.AllowDeveloperSplashImages;
-            _profile.AllowDeveloperSplashText = Settings.Default.AllowDeveloperSplashText;
-            _profile.AllowSeasonalSplashText = Settings.Default.AllowSeasonalSplashText;
-            _profile.AllowSeasonalSplashImages = Settings.Default.AllowSeasonalSplashImages;
-            _profile.EnableInterfaceSounds = Settings.Default.EnableInterfaceSounds;
-            _profile.EnablePlaySound = Settings.Default.EnablePlaySound;
-            _profile.IgnoreHotfixesInBlizzardTracker = Settings.Default.IgnoreHotfixesInBlizzTracker;
-            _profile.NewsIconStyle = Settings.Default.NewsIconStyle;
-            _profile.NewsSection1 = Settings.Default.NewsSection1;
-            _profile.NewsSection2 = Settings.Default.NewsSection2;
-            _profile.NewsSection3 = Settings.Default.NewsSection3;
-            _profile.NewsSection1Count = Settings.Default.NewsSection1Count;
-            _profile.NewsSection2Count = Settings.Default.NewsSection2Count;
-            _profile.NewsSection3Count = Settings.Default.NewsSection3Count;
-            _profile.UseRandomSplashes = Settings.Default.UseRandomSplashes;
-            _profile.SelectedLogo = Settings.Default.SelectedLogo;
-            _profile.SelectedPlaySound = Settings.Default.SelectedPlaySound;
-            _profile.SelectedSplash = Settings.Default.SelectedSplash;
-            _profile.AllowCustomTitleBars = Settings.Default.AllowCustomTitleBars;
-            _profile.IncludeTagsInRandomSplash = Settings.Default.IncludeTagsInRandomSplash;
-            _profile.ExcludeTagsFromRandomSplash = Settings.Default.ExcludeTagsFromRandomSplash;
-            _profile.SelectedSkin = Settings.Default.SelectedSkin;
+            _profile.AllowDeveloperSplashImages = (bool) GetSetting("AllowDeveloperSplashImages");
+            _profile.AllowDeveloperSplashText = (bool)GetSetting("AllowDeveloperSplashText");
+            _profile.AllowSeasonalSplashText = (bool)GetSetting("AllowSeasonalSplashText");
+            _profile.AllowSeasonalSplashImages = (bool)GetSetting("AllowSeasonalSplashImages");
+            _profile.EnableInterfaceSounds = (bool)GetSetting("EnableInterfaceSounds");
+            _profile.EnablePlaySound = (bool)GetSetting("EnablePlaySound");
+            _profile.IgnoreHotfixesInBlizzardTracker = (bool)GetSetting("IgnoreHotfixesInBlizzardTracker");
+            _profile.NewsIconStyle = (string)GetSetting("NewsIconStyle");
+            _profile.NewsSection1 = (string)GetSetting("NewsSection1");
+            _profile.NewsSection2 = (string)GetSetting("NewsSection2");
+            _profile.NewsSection3 = (string)GetSetting("NewsSection3");
+            _profile.NewsSection1Count = (int) GetSetting("NewsSection1Count");
+            _profile.NewsSection2Count = (int)GetSetting("NewsSection2Count");
+            _profile.NewsSection3Count = (int)GetSetting("NewsSection3Count");
+            _profile.UseRandomSplashes = (bool)GetSetting("UseRandomSplashes");
+            _profile.SelectedLogo = (string)GetSetting("SelectedLogo");
+            _profile.SelectedPlaySound = (string)GetSetting("SelectedPlaySound"); 
+            _profile.SelectedSplash = (string)GetSetting("SelectedSplash");
+            _profile.AllowCustomTitleBars = (bool)GetSetting("AllowCustomTitleBars");
+            _profile.IncludeTagsInRandomSplash = (string)GetSetting("IncludeTagsInRandomSplash");
+            _profile.ExcludeTagsFromRandomSplash = (string)GetSetting("ExcludeTagsFromRandomSplash");
+            _profile.SelectedSkin = (string)GetSetting("SelectedSkin");
 
             profileData.Profiles.Add(_profile);
 
@@ -439,30 +444,36 @@ namespace WoWRetroLauncher2
         public void SetSetting(string setting, object value)
         {
             if (currentProfile == null)
-                Settings.Default[setting] = value;
+                if (Settings.Default.SelectedProfile.Length > 0 && profileData.Profiles.Find(x => x.ProfileId.Equals(Settings.Default.SelectedProfile)) != null)
+                    currentProfile.GetType().GetProperty(setting).SetValue(profileData.Profiles.Find(x => x.ProfileId.Equals(Settings.Default.SelectedProfile)), value);
+                else
+                    Settings.Default[setting] = value;
             else
             {
                 currentProfile.GetType().GetProperty(setting).SetValue(currentProfile, value);
 
-                Settings.Default.ProfileData = JsonSerializer.Serialize(profileData);
             }
 
+            Settings.Default.ProfileData = JsonSerializer.Serialize(profileData);
             Settings.Default.Save();
         }
 
         public object GetSetting(string setting)
         {
             if (currentProfile == null)
-                return Settings.Default[setting];
+                if (Settings.Default.SelectedProfile.Length > 0 && profileData.Profiles.Find(x => x.ProfileId.Equals(Settings.Default.SelectedProfile)) != null)
+                    return currentProfile.GetType().GetProperty(setting).GetValue(profileData.Profiles.Find(x => x.ProfileId.Equals(Settings.Default.SelectedProfile)));
+                else
+                    return Settings.Default[setting];
             return currentProfile.GetType().GetProperty(setting).GetValue(currentProfile);
         }
 
-        public void SetProfileById(string id)
+        public void SetProfileById(string id, bool saveToSettings = false)
         {
-            SetProfile(profileData.Profiles.Find(x => x.ProfileId.Equals(id)));
+            SetProfile(profileData.Profiles.Find(x => x.ProfileId.Equals(id)), saveToSettings);
         }
 
-        public void SetProfile(Profile profile)
+        public void SetProfile(Profile profile, bool saveToSettings = false)
         {
             currentProfile = profile;
 
@@ -471,7 +482,11 @@ namespace WoWRetroLauncher2
             else
                 SetSplashFromId((string) GetSetting("SelectedSplash"));
             SetLogoFromId((string) GetSetting("SelectedLogo"));
+            SetSkinById((string)GetSetting("SelectedSkin"));
             DownloadNewsData();
+
+            if (saveToSettings)
+                Settings.Default.SelectedProfile = profile != null ? profile.ProfileId : "";
         }
 
         public ProfileDataObject GetProfileData()
@@ -501,6 +516,27 @@ namespace WoWRetroLauncher2
 
             Settings.Default.ProfileData = JsonSerializer.Serialize(profileData);
             Settings.Default.Save();
+        }
+
+        public Dictionary<string, Skin> GetSkins()
+        {
+            return skins;
+        }
+
+        public void SetSkinById(string skinId)
+        {
+            SetSkin(skins[skinId]);
+        }
+        public void SetSkin(Skin skin)
+        {
+            currentSkin = skin;
+
+            SkinUpdatedEvent?.Invoke(this, new EventArgs());
+        }
+
+        public Skin GetCurrentSkin()
+        {
+            return currentSkin;
         }
     }
 

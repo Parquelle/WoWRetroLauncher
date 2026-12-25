@@ -141,8 +141,8 @@ namespace WoWRetroLauncher2
             }
 
             // Do this to reload version label
-            //if(LauncherUtils.GetInstance().GetSelectedGameVersion() != null)
-                //LauncherUtils.GetInstance().SetGameVersion(LauncherUtils.GetInstance().GetSelectedGameVersion().id);
+            if(LauncherUtils.GetInstance().GetSelectedGameVersion() != null)
+                LauncherUtils.GetInstance().SetGameVersion(LauncherUtils.GetInstance().GetSelectedGameVersion().id);
         }
     }
 }

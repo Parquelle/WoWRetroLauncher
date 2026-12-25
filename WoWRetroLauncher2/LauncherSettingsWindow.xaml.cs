@@ -29,6 +29,7 @@ namespace WoWRetroLauncher2
     {
         private TextBox datapathField;
 
+        private ComboBox skinsDropdown;
         private ComboBox splashDropdown;
         private CheckBox randomSplashesToggle;
         private CheckBox useScreenshotsToggle;
@@ -96,6 +97,13 @@ namespace WoWRetroLauncher2
 
         private void InitAppearancePage()
         {
+            skinsDropdown = InitComboBox("SkinsDropdown", OnSkinSelect);
+            foreach(Skin loopSkin in utils.GetSkins().Values)
+            {
+                skinsDropdown.Items.Add(loopSkin.name);
+            }
+            skinsDropdown.SelectedValue = utils.GetSkins()[(string)utils.GetSetting("SelectedSkin")].name;
+
             splashDropdown = InitComboBox("SplashDropdown", OnSplashSelect, !(bool) utils.GetSetting("UseRandomSplashes"));
             foreach (Splash loopSplash in LauncherUtils.GetInstance().GetLoadedSplashData().splashes)
             {
@@ -129,13 +137,13 @@ namespace WoWRetroLauncher2
             {
                 logoDropdown.Items.Add(loopLogo.Name);
             }
-            logoDropdown.SelectedValue = LauncherUtils.GetInstance().GetLogoData().logos.Find(x => x.Path.Equals(Settings.Default.SelectedLogo)).Name;
+            logoDropdown.SelectedValue = LauncherUtils.GetInstance().GetLogoData().logos.Find(x => x.Path.Equals((string) utils.GetSetting("SelectedLogo"))).Name;
 
         }
 
         private void InitInfoPage()
         {
-            ignoreBlizzTrackerHotfixesToggle = InitCheckBox("IgnoreBlizzTrackerHotfixes", Settings.Default.IgnoreHotfixesInBlizzTracker, ToggleIgnoreBlizzTrackerHotfixes);
+            ignoreBlizzTrackerHotfixesToggle = InitCheckBox("IgnoreBlizzTrackerHotfixes", (bool) utils.GetSetting("IgnoreHotfixesInBlizzardTracker"), ToggleIgnoreBlizzTrackerHotfixes);
 
 
             newsIconsDropdown = InitComboBox("NewsIconsDropdown", OnNewsIconStyleSelect);
@@ -212,7 +220,12 @@ namespace WoWRetroLauncher2
                 profilesDropdown.Items.Add(loopProfile.ProfileName);
             }
             if (utils.GetCurrentProfile() == null)
-                profilesDropdown.SelectedIndex = 1;
+            {
+                if(Settings.Default.SelectedProfile.Length > 0 && utils.GetProfileData().Profiles.Find(x => x.ProfileId.Equals(Settings.Default.SelectedProfile)) != null)
+                    profilesDropdown.SelectedValue = utils.GetProfileData().Profiles.Find(x => x.ProfileId.Equals(Settings.Default.SelectedProfile));
+                else
+                    profilesDropdown.SelectedIndex = 1;
+            }
             else
                 profilesDropdown.SelectedValue = utils.GetCurrentProfile().ProfileName;
 
@@ -298,6 +311,16 @@ namespace WoWRetroLauncher2
             screenshotsDropdown.IsEnabled = Settings.Default.UseScreenshots;
         }
 
+        private void OnSkinSelect(object sender, SelectionChangedEventArgs e)
+        {
+            string _skinNameFromDropdown = skinsDropdown.SelectedValue.ToString();
+            Skin _selectedSkin = utils.GetSkins().FirstOrDefault(x => x.Value.name == _skinNameFromDropdown).Value;
+
+            utils.SetSkin(_selectedSkin);
+
+            utils.SetSetting("SelectedSkin", _selectedSkin.id);
+        }
+
         private void OnSplashSelect(object sender, SelectionChangedEventArgs e)
         {
             string _splashNameFromDropdown = splashDropdown.SelectedValue.ToString();
@@ -307,7 +330,6 @@ namespace WoWRetroLauncher2
                 LauncherUtils.GetInstance().SetSplash(_selectedSplash);
 
             utils.SetSetting("SelectedSplash", _selectedSplash.id);
-            Settings.Default.Save();
         }
 
         private void OnScreenshotsSelect(object sender, SelectionChangedEventArgs e)
@@ -343,7 +365,7 @@ namespace WoWRetroLauncher2
         private void ToggleIgnoreBlizzTrackerHotfixes(object sender, RoutedEventArgs e)
         {
             utils.GetNewsData()["blizztracker"].downloaded = false;
-            utils.SetSetting("IgnoreHotfixesInBlizzTracker", ignoreBlizzTrackerHotfixesToggle.IsChecked);
+            utils.SetSetting("IgnoreHotfixesInBlizzardTracker", ignoreBlizzTrackerHotfixesToggle.IsChecked);
 
             utils.DownloadNewsData();
         }
@@ -504,13 +526,13 @@ namespace WoWRetroLauncher2
             }
             if (profilesDropdown.SelectedIndex == 1)
             {
-                utils.SetProfile(null);
+                utils.SetProfile(null, true);
                 return;
             }
             string _profileFromDropdown = profilesDropdown.SelectedValue.ToString();
             string _selectedProfile = utils.GetProfileData().Profiles.FirstOrDefault(x => x.ProfileName.Equals(_profileFromDropdown)).ProfileId;
 
-            utils.SetProfileById(_selectedProfile);
+            utils.SetProfileById(_selectedProfile, true);
         }
 
         private void OnMappedVersionSelect(object sender, SelectionChangedEventArgs e)
